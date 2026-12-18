@@ -151,11 +151,11 @@
     <!-- SVG Chart Container -->
     <section class="px-2 pt-4 pb-2 sm:px-6 sm:pt-6">
       <div class="relative w-full">
-        <svg id="chart-svg" viewBox="0 0 860 440" class="w-full h-auto block chart-scrub-area" role="img" aria-label="Interactive chart showing illustrative strength and physical capacity trajectories across ages 18 to 95">
+        <svg id="chart-svg" viewBox="0 0 860 528" class="w-full h-auto block chart-scrub-area" role="img" aria-label="Interactive chart showing illustrative strength and physical capacity trajectories across ages 18 to 95">
           <!-- Definitions for clip paths and gradients -->
           <defs>
             <clipPath id="plot-clip">
-              <rect x="64" y="24" width="768" height="360"></rect>
+              <rect x="64" y="29" width="768" height="432"></rect>
             </clipPath>
             <linearGradient id="difficulty-tint" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#dc2626" stop-opacity="0.08" />
@@ -308,11 +308,11 @@
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
       // Chart layout dimensions (in SVG viewBox units)
-      const MARGIN = { top: 24, right: 28, bottom: 56, left: 64 };
+      const MARGIN = { top: 29, right: 28, bottom: 67, left: 64 };
       const WIDTH = 860;
-      const HEIGHT = 440;
+      const HEIGHT = 528;
       const PLOT_W = WIDTH - MARGIN.left - MARGIN.right; // 768
-      const PLOT_H = HEIGHT - MARGIN.top - MARGIN.bottom; // 360
+      const PLOT_H = HEIGHT - MARGIN.top - MARGIN.bottom; // 432
 
       const AGE_MIN = 18;
       const AGE_MAX = 95;
