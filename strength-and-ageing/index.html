@@ -85,7 +85,7 @@
             Strength, capacity and ageing
           </h1>
           <p class="mt-1.5 text-sm sm:text-[15px] text-stone-600 max-w-2xl leading-relaxed">
-            Three illustrative trajectories across a lifetime. The index is set so that 100 is the modelled peak, around age 30, for someone who strength-trains consistently — it is not a measurement in kilograms, or a percentage of your own peak. Shaded regions show a broad illustrative spread between individuals, not a statistical confidence interval.
+            Three illustrative trajectories across a lifetime, for men and women. The index is set so that 100 is the modelled peak, around age 30, for a man who strength-trains consistently — female curves sit lower because the difficulty zone represents absolute everyday tasks and women on average start with less strength reserve. It is not a measurement in kilograms, or a percentage of your own peak. Shaded regions show a broad illustrative spread between individuals, not a statistical confidence interval.
           </p>
         </div>
         <!-- Subtle pill indicator -->
@@ -126,11 +126,25 @@
           <span class="w-5 h-[2px] bg-[#b93838]"></span>
           <span>Illustrative difficulty zone</span>
         </div>
+        <div id="sex-legend-note" class="flex items-center gap-2 text-stone-500">
+          <span class="inline-flex flex-col gap-[3px]"><span class="w-5 h-[3px] rounded-full bg-stone-500"></span><span class="w-5 h-[1.5px] rounded-full bg-stone-400"></span></span>
+          <span>Thick lines male, thin lines female</span>
+        </div>
       </div>
     </header>
 
     <!-- Controls Toolbar -->
     <section class="px-5 py-3 sm:px-8 bg-stone-50/70 border-b border-stone-100 flex flex-wrap items-center justify-between gap-3">
+      <!-- Sex toggle -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-medium text-stone-500">Show:</span>
+        <div class="inline-flex rounded-lg bg-stone-200/70 p-0.5 text-xs font-medium" role="group" aria-label="Sex to show">
+          <button data-sex="male" class="sex-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition" aria-pressed="false">Male</button>
+          <button data-sex="female" class="sex-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition" aria-pressed="false">Female</button>
+          <button data-sex="both" class="sex-btn px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-xs transition" aria-pressed="true">Both</button>
+        </div>
+      </div>
+
       <!-- Baseline group highlight toggle -->
       <div class="flex items-center gap-2">
         <span class="text-xs font-medium text-stone-500">Highlight group:</span>
@@ -230,13 +244,13 @@
               <span class="text-stone-600 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span>Sedentary
               </span>
-              <span id="readout-gain-sed" class="font-bold text-emerald-700 tabular-nums">+18%</span>
+              <span id="readout-gain-sed" class="font-bold text-emerald-700 tabular-nums">M +17% · F +17%</span>
             </div>
             <div class="flex items-center justify-between text-sm">
               <span class="text-stone-600 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#1e6ec4]"></span>Active, no training
               </span>
-              <span id="readout-gain-act" class="font-bold text-emerald-700 tabular-nums">+12%</span>
+              <span id="readout-gain-act" class="font-bold text-emerald-700 tabular-nums">M +11% · F +11%</span>
             </div>
           </div>
         </div>
@@ -249,13 +263,13 @@
               <span class="text-stone-600 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span>Sedentary
               </span>
-              <span id="readout-yrs-sed" class="font-bold text-stone-900 tabular-nums">77 → 86 (+10 yrs)</span>
+              <span id="readout-yrs-sed" class="font-bold text-stone-900 tabular-nums">M 77 → 85 (+8 yrs) · F 69 → 79 (+10 yrs)</span>
             </div>
             <div class="flex items-center justify-between text-sm">
               <span class="text-stone-600 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#1e6ec4]"></span>Active, no training
               </span>
-              <span id="readout-yrs-act" class="font-bold text-stone-900 tabular-nums">86 → 94 (+8 yrs)</span>
+              <span id="readout-yrs-act" class="font-bold text-stone-900 tabular-nums">M 87 → 93 (+7 yrs) · F 79 → 87 (+8 yrs)</span>
             </div>
           </div>
         </div>
@@ -280,6 +294,7 @@
         <li><strong class="text-stone-800">This is a schematic, not a prediction.</strong> The curves are synthesised from broad patterns in the literature — strength typically peaks in early adulthood, declines gradually, then faster in later life, and older adults who have trained long-term tend to be substantially stronger than sedentary peers. No study measured these exact three lines.</li>
         <li><strong class="text-stone-800">The red line is not a frailty diagnosis.</strong> Frailty and sarcopenia are assessed from several things together — strength, muscle quantity and quality, walking speed and physical performance, plus wider health and social factors. The line here simply marks where everyday tasks like rising from a chair or climbing stairs may start to feel hard for someone on the modelled average curve. The shaded bands show many people crossing it much earlier or later.</li>
         <li><strong class="text-stone-800">Dashed lines assume consistent, progressive training that continues.</strong> Gains on a specific trained exercise are often larger than gains in general capacity — a meta-analysis in older adults found roughly 24–33% improvements on trained lifts — so this model deliberately uses smaller gains for its general index. Stopping training gives some of the benefit back.</li>
+        <li><strong class="text-stone-800">Male and female curves differ mainly in reserve, not in a menopause cliff.</strong> Female curves are drawn lower because the difficulty zone stands for absolute tasks and women on average have less strength reserve to draw on, with a modest steepening across roughly ages 45–55. Evidence for accelerated lean-mass loss across the menopause transition exists but is modest and hard to separate from ordinary ageing, and in older adults men lose strength at least as fast in percentage terms — so no sharp drop at 50 is drawn.</li>
         <li><strong class="text-stone-800">Real lives are bumpier.</strong> Illness, injury, hospital stays, medication, body size, sex, genetics, nutrition and general activity all move an individual curve, sometimes in sudden steps that a smooth line cannot show.</li>
         <li>This page is general information, not medical advice. If you have pain, falls, a long-term condition, or have been inactive for a long time, talk to a clinician or physiotherapist about starting safely.</li>
       </ul>
@@ -289,6 +304,7 @@
         <li><a class="text-emerald-700 underline underline-offset-2 hover:text-emerald-900" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2892859/" target="_blank" rel="noopener">Peterson et al. (2010)</a> — meta-analysis of resistance exercise and strength in older adults.</li>
         <li><a class="text-emerald-700 underline underline-offset-2 hover:text-emerald-900" href="https://pubmed.ncbi.nlm.nih.gov/28786909/" target="_blank" rel="noopener">Unhjem et al. (2019)</a> — long-term strength-trained master athletes vs active and sedentary older adults.</li>
         <li><a class="text-emerald-700 underline underline-offset-2 hover:text-emerald-900" href="https://doi.org/10.1093/ageing/afy169" target="_blank" rel="noopener">Cruz-Jentoft et al. (2019, EWGSOP2)</a> — how sarcopenia is actually defined and diagnosed.</li>
+        <li><a class="text-emerald-700 underline underline-offset-2 hover:text-emerald-900" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12916153/" target="_blank" rel="noopener">Menzies et al. (2026)</a> — menopause, female sex hormones and skeletal muscle mass: modest lean-mass differences across the transition, limited high-quality evidence for a causal cliff.</li>
       </ul>
       <a href="../" class="inline-flex items-center gap-2 mt-5 text-stone-700 font-medium no-underline hover:opacity-80 transition">
         <img src="data:image/webp;base64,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" alt="" width="24" height="24" class="w-6 h-6 rounded-md border border-stone-200" />
@@ -300,7 +316,8 @@
   <script>
     /**
      * Strength, capacity and ageing — illustrative interactive chart.
-     * Index: 100 = modelled peak (~age 30) for consistent strength training.
+     * Index: 100 = modelled peak (~age 30) for a consistently strength-
+     * training man; female curves sit lower (less absolute reserve).
      * Curves are a schematic synthesis of broad literature patterns, not
      * measurements or individual predictions. See caveats on the page.
      */
@@ -323,6 +340,7 @@
       // App state
       let state = {
         startAge: 75,
+        sex: 'both', // 'male' | 'female' | 'both'
         highlightGroup: 'both', // 'both' | 'sedentary' | 'active'
         showBands: true,
         isDragging: false
@@ -346,21 +364,48 @@
         return AGE_MIN + ratio * (AGE_MAX - AGE_MIN);
       };
 
-      // Smooth linear interpolation over control points
+      /**
+       * Monotone cubic (Fritsch–Carlson) interpolation over control points.
+       * Unlike per-segment smoothstep easing — which flattens at every
+       * control point and makes the curves look wavy — this keeps the
+       * slope continuous and never overshoots between points.
+       */
       function interpolatePoints(points, age) {
+        const n = points.length;
         if (age <= points[0][0]) return points[0][1];
-        if (age >= points[points.length - 1][0]) return points[points.length - 1][1];
-        for (let i = 0; i < points.length - 1; i++) {
-          const [x0, y0] = points[i];
-          const [x1, y1] = points[i + 1];
-          if (age >= x0 && age <= x1) {
-            const t = (age - x0) / (x1 - x0);
-            // Smoothstep easing for more natural biological transitions
-            const s = t * t * (3 - 2 * t);
-            return y0 + (y1 - y0) * s;
+        if (age >= points[n - 1][0]) return points[n - 1][1];
+        const dx = [], dy = [], slope = [];
+        for (let i = 0; i < n - 1; i++) {
+          dx.push(points[i + 1][0] - points[i][0]);
+          dy.push(points[i + 1][1] - points[i][1]);
+          slope.push(dy[i] / dx[i]);
+        }
+        const m = [slope[0]];
+        for (let i = 1; i < n - 1; i++) {
+          m.push(slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2);
+        }
+        m.push(slope[n - 2]);
+        for (let i = 0; i < n - 1; i++) {
+          if (slope[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+          const a = m[i] / slope[i], b = m[i + 1] / slope[i];
+          const h = a * a + b * b;
+          if (h > 9) {
+            const t = 3 / Math.sqrt(h);
+            m[i] = t * a * slope[i];
+            m[i + 1] = t * b * slope[i];
           }
         }
-        return points[points.length - 1][1];
+        for (let i = 0; i < n - 1; i++) {
+          if (age >= points[i][0] && age <= points[i + 1][0]) {
+            const t = (age - points[i][0]) / dx[i];
+            const t2 = t * t, t3 = t2 * t;
+            return (2 * t3 - 3 * t2 + 1) * points[i][1]
+              + (t3 - 2 * t2 + t) * dx[i] * m[i]
+              + (-2 * t3 + 3 * t2) * points[i + 1][1]
+              + (t3 - t2) * dx[i] * m[i + 1];
+          }
+        }
+        return points[n - 1][1];
       }
 
       /**
@@ -368,26 +413,48 @@
        * Broad shape only: peak in early adulthood, gradual decline, then
        * faster decline in later life; long-term trained older adults retain
        * a large strength advantage over active and sedentary peers.
-       * Modelled averages cross the difficulty line (35) at ~77 (sedentary)
-       * and ~86 (active); the trained curve stays above it to 95.
+       * Modelled averages cross the difficulty line (35) at ~77/~69
+       * (sedentary, male/female) and ~87/~79 (active); trained curves
+       * stay above it to 95 for both sexes.
        */
-      const ST_POINTS = [
-        [18, 72], [25, 92], [30, 100], [40, 97], [50, 92], [60, 85],
-        [70, 76], [80, 66], [90, 55], [95, 50]
-      ];
-      const ACT_POINTS = [
-        [18, 66], [25, 80], [30, 84], [40, 80], [50, 73], [60, 64],
-        [70, 53], [80, 42], [90, 31], [95, 26]
-      ];
-      const SED_POINTS = [
-        [18, 62], [25, 74], [30, 76], [40, 70], [50, 61], [60, 52],
-        [70, 42], [80, 32], [90, 23], [95, 19]
-      ];
+      const POINTS = {
+        male: {
+          st: [
+            [18, 72], [25, 92], [30, 100], [40, 97], [50, 92], [60, 85],
+            [70, 76], [80, 66], [90, 55], [95, 50]
+          ],
+          active: [
+            [18, 66], [25, 80], [30, 84], [40, 80], [50, 73], [60, 64],
+            [70, 53], [80, 42], [90, 31], [95, 26]
+          ],
+          sedentary: [
+            [18, 62], [25, 74], [30, 76], [40, 70], [50, 61], [60, 52],
+            [70, 42], [80, 32], [90, 23], [95, 19]
+          ]
+        },
+        // Female curves sit lower (less absolute strength reserve against
+        // the same difficulty zone) with a modest steepening across the
+        // menopause transition (~45-55), then a similar or slightly
+        // gentler slope. No cliff: the evidence does not support one.
+        female: {
+          st: [
+            [18, 62], [25, 79], [30, 86], [40, 83], [45, 80], [50, 76],
+            [55, 72], [60, 69], [70, 62], [80, 54], [90, 46], [95, 42]
+          ],
+          active: [
+            [18, 57], [25, 69], [30, 72], [40, 68], [45, 66], [50, 61],
+            [55, 55], [60, 51], [70, 43], [80, 34], [90, 26], [95, 22]
+          ],
+          sedentary: [
+            [18, 53], [25, 63], [30, 65], [40, 59], [45, 57], [50, 52],
+            [55, 46], [60, 42], [70, 34], [80, 26], [90, 19], [95, 16]
+          ]
+        }
+      };
 
       // Mean trajectory functions
-      const getST = (age) => interpolatePoints(ST_POINTS, age);
-      const getActive = (age) => interpolatePoints(ACT_POINTS, age);
-      const getSedentary = (age) => interpolatePoints(SED_POINTS, age);
+      const getCurve = (sex, group, age) => interpolatePoints(POINTS[sex][group], age);
+      const sexesShown = () => state.sex === 'both' ? ['male', 'female'] : [state.sex];
 
       // Illustrative individual spread (half-widths, widening with age).
       // Not a confidence interval — real variation is wider still.
@@ -406,10 +473,9 @@
        * lifelong-trained curve; after that, decline follows roughly the
        * trained slope (a little faster for late starters).
        */
-      function getLiftTrajectory(group, startAge, age) {
+      function getLiftTrajectory(sex, group, startAge, age) {
         if (age < startAge) return null;
-        const baseFn = group === 'sedentary' ? getSedentary : getActive;
-        const startVal = baseFn(startAge);
+        const startVal = getCurve(sex, group, startAge);
 
         const gainPoints = group === 'sedentary'
           ? [[18, 0.28], [30, 0.26], [45, 0.24], [60, 0.22], [75, 0.20], [90, 0.18]]
@@ -419,7 +485,7 @@
         const peakAge = Math.min(95, startAge + 3);
         const peakVal = Math.max(
           startVal,
-          Math.min(startVal * (1 + gainFraction), getST(peakAge) - 3)
+          Math.min(startVal * (1 + gainFraction), getCurve(sex, 'st', peakAge) - 3)
         );
 
         if (age <= peakAge) {
@@ -428,7 +494,7 @@
           return startVal + (peakVal - startVal) * eased;
         }
         const declineFactor = startAge >= 75 ? 1.2 : startAge >= 60 ? 1.1 : 1.0;
-        const decline = Math.max(0, getST(peakAge) - getST(age)) * declineFactor;
+        const decline = Math.max(0, getCurve(sex, 'st', peakAge) - getCurve(sex, 'st', age)) * declineFactor;
         return Math.max(5, peakVal - decline);
       }
 
@@ -453,10 +519,10 @@
       // the person starts below the line: only count a crossing that
       // happens after training has lifted them back above it.
       // Returns { age, everAbove } — age null means no crossing by 95.
-      function liftCrossing(group, startAge) {
+      function liftCrossing(sex, group, startAge) {
         let everAbove = false;
         for (let a = startAge; a <= 95; a += 0.25) {
-          const val = getLiftTrajectory(group, startAge, a);
+          const val = getLiftTrajectory(sex, group, startAge, a);
           if (val > DIFFICULTY_Y) everAbove = true;
           else if (everAbove) return { age: a, everAbove };
         }
@@ -615,49 +681,37 @@
         gCurves.innerHTML = '';
 
         const ages = [];
-        for (let a = AGE_MIN; a <= AGE_MAX; a += 1) ages.push(a);
+        for (let a = AGE_MIN; a <= AGE_MAX; a += 0.5) ages.push(a);
 
-        const configs = [
-          { id: 'st', fn: getST, bandFn: getSTBand, color: COLORS.st, bandOp: 0.14, opacity: 1 },
-          {
-            id: 'active',
-            fn: getActive,
-            bandFn: getActiveBand,
-            color: COLORS.active,
-            bandOp: state.highlightGroup === 'sedentary' ? 0.05 : 0.14,
-            opacity: state.highlightGroup === 'sedentary' ? 0.28 : 1
-          },
-          {
-            id: 'sedentary',
-            fn: getSedentary,
-            bandFn: getSedentaryBand,
-            color: COLORS.sedentary,
-            bandOp: state.highlightGroup === 'active' ? 0.05 : 0.16,
-            opacity: state.highlightGroup === 'active' ? 0.28 : 1
-          }
-        ];
+        const bandFns = { st: getSTBand, active: getActiveBand, sedentary: getSedentaryBand };
+        const dimmed = (id) =>
+          (id === 'active' && state.highlightGroup === 'sedentary') ||
+          (id === 'sedentary' && state.highlightGroup === 'active');
 
-        configs.forEach((cfg) => {
-          const meanPts = ages.map((a) => [a, cfg.fn(a)]);
-          if (state.showBands) {
-            const up = ages.map((a) => [a, Math.min(Y_MAX, cfg.fn(a) + cfg.bandFn(a))]);
-            const lo = ages.map((a) => [a, Math.max(Y_MIN, cfg.fn(a) - cfg.bandFn(a))]);
+        sexesShown().forEach((sex) => {
+          const thin = state.sex === 'both' && sex === 'female';
+          ['st', 'active', 'sedentary'].forEach((id) => {
+            const fn = (a) => getCurve(sex, id, a);
+            const meanPts = ages.map((a) => [a, fn(a)]);
+            if (state.showBands) {
+              const up = ages.map((a) => [a, Math.min(Y_MAX, fn(a) + bandFns[id](a))]);
+              const lo = ages.map((a) => [a, Math.max(Y_MIN, fn(a) - bandFns[id](a))]);
+              el('path', {
+                d: buildBandPath(up, lo),
+                fill: COLORS[id],
+                'fill-opacity': dimmed(id) ? 0.04 : (state.sex === 'both' ? 0.08 : 0.15)
+              }, gBands);
+            }
             el('path', {
-              d: buildBandPath(up, lo),
-              fill: cfg.color,
-              'fill-opacity': cfg.bandOp
-            }, gBands);
-          }
-
-          el('path', {
-            d: buildLinePath(meanPts),
-            fill: 'none',
-            stroke: cfg.color,
-            'stroke-width': 2.6,
-            'stroke-linecap': 'round',
-            'stroke-linejoin': 'round',
-            opacity: cfg.opacity
-          }, gCurves);
+              d: buildLinePath(meanPts),
+              fill: 'none',
+              stroke: COLORS[id],
+              'stroke-width': thin ? 1.9 : 2.6,
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
+              opacity: dimmed(id) ? 0.28 : (thin ? 0.85 : 1)
+            }, gCurves);
+          });
         });
       }
 
@@ -687,53 +741,56 @@
         if (state.highlightGroup === 'both' || state.highlightGroup === 'active') groups.push('active');
         if (state.highlightGroup === 'both' || state.highlightGroup === 'sedentary') groups.push('sedentary');
 
-        groups.forEach((grp) => {
-          const pts = [];
-          for (let a = T; a <= AGE_MAX; a += 0.5) {
-            const v = getLiftTrajectory(grp, T, a);
-            if (v !== null) pts.push([a, v]);
-          }
+        sexesShown().forEach((sex) => {
+          const thin = state.sex === 'both' && sex === 'female';
+          groups.forEach((grp) => {
+            const pts = [];
+            for (let a = T; a <= AGE_MAX; a += 0.5) {
+              const v = getLiftTrajectory(sex, grp, T, a);
+              if (v !== null) pts.push([a, v]);
+            }
 
-          // Variability band around "Starts lifting", in the source group's colour
-          if (state.showBands && pts.length > 1) {
-            const up = pts.map(([a, v]) => [a, Math.min(Y_MAX, v + getLiftBand(T, a))]);
-            const lo = pts.map(([a, v]) => [a, Math.max(Y_MIN, v - getLiftBand(T, a))]);
+            // Variability band around "Starts lifting", in the source group's colour
+            if (state.showBands && pts.length > 1) {
+              const up = pts.map(([a, v]) => [a, Math.min(Y_MAX, v + getLiftBand(T, a))]);
+              const lo = pts.map(([a, v]) => [a, Math.max(Y_MIN, v - getLiftBand(T, a))]);
+              el('path', {
+                d: buildBandPath(up, lo),
+                fill: COLORS[grp],
+                'fill-opacity': state.sex === 'both' ? 0.06 : 0.11,
+                stroke: COLORS[grp],
+                'stroke-opacity': 0.25,
+                'stroke-width': 1,
+                'stroke-dasharray': '4 4'
+              }, gDyn);
+            }
+
+            // Main "Starts lifting" dashed line, matching the solid line it stems from
             el('path', {
-              d: buildBandPath(up, lo),
-              fill: COLORS[grp],
-              'fill-opacity': 0.11,
+              d: buildLinePath(pts),
+              fill: 'none',
               stroke: COLORS[grp],
-              'stroke-opacity': 0.25,
-              'stroke-width': 1,
-              'stroke-dasharray': '4 4'
+              'stroke-width': thin ? 1.9 : 2.6,
+              'stroke-dasharray': '6 4',
+              'stroke-linecap': 'round',
+              opacity: thin ? 0.85 : 1
             }, gDyn);
-          }
 
-          // Main "Starts lifting" dashed line, matching the solid line it stems from
-          el('path', {
-            d: buildLinePath(pts),
-            fill: 'none',
-            stroke: COLORS[grp],
-            'stroke-width': 2.6,
-            'stroke-dasharray': '6 4',
-            'stroke-linecap': 'round'
-          }, gDyn);
-
-          // Branching circular marker at age T
-          const startY = grp === 'sedentary' ? getSedentary(T) : getActive(T);
-          const py = yScale(startY);
-          el('circle', {
-            cx: pxT,
-            cy: py,
-            r: 5.5,
-            fill: COLORS[grp],
-            stroke: '#ffffff',
-            'stroke-width': 2
-          }, gInt);
+            // Branching circular marker at age T
+            el('circle', {
+              cx: pxT,
+              cy: yScale(getCurve(sex, grp, T)),
+              r: thin ? 4 : 5.5,
+              fill: COLORS[grp],
+              stroke: '#ffffff',
+              'stroke-width': 2
+            }, gInt);
+          });
         });
 
         // Crisp "Starts lifting" label positioned cleanly near the top-most marker
-        const topMarkerY = state.highlightGroup === 'sedentary' ? getSedentary(T) : getActive(T);
+        const topGroup = state.highlightGroup === 'sedentary' ? 'sedentary' : 'active';
+        const topMarkerY = Math.max(...sexesShown().map((sex) => getCurve(sex, topGroup, T)));
         const labelAnchor = T > 80 ? 'end' : 'middle';
         const labelX = T > 80 ? pxT - 10 : pxT;
         const labelY = Math.max(MARGIN.top + 16, yScale(topMarkerY) - 18);
@@ -775,16 +832,19 @@
         // (Compared with not starting at all, the gap is larger, because
         // the baseline curve keeps declining over those 4 years.)
         const targetAge = Math.min(95, T + 4);
-        const sedPct = Math.round((getLiftTrajectory('sedentary', T, targetAge) / getSedentary(T) - 1) * 100);
-        const actPct = Math.round((getLiftTrajectory('active', T, targetAge) / getActive(T) - 1) * 100);
-        document.getElementById('readout-gain-sed').textContent = `+${Math.max(0, sedPct)}%`;
-        document.getElementById('readout-gain-act').textContent = `+${Math.max(0, actPct)}%`;
+        const gainPct = (sex, group) =>
+          Math.max(0, Math.round((getLiftTrajectory(sex, group, T, targetAge) / getCurve(sex, group, T) - 1) * 100));
+        const gainTxt = (group) => state.sex === 'both'
+          ? `M +${gainPct('male', group)}% · F +${gainPct('female', group)}%`
+          : `+${gainPct(state.sex, group)}%`;
+        document.getElementById('readout-gain-sed').textContent = gainTxt('sedentary');
+        document.getElementById('readout-gain-act').textContent = gainTxt('active');
 
         // Age at which each modelled average crosses the difficulty line,
         // without vs with starting to lift at the selected age.
-        function formatCrossing(group, baseFn) {
-          const baseAge = findCrossingAge(baseFn, 30);
-          const lift = liftCrossing(group, T);
+        function formatCrossing(sex, group) {
+          const baseAge = findCrossingAge((a) => getCurve(sex, group, a), 30);
+          const lift = liftCrossing(sex, group, T);
           const baseTxt = baseAge === null ? '95+' : `${Math.round(baseAge)}`;
           if (!lift.everAbove) return 'Stays below line';
           if (baseAge !== null && baseAge < T) {
@@ -794,8 +854,11 @@
           const diff = Math.round(lift.age - baseAge);
           return diff > 0 ? `${baseTxt} → ${Math.round(lift.age)} (+${diff} yrs)` : `${baseTxt} → ${Math.round(lift.age)}`;
         }
-        document.getElementById('readout-yrs-sed').textContent = formatCrossing('sedentary', getSedentary);
-        document.getElementById('readout-yrs-act').textContent = formatCrossing('active', getActive);
+        const crossingTxt = (group) => state.sex === 'both'
+          ? `M ${formatCrossing('male', group)} · F ${formatCrossing('female', group)}`
+          : formatCrossing(state.sex, group);
+        document.getElementById('readout-yrs-sed').textContent = crossingTxt('sedentary');
+        document.getElementById('readout-yrs-act').textContent = crossingTxt('active');
 
         // Stage label & tailored physiological context note
         let stage = '';
@@ -857,6 +920,21 @@
               b.className = 'group-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition';
             }
           });
+          renderAll();
+        });
+      });
+
+      // Sex toggle buttons
+      document.querySelectorAll('.sex-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sex = btn.dataset.sex;
+          document.querySelectorAll('.sex-btn').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          document.querySelectorAll('.sex-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'sex-btn px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-xs transition'
+              : 'sex-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition';
+          });
+          document.getElementById('sex-legend-note').style.display = state.sex === 'both' ? '' : 'none';
           renderAll();
         });
       });
