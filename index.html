@@ -191,6 +191,9 @@
     border-bottom:1px solid transparent;transition:border-color .2s,color .2s;
   }
   .source-link:hover{color:var(--amber-2);border-bottom-color:rgba(240,168,50,.6)}
+  .card + .card{margin-top:28px}
+  .chart-thumb{background:linear-gradient(170deg,#f7f7f4,#eceee9);padding:26px 22px 30px}
+  .chart-thumb svg{position:relative;z-index:1;width:min(430px,86vw);height:auto;display:block}
   .source-link .arrow{color:var(--amber);font-size:.85em}
 
   /* ---------- footer ---------- */
@@ -272,8 +275,8 @@
 
   <section class="section" id="projects">
     <div class="section-head">
-      <h2 class="section-label">Featured project</h2>
-      <span class="section-index">01 / Games</span>
+      <h2 class="section-label">Featured projects</h2>
+      <span class="section-index">01–02 / Games &amp; experiments</span>
     </div>
 
     <article class="card">
@@ -295,6 +298,45 @@
             <svg viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1.2v12.6c0 .8.9 1.3 1.6.9l9.6-6.3c.6-.4.6-1.3 0-1.7L2.6.3C1.9-.1 1 .4 1 1.2Z"/></svg>
           </a>
           <a class="source-link" href="https://github.com/MiraWulf/Tetris" target="_blank" rel="noopener">
+            View source on GitHub <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-thumb chart-thumb" aria-hidden="true">
+        <svg viewBox="0 0 430 250" role="img" aria-label="">
+          <g stroke="#d8dcd2" stroke-width="1">
+            <line x1="38" y1="30" x2="412" y2="30"/><line x1="38" y1="85" x2="412" y2="85"/>
+            <line x1="38" y1="140" x2="412" y2="140"/><line x1="38" y1="195" x2="412" y2="195"/>
+          </g>
+          <line x1="38" y1="178" x2="412" y2="178" stroke="#b93838" stroke-width="2"/>
+          <path d="M38,150 C110,55 150,32 205,38 C285,47 355,95 412,140" fill="none" stroke="#0d8a5e" stroke-width="4" stroke-linecap="round"/>
+          <path d="M38,160 C105,85 145,62 200,68 C280,76 350,130 412,185" fill="none" stroke="#1e6ec4" stroke-width="4" stroke-linecap="round"/>
+          <path d="M38,168 C100,105 140,88 195,95 C275,105 345,160 412,215" fill="none" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
+          <path d="M300,150 C330,118 365,118 412,145" fill="none" stroke="#0d8a5e" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+          <circle cx="300" cy="150" r="6" fill="#0d8a5e" stroke="#fff" stroke-width="2.5"/>
+          <g fill="#78716c" font-family="Outfit,system-ui,sans-serif" font-size="13" font-weight="500">
+            <text x="38" y="232">18</text><text x="190" y="232">50</text><text x="392" y="232">95</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="card-body">
+        <ul class="tags">
+          <li>Interactive</li>
+          <li>Health</li>
+          <li>Data visualisation</li>
+        </ul>
+        <h2>Strength, capacity &amp; ageing</h2>
+        <p class="card-desc">How strength changes across a lifetime — and what starting to lift at different ages might change. An illustrative model, with caveats and sources.</p>
+        <div class="card-actions">
+          <a class="btn btn-play" href="strength-capacity-and-ageing/">
+            Explore
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="source-link" href="https://github.com/MiraWulf/MiraWulf.github.io/tree/main/strength-capacity-and-ageing" target="_blank" rel="noopener">
             View source on GitHub <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
