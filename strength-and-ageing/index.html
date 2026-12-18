@@ -457,14 +457,22 @@
         const startVal = getCurve(sex, group, startAge);
 
         const gainPoints = group === 'sedentary'
-          ? [[18, 0.28], [30, 0.26], [45, 0.24], [60, 0.22], [75, 0.20], [90, 0.18]]
-          : [[18, 0.20], [30, 0.18], [45, 0.16], [60, 0.15], [75, 0.14], [90, 0.12]];
+          ? [[18, 0.36], [25, 0.31], [30, 0.26], [45, 0.24], [60, 0.22], [75, 0.20], [90, 0.18]]
+          : [[18, 0.26], [25, 0.22], [30, 0.18], [45, 0.16], [60, 0.15], [75, 0.14], [90, 0.12]];
         const gainFraction = interpolatePoints(gainPoints, startAge);
+
+        // Starting at 18-20 essentially catches the lifelong-trained
+        // curve — training much younger than that buys little extra.
+        // The remaining gap below the trained curve then grows with
+        // starting age, reaching 3 index points from age 35.
+        const trainedGap = startAge <= 20 ? 0
+          : startAge >= 35 ? 3
+          : 3 * (startAge - 20) / 15;
 
         const peakAge = Math.min(95, startAge + 3);
         const peakVal = Math.max(
           startVal,
-          Math.min(startVal * (1 + gainFraction), getCurve(sex, 'st', peakAge) - 3)
+          Math.min(startVal * (1 + gainFraction), getCurve(sex, 'st', peakAge) - trainedGap)
         );
 
         if (age <= peakAge) {
@@ -483,7 +491,7 @@
         const followed = trainedDelta >= 0
           ? peakVal + trainedDelta * (peakVal / getCurve(sex, 'st', peakAge))
           : peakVal + trainedDelta * declineFactor;
-        return Math.max(5, Math.min(followed, getCurve(sex, 'st', age) - 3));
+        return Math.max(5, Math.min(followed, getCurve(sex, 'st', age) - trainedGap));
       }
 
       // First age (from startSearch) at which a curve is at/below the
@@ -777,10 +785,7 @@
           const baseAge = findCrossingAge((a) => getCurve(sex, group, a), 30);
           const lift = liftCrossing(sex, group, T);
           const baseTxt = baseAge === null ? '95+' : `${Math.round(baseAge)}`;
-          if (!lift.everAbove) return 'Stays below line';
-          if (baseAge !== null && baseAge < T) {
-            return lift.age === null ? 'Back above to 95+' : `Back above to ~${Math.round(lift.age)}`;
-          }
+          if (!lift.everAbove) return `${baseTxt} → stays below`;
           if (lift.age === null) return `${baseTxt} → 95+`;
           const diff = Math.round(lift.age - baseAge);
           return diff > 0 ? `${baseTxt} → ${Math.round(lift.age)} (+${diff} yrs)` : `${baseTxt} → ${Math.round(lift.age)}`;
