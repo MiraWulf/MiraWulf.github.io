@@ -85,7 +85,7 @@
             Strength, capacity and ageing
           </h1>
           <p class="mt-1.5 text-sm sm:text-[15px] text-stone-600 max-w-2xl leading-relaxed">
-            Three illustrative trajectories across a lifetime. The index is set so that 100 is the modelled peak, around age 30, for someone who strength-trains consistently, averaged across men and women — the Male view sits a bit higher and the Female view a bit lower, because the difficulty zone represents absolute everyday tasks and women on average start with less strength reserve. It is not a measurement in kilograms, or a percentage of your own peak. Shaded regions show a broad illustrative spread between individuals, not a statistical confidence interval.
+            Three illustrative trajectories across a lifetime. The index is set so that 100 is the modelled peak, around age 30, for someone who strength-trains consistently, averaged across men and women — the Male view sits a bit higher and the Female view a bit lower, because the difficulty zone represents absolute everyday tasks and women on average start with less strength reserve. It is not a measurement in kilograms, or a percentage of your own peak. Individual variation around these averages is wide.
           </p>
         </div>
         <!-- Subtle pill indicator -->
@@ -100,21 +100,18 @@
         <div class="flex items-center gap-2">
           <span class="inline-flex items-center gap-1">
             <span class="w-4 h-[3px] rounded-full bg-[#0d8a5e]"></span>
-            <span class="w-4 h-2.5 rounded-sm bg-[#0d8a5e]/20"></span>
           </span>
           <span>Strength training</span>
         </div>
         <div class="flex items-center gap-2">
           <span class="inline-flex items-center gap-1">
             <span class="w-4 h-[3px] rounded-full bg-[#1e6ec4]"></span>
-            <span class="w-4 h-2.5 rounded-sm bg-[#1e6ec4]/20"></span>
           </span>
           <span>Active, no strength training</span>
         </div>
         <div class="flex items-center gap-2">
           <span class="inline-flex items-center gap-1">
             <span class="w-4 h-[3px] rounded-full bg-[#6b7280]"></span>
-            <span class="w-4 h-2.5 rounded-sm bg-[#6b7280]/20"></span>
           </span>
           <span>Sedentary</span>
         </div>
@@ -151,11 +148,6 @@
         </div>
       </div>
 
-      <!-- Variability bands toggle -->
-      <label class="inline-flex items-center gap-2 text-xs font-medium text-stone-600 cursor-pointer select-none">
-        <input type="checkbox" id="toggle-bands" checked class="w-4 h-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 accent-emerald-600 cursor-pointer" />
-        Show variability bands
-      </label>
     </section>
 
     <!-- SVG Chart Container -->
@@ -178,9 +170,6 @@
 
           <!-- Difficulty zone & line -->
           <g id="layer-difficulty" clip-path="url(#plot-clip)"></g>
-
-          <!-- Variability Bands Layer (Baseline + Dynamic) -->
-          <g id="layer-bands" clip-path="url(#plot-clip)"></g>
 
           <!-- Baseline Curves Layer -->
           <g id="layer-curves" clip-path="url(#plot-clip)"></g>
@@ -288,7 +277,7 @@
       <h2 class="text-sm font-semibold text-stone-900 mb-2">How to read this — and its limits</h2>
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong class="text-stone-800">This is a schematic, not a prediction.</strong> The curves are synthesised from broad patterns in the literature — strength typically peaks in early adulthood, declines gradually, then faster in later life, and older adults who have trained long-term tend to be substantially stronger than sedentary peers. No study measured these exact three lines.</li>
-        <li><strong class="text-stone-800">The red line is not a frailty diagnosis.</strong> Frailty and sarcopenia are assessed from several things together — strength, muscle quantity and quality, walking speed and physical performance, plus wider health and social factors. The line here simply marks where everyday tasks like rising from a chair or climbing stairs may start to feel hard for someone on the modelled average curve. The shaded bands show many people crossing it much earlier or later.</li>
+        <li><strong class="text-stone-800">The red line is not a frailty diagnosis.</strong> Frailty and sarcopenia are assessed from several things together — strength, muscle quantity and quality, walking speed and physical performance, plus wider health and social factors. The line here simply marks where everyday tasks like rising from a chair or climbing stairs may start to feel hard for someone on the modelled average curve. Many people cross it much earlier or later than the average curve.</li>
         <li><strong class="text-stone-800">Dashed lines assume consistent, progressive training that continues.</strong> Gains on a specific trained exercise are often larger than gains in general capacity — a meta-analysis in older adults found roughly 24–33% improvements on trained lifts — so this model deliberately uses smaller gains for its general index. Stopping training gives some of the benefit back.</li>
         <li><strong class="text-stone-800">Male and female curves differ mainly in reserve, not in a menopause cliff.</strong> The Both view is the average of the two; Male sits a bit higher and Female a bit lower because the difficulty zone stands for absolute tasks and women on average have less strength reserve to draw on, with a modest extra steepening for women across roughly ages 45–55. Evidence for accelerated lean-mass loss across the menopause transition exists but is modest and hard to separate from ordinary ageing, and in older adults men lose strength at least as fast in percentage terms — so no sharp drop at 50 is drawn.</li>
         <li><strong class="text-stone-800">Real lives are bumpier.</strong> Illness, injury, hospital stays, medication, body size, sex, genetics, nutrition and general activity all move an individual curve, sometimes in sudden steps that a smooth line cannot show.</li>
@@ -339,7 +328,6 @@
         startAge: 75,
         sex: 'both', // 'male' | 'female' | 'both'
         highlightGroup: 'both', // 'both' | 'sedentary' | 'active'
-        showBands: true,
         isDragging: false
       };
 
@@ -455,14 +443,6 @@
         return sex === 'male' ? avg + shift : avg - shift;
       };
 
-      // Illustrative individual spread (half-widths, widening with age).
-      // Not a confidence interval — real variation is wider still.
-      const bandWidth = (age, atPeak, at95) =>
-        age < 30 ? atPeak : atPeak + ((age - 30) / 65) * (at95 - atPeak);
-      const getSTBand = (age) => bandWidth(age, 5, 12);
-      const getActiveBand = (age) => bandWidth(age, 5, 11);
-      const getSedentaryBand = (age) => bandWidth(age, 5, 10);
-
       /**
        * Dynamic "starts lifting" trajectory from starting age T.
        * Assumes consistent progressive training that continues.
@@ -492,16 +472,18 @@
           const eased = 1 - (1 - t) * (1 - t); // most gain early
           return startVal + (peakVal - startVal) * eased;
         }
+        // After the initial gain, follow the trained curve's shape
+        // proportionally. (The previous version subtracted the trained
+        // curve's decline from its peak-age value, which flatlined for
+        // anyone starting before ~27: the trained curve is still rising
+        // then, so the "decline" stayed at zero for a decade-plus.)
+        // Late starters decline a little faster than lifelong trainers.
         const declineFactor = startAge >= 75 ? 1.2 : startAge >= 60 ? 1.1 : 1.0;
-        const decline = Math.max(0, getCurve(sex, 'st', peakAge) - getCurve(sex, 'st', age)) * declineFactor;
-        return Math.max(5, peakVal - decline);
-      }
-
-      // Dynamic uncertainty band for "Starts lifting" (wider for older starters)
-      function getLiftBand(startAge, age) {
-        const dt = Math.max(0, age - startAge);
-        const ageFactor = startAge > 60 ? 1.25 : 1.0;
-        return Math.min(9, (2 + Math.sqrt(dt) * 1.1) * ageFactor);
+        const trainedDelta = getCurve(sex, 'st', age) - getCurve(sex, 'st', peakAge);
+        const followed = trainedDelta >= 0
+          ? peakVal + trainedDelta * (peakVal / getCurve(sex, 'st', peakAge))
+          : peakVal + trainedDelta * declineFactor;
+        return Math.max(5, Math.min(followed, getCurve(sex, 'st', age) - 3));
       }
 
       // First age (from startSearch) at which a curve is at/below the
@@ -545,20 +527,6 @@
         for (let i = 1; i < pts.length; i++) {
           d += ` L ${xScale(pts[i][0]).toFixed(2)} ${yScale(pts[i][1]).toFixed(2)}`;
         }
-        return d;
-      }
-
-      // Build SVG closed area path for shaded variability band
-      function buildBandPath(upperPts, lowerPts) {
-        if (!upperPts.length || !lowerPts.length) return '';
-        let d = `M ${xScale(upperPts[0][0]).toFixed(2)} ${yScale(upperPts[0][1]).toFixed(2)}`;
-        for (let i = 1; i < upperPts.length; i++) {
-          d += ` L ${xScale(upperPts[i][0]).toFixed(2)} ${yScale(upperPts[i][1]).toFixed(2)}`;
-        }
-        for (let i = lowerPts.length - 1; i >= 0; i--) {
-          d += ` L ${xScale(lowerPts[i][0]).toFixed(2)} ${yScale(lowerPts[i][1]).toFixed(2)}`;
-        }
-        d += ' Z';
         return d;
       }
 
@@ -672,17 +640,14 @@
         label.textContent = 'Illustrative difficulty zone';
       }
 
-      // Render baseline curves and variability bands
+      // Render baseline curves
       function renderBaselines() {
-        const gBands = document.getElementById('layer-bands');
         const gCurves = document.getElementById('layer-curves');
-        gBands.innerHTML = '';
         gCurves.innerHTML = '';
 
         const ages = [];
         for (let a = AGE_MIN; a <= AGE_MAX; a += 0.5) ages.push(a);
 
-        const bandFns = { st: getSTBand, active: getActiveBand, sedentary: getSedentaryBand };
         const dimmed = (id) =>
           (id === 'active' && state.highlightGroup === 'sedentary') ||
           (id === 'sedentary' && state.highlightGroup === 'active');
@@ -690,17 +655,6 @@
         ['st', 'active', 'sedentary'].forEach((id) => {
           const fn = (a) => getCurve(state.sex, id, a);
           const meanPts = ages.map((a) => [a, fn(a)]);
-          // Variability bands only in single-sex views; in Both (the
-          // average) they just muddy the comparison.
-          if (state.showBands && state.sex !== 'both') {
-            const up = ages.map((a) => [a, Math.min(Y_MAX, fn(a) + bandFns[id](a))]);
-            const lo = ages.map((a) => [a, Math.max(Y_MIN, fn(a) - bandFns[id](a))]);
-            el('path', {
-              d: buildBandPath(up, lo),
-              fill: COLORS[id],
-              'fill-opacity': dimmed(id) ? 0.05 : 0.15
-            }, gBands);
-          }
           el('path', {
             d: buildLinePath(meanPts),
             fill: 'none',
@@ -744,22 +698,6 @@
           for (let a = T; a <= AGE_MAX; a += 0.5) {
             const v = getLiftTrajectory(state.sex, grp, T, a);
             if (v !== null) pts.push([a, v]);
-          }
-
-          // Variability band around "Starts lifting", in the source
-          // group's colour; hidden in Both view like the baseline bands
-          if (state.showBands && state.sex !== 'both' && pts.length > 1) {
-            const up = pts.map(([a, v]) => [a, Math.min(Y_MAX, v + getLiftBand(T, a))]);
-            const lo = pts.map(([a, v]) => [a, Math.max(Y_MIN, v - getLiftBand(T, a))]);
-            el('path', {
-              d: buildBandPath(up, lo),
-              fill: COLORS[grp],
-              'fill-opacity': 0.11,
-              stroke: COLORS[grp],
-              'stroke-opacity': 0.25,
-              'stroke-width': 1,
-              'stroke-dasharray': '4 4'
-            }, gDyn);
           }
 
           // Main "Starts lifting" dashed line, matching the solid line it stems from
@@ -927,12 +865,6 @@
           });
           renderAll();
         });
-      });
-
-      // Variability bands toggle
-      document.getElementById('toggle-bands').addEventListener('change', (e) => {
-        state.showBands = e.target.checked;
-        renderAll();
       });
 
       // Direct scrubbing on SVG (mouse & touch pointer events)
