@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strength, capacity and ageing — MiraWulf</title>
+  <meta name="description" content="An interactive, illustrative look at how strength and physical capacity change across a lifetime, and what starting strength training at different ages might change." />
+  <link rel="icon" type="image/webp" href="data:image/webp;base64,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" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Base typography and minimalist data-journalism styling */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f4f2;
+      color: #1a1a1a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom range slider styled cleanly */
+    input[type="range"].age-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].age-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0d8a5e;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(13, 138, 94, 0.35), 0 0 0 1px rgba(13, 138, 94, 0.2);
+      cursor: grab;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    input[type="range"].age-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      box-shadow: 0 3px 10px rgba(13, 138, 94, 0.45), 0 0 0 1px rgba(13, 138, 94, 0.3);
+    }
+    input[type="range"].age-slider::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.05);
+    }
+    input[type="range"].age-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0d8a5e;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(13, 138, 94, 0.35), 0 0 0 1px rgba(13, 138, 94, 0.2);
+      cursor: grab;
+    }
+
+    /* Prevent text selection while scrubbing directly on SVG */
+    .chart-scrub-area {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: ew-resize;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:py-10 sm:px-6 flex items-start justify-center">
+  <!-- Main Editorial Card Container -->
+  <main class="w-full max-w-4xl bg-white rounded-2xl shadow-sm border border-stone-200/80 overflow-hidden">
+    
+    <!-- Header Section -->
+    <header class="px-5 pt-6 pb-4 sm:px-8 sm:pt-8 sm:pb-5 border-b border-stone-100">
+      <a href="../" class="inline-flex items-center gap-2.5 mb-5 text-stone-900 font-semibold text-[17px] no-underline hover:opacity-80 transition" aria-label="MiraWulf home">
+        <img src="data:image/webp;base64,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" alt="" width="38" height="38" class="w-[38px] h-[38px] rounded-[10px] border border-stone-200 shadow-sm" />
+        MiraWulf
+      </a>
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-[28px] font-bold tracking-tight text-stone-900 leading-tight">
+            Strength, capacity and ageing
+          </h1>
+          <p class="mt-1.5 text-sm sm:text-[15px] text-stone-600 max-w-2xl leading-relaxed">
+            Three illustrative trajectories across a lifetime. The index is set so that 100 is the modelled peak, around age 30, for someone who strength-trains consistently — it is not a measurement in kilograms, or a percentage of your own peak. Shaded regions show a broad illustrative spread between individuals, not a statistical confidence interval.
+          </p>
+        </div>
+        <!-- Subtle pill indicator -->
+        <div class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-800 text-xs font-medium self-start">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+          Illustrative model
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-[13px] font-medium text-stone-700">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1">
+            <span class="w-4 h-[3px] rounded-full bg-[#0d8a5e]"></span>
+            <span class="w-4 h-2.5 rounded-sm bg-[#0d8a5e]/20"></span>
+          </span>
+          <span>Strength training</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1">
+            <span class="w-4 h-[3px] rounded-full bg-[#1e6ec4]"></span>
+            <span class="w-4 h-2.5 rounded-sm bg-[#1e6ec4]/20"></span>
+          </span>
+          <span>Active, no strength training</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1">
+            <span class="w-4 h-[3px] rounded-full bg-[#6b7280]"></span>
+            <span class="w-4 h-2.5 rounded-sm bg-[#6b7280]/20"></span>
+          </span>
+          <span>Sedentary</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 border-t-[3px] border-dashed border-[#0d8a5e]"></span>
+          <span>Starts lifting (at selected age)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-[2px] bg-[#b93838]"></span>
+          <span>Illustrative difficulty zone</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls Toolbar -->
+    <section class="px-5 py-3 sm:px-8 bg-stone-50/70 border-b border-stone-100 flex flex-wrap items-center justify-between gap-3">
+      <!-- Baseline group highlight toggle -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-medium text-stone-500">Highlight group:</span>
+        <div class="inline-flex rounded-lg bg-stone-200/70 p-0.5 text-xs font-medium" role="group" aria-label="Baseline group to highlight">
+          <button data-group="both" class="group-btn px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-xs transition">Both</button>
+          <button data-group="sedentary" class="group-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition">Sedentary</button>
+          <button data-group="active" class="group-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition">Active, no strength training</button>
+        </div>
+      </div>
+
+      <!-- Variability bands toggle -->
+      <label class="inline-flex items-center gap-2 text-xs font-medium text-stone-600 cursor-pointer select-none">
+        <input type="checkbox" id="toggle-bands" checked class="w-4 h-4 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 accent-emerald-600 cursor-pointer" />
+        Show variability bands
+      </label>
+    </section>
+
+    <!-- SVG Chart Container -->
+    <section class="px-2 pt-4 pb-2 sm:px-6 sm:pt-6">
+      <div class="relative w-full">
+        <svg id="chart-svg" viewBox="0 0 860 440" class="w-full h-auto block chart-scrub-area" role="img" aria-label="Interactive chart showing illustrative strength and physical capacity trajectories across ages 18 to 95">
+          <!-- Definitions for clip paths and gradients -->
+          <defs>
+            <clipPath id="plot-clip">
+              <rect x="64" y="24" width="768" height="360"></rect>
+            </clipPath>
+            <linearGradient id="difficulty-tint" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#dc2626" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#dc2626" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          <!-- Static Grid, Axes, and Labels Layer -->
+          <g id="layer-grid"></g>
+
+          <!-- Difficulty zone & line -->
+          <g id="layer-difficulty" clip-path="url(#plot-clip)"></g>
+
+          <!-- Variability Bands Layer (Baseline + Dynamic) -->
+          <g id="layer-bands" clip-path="url(#plot-clip)"></g>
+
+          <!-- Baseline Curves Layer -->
+          <g id="layer-curves" clip-path="url(#plot-clip)"></g>
+
+          <!-- Dynamic "Starts lifting" Curves Layer -->
+          <g id="layer-dynamic" clip-path="url(#plot-clip)"></g>
+
+          <!-- Interactive Overlay (Guide line, markers, crisp label) -->
+          <g id="layer-interactive"></g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Interactive Age Scrubber Slider -->
+    <section class="px-5 pt-2 pb-5 sm:px-8 border-b border-stone-100">
+      <div class="flex items-center justify-between mb-2">
+        <label for="age-slider" class="text-xs sm:text-sm font-semibold text-stone-800">
+          Drag to choose age you start lifting
+        </label>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-stone-500 hidden sm:inline">or drag directly on the chart</span>
+          <span id="slider-age-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white tabular-nums">
+            Age 75
+          </span>
+        </div>
+      </div>
+      <div class="relative flex items-center">
+        <input id="age-slider" type="range" min="18" max="90" step="1" value="75" class="age-slider" aria-label="Starting age for strength training" />
+      </div>
+      <div class="relative h-4 text-[11px] font-medium text-stone-400 mt-1.5 tabular-nums" aria-hidden="true">
+        <span class="absolute -translate-x-1/2" style="left:0%">18</span>
+        <span class="absolute -translate-x-1/2" style="left:16.7%">30</span>
+        <span class="absolute -translate-x-1/2" style="left:30.6%">40</span>
+        <span class="absolute -translate-x-1/2" style="left:44.4%">50</span>
+        <span class="absolute -translate-x-1/2" style="left:58.3%">60</span>
+        <span class="absolute -translate-x-1/2" style="left:72.2%">70</span>
+        <span class="absolute -translate-x-1/2" style="left:86.1%">80</span>
+        <span class="absolute -translate-x-1/2" style="left:100%">90</span>
+      </div>
+    </section>
+
+    <!-- Dynamic Real-Time Readout Panel -->
+    <section class="px-5 py-5 sm:px-8 sm:py-6 bg-stone-50/50">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4">
+        <!-- Metric 1: Start Age -->
+        <div class="bg-white rounded-xl border border-stone-200/80 p-3.5 sm:p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Selected Start Age</div>
+          <div id="readout-age" class="mt-1 text-2xl sm:text-3xl font-bold text-stone-900 tabular-nums">Age 75</div>
+          <div id="readout-stage" class="mt-0.5 text-xs text-emerald-700 font-medium">Starting later still helps</div>
+        </div>
+
+        <!-- Metric 2: Estimated Capacity Gain (3-5 yrs) -->
+        <div class="bg-white rounded-xl border border-stone-200/80 p-3.5 sm:p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Index gain after 4 years</div>
+          <div class="mt-1.5 space-y-1">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-stone-600 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span>Sedentary
+              </span>
+              <span id="readout-gain-sed" class="font-bold text-emerald-700 tabular-nums">+18%</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-stone-600 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#1e6ec4]"></span>Active, no training
+              </span>
+              <span id="readout-gain-act" class="font-bold text-emerald-700 tabular-nums">+12%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric 3: Years Above Frailty Threshold Gained -->
+        <div class="bg-white rounded-xl border border-stone-200/80 p-3.5 sm:p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Difficulty-zone crossing</div>
+          <div class="mt-1.5 space-y-1">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-stone-600 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span>Sedentary
+              </span>
+              <span id="readout-yrs-sed" class="font-bold text-stone-900 tabular-nums">77 → 86 (+10 yrs)</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-stone-600 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#1e6ec4]"></span>Active, no training
+              </span>
+              <span id="readout-yrs-act" class="font-bold text-stone-900 tabular-nums">86 → 94 (+8 yrs)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tailored Scientific Context Note -->
+      <div class="bg-white rounded-xl border border-emerald-200/70 p-3.5 sm:p-4 flex items-start gap-3">
+        <div class="shrink-0 w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200/60 flex items-center justify-center text-emerald-700 font-bold text-sm mt-0.5">
+          i
+        </div>
+        <div class="text-xs sm:text-[13.5px] text-stone-700 leading-relaxed">
+          <span class="font-semibold text-stone-900">Context: </span>
+          <span id="readout-note">Adults in their late 70s, 80s and beyond still gain strength with progressive training, though starting very late from a sedentary base may not get the modelled average back above the difficulty line. Individual results vary widely, and any gain helps with everyday tasks.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Caveats and sources -->
+    <section class="px-5 py-5 sm:px-8 sm:py-6 border-t border-stone-100 text-[13px] text-stone-600 leading-relaxed">
+      <h2 class="text-sm font-semibold text-stone-900 mb-2">How to read this — and its limits</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong class="text-stone-800">This is a schematic, not a prediction.</strong> The curves are synthesised from broad patterns in the literature — strength typically peaks in early adulthood, declines gradually, then faster in later life, and older adults who have trained long-term tend to be substantially stronger than sedentary peers. No study measured these exact three lines.</li>
+        <li><strong class="text-stone-800">The red line is not a frailty diagnosis.</strong> Frailty and sarcopenia are assessed from several things together — strength, muscle quantity and quality, walking speed and physical performance, plus wider health and social factors. The line here simply marks where everyday tasks like rising from a chair or climbing stairs may start to feel hard for someone on the modelled average curve. The shaded bands show many people crossing it much earlier or later.</li>
+        <li><strong class="text-stone-800">Dashed lines assume consistent, progressive training that continues.</strong> Gains on a specific trained exercise are often larger than gains in general capacity — a meta-analysis in older adults found roughly 24–33% improvements on trained lifts — so this model deliberately uses smaller gains for its general index. Stopping training gives some of the benefit back.</li>
+        <li><strong class="text-stone-800">Real lives are bumpier.</strong> Illness, injury, hospital stays, medication, body size, sex, genetics, nutrition and general activity all move an individual curve, sometimes in sudden steps that a smooth line cannot show.</li>
+        <li>This page is general information, not medical advice. If you have pain, falls, a long-term condition, or have been inactive for a long time, talk to a clinician or physiotherapist about starting safely.</li>
+      </ul>
+      <h3 class="text-sm font-semibold text-stone-900 mt-4 mb-1.5">Sources behind the broad patterns</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><a class="text-emerald-700 underline underline-offset-2 hover:text-emerald-900" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6202460/" target="_blank" rel="noopener">Wilkinson, Piasecki &amp; Atherton (2018)</a> — age-related loss of muscle mass and function.</li>
+        <li><a class="text-emerald-700 underline underline-offset-2 hover:text-emerald-900" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2892859/" target="_blank" rel="noopener">Peterson et al. (2010)</a> — meta-analysis of resistance exercise and strength in older adults.</li>
+        <li><a class="text-emerald-700 underline underline-offset-2 hover:text-emerald-900" href="https://pubmed.ncbi.nlm.nih.gov/28786909/" target="_blank" rel="noopener">Unhjem et al. (2019)</a> — long-term strength-trained master athletes vs active and sedentary older adults.</li>
+        <li><a class="text-emerald-700 underline underline-offset-2 hover:text-emerald-900" href="https://doi.org/10.1093/ageing/afy169" target="_blank" rel="noopener">Cruz-Jentoft et al. (2019, EWGSOP2)</a> — how sarcopenia is actually defined and diagnosed.</li>
+      </ul>
+      <a href="../" class="inline-flex items-center gap-2 mt-5 text-stone-700 font-medium no-underline hover:opacity-80 transition">
+        <img src="data:image/webp;base64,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" alt="" width="24" height="24" class="w-6 h-6 rounded-md border border-stone-200" />
+        Back to MiraWulf
+      </a>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Strength, capacity and ageing — illustrative interactive chart.
+     * Index: 100 = modelled peak (~age 30) for consistent strength training.
+     * Curves are a schematic synthesis of broad literature patterns, not
+     * measurements or individual predictions. See caveats on the page.
+     */
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      // Chart layout dimensions (in SVG viewBox units)
+      const MARGIN = { top: 24, right: 28, bottom: 56, left: 64 };
+      const WIDTH = 860;
+      const HEIGHT = 440;
+      const PLOT_W = WIDTH - MARGIN.left - MARGIN.right; // 768
+      const PLOT_H = HEIGHT - MARGIN.top - MARGIN.bottom; // 360
+
+      const AGE_MIN = 18;
+      const AGE_MAX = 95;
+      const Y_MIN = 0;
+      const Y_MAX = 105;
+      const DIFFICULTY_Y = 35; // illustrative only — not a clinical frailty cut-off
+
+      // App state
+      let state = {
+        startAge: 75,
+        highlightGroup: 'both', // 'both' | 'sedentary' | 'active'
+        showBands: true,
+        isDragging: false
+      };
+
+      // Color palette (data-journalism inspired)
+      const COLORS = {
+        st: '#0d8a5e',
+        active: '#1e6ec4',
+        sedentary: '#6b7280',
+        frailty: '#b93838',
+        grid: '#e7e5e4',
+        axisText: '#78716c'
+      };
+
+      // Scale helpers
+      const xScale = (age) => MARGIN.left + ((age - AGE_MIN) / (AGE_MAX - AGE_MIN)) * PLOT_W;
+      const yScale = (val) => MARGIN.top + PLOT_H - ((val - Y_MIN) / (Y_MAX - Y_MIN)) * PLOT_H;
+      const xInvert = (px) => {
+        const ratio = (px - MARGIN.left) / PLOT_W;
+        return AGE_MIN + ratio * (AGE_MAX - AGE_MIN);
+      };
+
+      // Smooth linear interpolation over control points
+      function interpolatePoints(points, age) {
+        if (age <= points[0][0]) return points[0][1];
+        if (age >= points[points.length - 1][0]) return points[points.length - 1][1];
+        for (let i = 0; i < points.length - 1; i++) {
+          const [x0, y0] = points[i];
+          const [x1, y1] = points[i + 1];
+          if (age >= x0 && age <= x1) {
+            const t = (age - x0) / (x1 - x0);
+            // Smoothstep easing for more natural biological transitions
+            const s = t * t * (3 - 2 * t);
+            return y0 + (y1 - y0) * s;
+          }
+        }
+        return points[points.length - 1][1];
+      }
+
+      /**
+       * Illustrative control points [age, index].
+       * Broad shape only: peak in early adulthood, gradual decline, then
+       * faster decline in later life; long-term trained older adults retain
+       * a large strength advantage over active and sedentary peers.
+       * Modelled averages cross the difficulty line (35) at ~77 (sedentary)
+       * and ~86 (active); the trained curve stays above it to 95.
+       */
+      const ST_POINTS = [
+        [18, 72], [25, 92], [30, 100], [40, 97], [50, 92], [60, 85],
+        [70, 76], [80, 66], [90, 55], [95, 50]
+      ];
+      const ACT_POINTS = [
+        [18, 66], [25, 80], [30, 84], [40, 80], [50, 73], [60, 64],
+        [70, 53], [80, 42], [90, 31], [95, 26]
+      ];
+      const SED_POINTS = [
+        [18, 62], [25, 74], [30, 76], [40, 70], [50, 61], [60, 52],
+        [70, 42], [80, 32], [90, 23], [95, 19]
+      ];
+
+      // Mean trajectory functions
+      const getST = (age) => interpolatePoints(ST_POINTS, age);
+      const getActive = (age) => interpolatePoints(ACT_POINTS, age);
+      const getSedentary = (age) => interpolatePoints(SED_POINTS, age);
+
+      // Illustrative individual spread (half-widths, widening with age).
+      // Not a confidence interval — real variation is wider still.
+      const bandWidth = (age, atPeak, at95) =>
+        age < 30 ? atPeak : atPeak + ((age - 30) / 65) * (at95 - atPeak);
+      const getSTBand = (age) => bandWidth(age, 5, 12);
+      const getActiveBand = (age) => bandWidth(age, 5, 11);
+      const getSedentaryBand = (age) => bandWidth(age, 5, 10);
+
+      /**
+       * Dynamic "starts lifting" trajectory from starting age T.
+       * Assumes consistent progressive training that continues.
+       * Peak index gain is deliberately smaller than typical gains on a
+       * specific trained lift, because this index represents general
+       * capacity. Peak is reached at ~3 years, capped just below the
+       * lifelong-trained curve; after that, decline follows roughly the
+       * trained slope (a little faster for late starters).
+       */
+      function getLiftTrajectory(group, startAge, age) {
+        if (age < startAge) return null;
+        const baseFn = group === 'sedentary' ? getSedentary : getActive;
+        const startVal = baseFn(startAge);
+
+        const gainPoints = group === 'sedentary'
+          ? [[18, 0.28], [30, 0.26], [45, 0.24], [60, 0.22], [75, 0.20], [90, 0.18]]
+          : [[18, 0.20], [30, 0.18], [45, 0.16], [60, 0.15], [75, 0.14], [90, 0.12]];
+        const gainFraction = interpolatePoints(gainPoints, startAge);
+
+        const peakAge = Math.min(95, startAge + 3);
+        const peakVal = Math.max(
+          startVal,
+          Math.min(startVal * (1 + gainFraction), getST(peakAge) - 3)
+        );
+
+        if (age <= peakAge) {
+          const t = (age - startAge) / Math.max(1, peakAge - startAge);
+          const eased = 1 - (1 - t) * (1 - t); // most gain early
+          return startVal + (peakVal - startVal) * eased;
+        }
+        const declineFactor = startAge >= 75 ? 1.2 : startAge >= 60 ? 1.1 : 1.0;
+        const decline = Math.max(0, getST(peakAge) - getST(age)) * declineFactor;
+        return Math.max(5, peakVal - decline);
+      }
+
+      // Dynamic uncertainty band for "Starts lifting" (wider for older starters)
+      function getLiftBand(startAge, age) {
+        const dt = Math.max(0, age - startAge);
+        const ageFactor = startAge > 60 ? 1.25 : 1.0;
+        return Math.min(9, (2 + Math.sqrt(dt) * 1.1) * ageFactor);
+      }
+
+      // First age (from startSearch) at which a curve is at/below the
+      // illustrative difficulty line, or null if it stays above to 95.
+      function findCrossingAge(fn, startSearch = 30) {
+        for (let a = startSearch; a <= 95; a += 0.25) {
+          const val = fn(a);
+          if (val !== null && val <= DIFFICULTY_Y) return a;
+        }
+        return null;
+      }
+
+      // Crossing age for a "starts lifting" curve, handling the case where
+      // the person starts below the line: only count a crossing that
+      // happens after training has lifted them back above it.
+      // Returns { age, everAbove } — age null means no crossing by 95.
+      function liftCrossing(group, startAge) {
+        let everAbove = false;
+        for (let a = startAge; a <= 95; a += 0.25) {
+          const val = getLiftTrajectory(group, startAge, a);
+          if (val > DIFFICULTY_Y) everAbove = true;
+          else if (everAbove) return { age: a, everAbove };
+        }
+        return { age: null, everAbove };
+      }
+
+      // DOM helpers for SVG
+      function el(tag, attrs = {}, parent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, v);
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      // Build SVG line path from array of [age, value]
+      function buildLinePath(pts) {
+        if (!pts.length) return '';
+        let d = `M ${xScale(pts[0][0]).toFixed(2)} ${yScale(pts[0][1]).toFixed(2)}`;
+        for (let i = 1; i < pts.length; i++) {
+          d += ` L ${xScale(pts[i][0]).toFixed(2)} ${yScale(pts[i][1]).toFixed(2)}`;
+        }
+        return d;
+      }
+
+      // Build SVG closed area path for shaded variability band
+      function buildBandPath(upperPts, lowerPts) {
+        if (!upperPts.length || !lowerPts.length) return '';
+        let d = `M ${xScale(upperPts[0][0]).toFixed(2)} ${yScale(upperPts[0][1]).toFixed(2)}`;
+        for (let i = 1; i < upperPts.length; i++) {
+          d += ` L ${xScale(upperPts[i][0]).toFixed(2)} ${yScale(upperPts[i][1]).toFixed(2)}`;
+        }
+        for (let i = lowerPts.length - 1; i >= 0; i--) {
+          d += ` L ${xScale(lowerPts[i][0]).toFixed(2)} ${yScale(lowerPts[i][1]).toFixed(2)}`;
+        }
+        d += ' Z';
+        return d;
+      }
+
+      // Render static grid & axes
+      function renderGrid() {
+        const g = document.getElementById('layer-grid');
+        g.innerHTML = '';
+
+        // Horizontal grid lines
+        const yTicks = [0, 25, 50, 75, 100];
+        yTicks.forEach((t) => {
+          const py = yScale(t);
+          el('line', {
+            x1: MARGIN.left,
+            y1: py,
+            x2: WIDTH - MARGIN.right,
+            y2: py,
+            stroke: t === 0 ? '#d6d3d1' : COLORS.grid,
+            'stroke-width': t === 0 ? 1.2 : 1
+          }, g);
+
+          const txt = el('text', {
+            x: MARGIN.left - 10,
+            y: py + 4,
+            'text-anchor': 'end',
+            fill: COLORS.axisText,
+            'font-size': '11.5',
+            'font-weight': '500'
+          }, g);
+          txt.textContent = t;
+        });
+
+        // Vertical grid lines & X-axis labels
+        const xTicks = [20, 30, 40, 50, 60, 70, 80, 90];
+        xTicks.forEach((age) => {
+          const px = xScale(age);
+          el('line', {
+            x1: px,
+            y1: MARGIN.top,
+            x2: px,
+            y2: MARGIN.top + PLOT_H,
+            stroke: '#f0efed',
+            'stroke-width': 1
+          }, g);
+
+          const txt = el('text', {
+            x: px,
+            y: MARGIN.top + PLOT_H + 22,
+            'text-anchor': 'middle',
+            fill: COLORS.axisText,
+            'font-size': '12',
+            'font-weight': '500'
+          }, g);
+          txt.textContent = age;
+        });
+
+        // X-axis title
+        const xTitle = el('text', {
+          x: MARGIN.left + PLOT_W / 2,
+          y: HEIGHT - 12,
+          'text-anchor': 'middle',
+          fill: '#57534e',
+          'font-size': '13',
+          'font-weight': '600'
+        }, g);
+        xTitle.textContent = 'Age';
+
+        // Y-axis title (rotated)
+        const yTitle = el('text', {
+          x: 18,
+          y: MARGIN.top + PLOT_H / 2,
+          'text-anchor': 'middle',
+          fill: '#57534e',
+          'font-size': '13',
+          'font-weight': '600',
+          transform: `rotate(-90 18 ${MARGIN.top + PLOT_H / 2})`
+        }, g);
+        yTitle.textContent = 'Strength / capacity index';
+      }
+
+      // Render Frailty zone and threshold line
+      function renderDifficulty() {
+        const g = document.getElementById('layer-difficulty');
+        g.innerHTML = '';
+
+        const fy = yScale(DIFFICULTY_Y);
+        el('rect', {
+          x: MARGIN.left,
+          y: fy,
+          width: PLOT_W,
+          height: MARGIN.top + PLOT_H - fy,
+          fill: 'url(#difficulty-tint)'
+        }, g);
+
+        el('line', {
+          x1: MARGIN.left,
+          y1: fy,
+          x2: WIDTH - MARGIN.right,
+          y2: fy,
+          stroke: COLORS.frailty,
+          'stroke-width': 1.8
+        }, g);
+
+        const label = el('text', {
+          x: MARGIN.left + 8,
+          y: fy - 7,
+          fill: COLORS.frailty,
+          'font-size': '11.5',
+          'font-weight': '600'
+        }, g);
+        label.textContent = 'Illustrative difficulty zone';
+      }
+
+      // Render baseline curves and variability bands
+      function renderBaselines() {
+        const gBands = document.getElementById('layer-bands');
+        const gCurves = document.getElementById('layer-curves');
+        gBands.innerHTML = '';
+        gCurves.innerHTML = '';
+
+        const ages = [];
+        for (let a = AGE_MIN; a <= AGE_MAX; a += 1) ages.push(a);
+
+        const configs = [
+          { id: 'st', fn: getST, bandFn: getSTBand, color: COLORS.st, bandOp: 0.14, opacity: 1 },
+          {
+            id: 'active',
+            fn: getActive,
+            bandFn: getActiveBand,
+            color: COLORS.active,
+            bandOp: state.highlightGroup === 'sedentary' ? 0.05 : 0.14,
+            opacity: state.highlightGroup === 'sedentary' ? 0.28 : 1
+          },
+          {
+            id: 'sedentary',
+            fn: getSedentary,
+            bandFn: getSedentaryBand,
+            color: COLORS.sedentary,
+            bandOp: state.highlightGroup === 'active' ? 0.05 : 0.16,
+            opacity: state.highlightGroup === 'active' ? 0.28 : 1
+          }
+        ];
+
+        configs.forEach((cfg) => {
+          const meanPts = ages.map((a) => [a, cfg.fn(a)]);
+          if (state.showBands) {
+            const up = ages.map((a) => [a, Math.min(Y_MAX, cfg.fn(a) + cfg.bandFn(a))]);
+            const lo = ages.map((a) => [a, Math.max(Y_MIN, cfg.fn(a) - cfg.bandFn(a))]);
+            el('path', {
+              d: buildBandPath(up, lo),
+              fill: cfg.color,
+              'fill-opacity': cfg.bandOp
+            }, gBands);
+          }
+
+          el('path', {
+            d: buildLinePath(meanPts),
+            fill: 'none',
+            stroke: cfg.color,
+            'stroke-width': 2.6,
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+            opacity: cfg.opacity
+          }, gCurves);
+        });
+      }
+
+      // Render dynamic "Starts lifting" dashed trajectories & guide markers
+      function renderDynamic() {
+        const gDyn = document.getElementById('layer-dynamic');
+        const gInt = document.getElementById('layer-interactive');
+        gDyn.innerHTML = '';
+        gInt.innerHTML = '';
+
+        const T = state.startAge;
+        const pxT = xScale(T);
+
+        // Vertical dashed guide line at selected age
+        el('line', {
+          x1: pxT,
+          y1: MARGIN.top,
+          x2: pxT,
+          y2: MARGIN.top + PLOT_H,
+          stroke: '#9ca3af',
+          'stroke-width': 1.2,
+          'stroke-dasharray': '4 4',
+          opacity: 0.75
+        }, gInt);
+
+        const groups = [];
+        if (state.highlightGroup === 'both' || state.highlightGroup === 'active') groups.push('active');
+        if (state.highlightGroup === 'both' || state.highlightGroup === 'sedentary') groups.push('sedentary');
+
+        groups.forEach((grp) => {
+          const pts = [];
+          for (let a = T; a <= AGE_MAX; a += 0.5) {
+            const v = getLiftTrajectory(grp, T, a);
+            if (v !== null) pts.push([a, v]);
+          }
+
+          // Optional dashed-green variability band around "Starts lifting"
+          if (state.showBands && pts.length > 1) {
+            const up = pts.map(([a, v]) => [a, Math.min(Y_MAX, v + getLiftBand(T, a))]);
+            const lo = pts.map(([a, v]) => [a, Math.max(Y_MIN, v - getLiftBand(T, a))]);
+            el('path', {
+              d: buildBandPath(up, lo),
+              fill: COLORS.st,
+              'fill-opacity': 0.11,
+              stroke: COLORS.st,
+              'stroke-opacity': 0.25,
+              'stroke-width': 1,
+              'stroke-dasharray': '4 4'
+            }, gDyn);
+          }
+
+          // Main "Starts lifting" dashed green line
+          el('path', {
+            d: buildLinePath(pts),
+            fill: 'none',
+            stroke: COLORS.st,
+            'stroke-width': 2.6,
+            'stroke-dasharray': '6 4',
+            'stroke-linecap': 'round'
+          }, gDyn);
+
+          // Branching circular marker at age T
+          const startY = grp === 'sedentary' ? getSedentary(T) : getActive(T);
+          const py = yScale(startY);
+          el('circle', {
+            cx: pxT,
+            cy: py,
+            r: 5.5,
+            fill: COLORS.st,
+            stroke: '#ffffff',
+            'stroke-width': 2
+          }, gInt);
+        });
+
+        // Crisp "Starts lifting" label positioned cleanly near the top-most marker
+        const topMarkerY = state.highlightGroup === 'sedentary' ? getSedentary(T) : getActive(T);
+        const labelAnchor = T > 80 ? 'end' : 'middle';
+        const labelX = T > 80 ? pxT - 10 : pxT;
+        const labelY = Math.max(MARGIN.top + 16, yScale(topMarkerY) - 18);
+
+        // Background pill for readability
+        const pillW = 86;
+        const pillH = 22;
+        const pillX = labelAnchor === 'end' ? labelX - pillW + 4 : labelX - pillW / 2;
+        el('rect', {
+          x: pillX,
+          y: labelY - 15,
+          width: pillW,
+          height: pillH,
+          rx: 6,
+          fill: '#ffffff',
+          'fill-opacity': 0.92,
+          stroke: '#d1fae5',
+          'stroke-width': 1
+        }, gInt);
+
+        const lbl = el('text', {
+          x: pillX + pillW / 2,
+          y: labelY,
+          'text-anchor': 'middle',
+          fill: '#065f46',
+          'font-size': '11.5',
+          'font-weight': '700'
+        }, gInt);
+        lbl.textContent = `Starts lifting (${T})`;
+      }
+
+      // Update dynamic readout panel with real-time science metrics
+      function updateReadout() {
+        const T = state.startAge;
+        document.getElementById('slider-age-badge').textContent = `Age ${T}`;
+        document.getElementById('readout-age').textContent = `Age ${T}`;
+
+        // Modelled index gain after 4 years, vs the starting point.
+        // (Compared with not starting at all, the gap is larger, because
+        // the baseline curve keeps declining over those 4 years.)
+        const targetAge = Math.min(95, T + 4);
+        const sedPct = Math.round((getLiftTrajectory('sedentary', T, targetAge) / getSedentary(T) - 1) * 100);
+        const actPct = Math.round((getLiftTrajectory('active', T, targetAge) / getActive(T) - 1) * 100);
+        document.getElementById('readout-gain-sed').textContent = `+${Math.max(0, sedPct)}%`;
+        document.getElementById('readout-gain-act').textContent = `+${Math.max(0, actPct)}%`;
+
+        // Age at which each modelled average crosses the difficulty line,
+        // without vs with starting to lift at the selected age.
+        function formatCrossing(group, baseFn) {
+          const baseAge = findCrossingAge(baseFn, 30);
+          const lift = liftCrossing(group, T);
+          const baseTxt = baseAge === null ? '95+' : `${Math.round(baseAge)}`;
+          if (!lift.everAbove) return 'Stays below line';
+          if (baseAge !== null && baseAge < T) {
+            return lift.age === null ? 'Back above to 95+' : `Back above to ~${Math.round(lift.age)}`;
+          }
+          if (lift.age === null) return `${baseTxt} → 95+`;
+          const diff = Math.round(lift.age - baseAge);
+          return diff > 0 ? `${baseTxt} → ${Math.round(lift.age)} (+${diff} yrs)` : `${baseTxt} → ${Math.round(lift.age)}`;
+        }
+        document.getElementById('readout-yrs-sed').textContent = formatCrossing('sedentary', getSedentary);
+        document.getElementById('readout-yrs-act').textContent = formatCrossing('active', getActive);
+
+        // Stage label & tailored physiological context note
+        let stage = '';
+        let note = '';
+        if (T < 30) {
+          stage = 'Building your peak';
+          note = 'Training in your late teens and 20s helps build peak muscle mass, strength and bone density — the largest reserve to draw on in later decades. How high that peak is still varies a lot between people.';
+        } else if (T < 45) {
+          stage = 'Holding on to your peak';
+          note = 'Decline is usually still slow in your 30s and early 40s, so this is a good time to build strength and the training habit before losses accelerate. You can still get close to where lifelong lifters are.';
+        } else if (T < 60) {
+          stage = 'Midlife: still very trainable';
+          note = 'Midlife muscle still responds well. Gains on a specific exercise can be large; gains in general capacity, as modelled here, are more modest — but they move you onto a much flatter decline curve.';
+        } else if (T < 75) {
+          stage = 'Healthy ageing and resilience';
+          note = 'In your 60s and early 70s, strength still improves substantially with training — meta-analyses in older adults find roughly 24–33% gains on trained lifts. Balance and mobility work matter alongside strength.';
+        } else {
+          stage = 'Starting later still helps';
+          note = 'Adults in their late 70s, 80s and beyond still gain strength with progressive training, though starting very late from a sedentary base may not get the modelled average back above the difficulty line. Individual results vary widely, and any gain helps with everyday tasks.';
+        }
+
+        document.getElementById('readout-stage').textContent = stage;
+        document.getElementById('readout-note').textContent = note;
+      }
+
+      // Master render function
+      function renderAll() {
+        renderBaselines();
+        renderDynamic();
+        updateReadout();
+      }
+
+      // Update start age safely from any input source
+      function setStartAge(age) {
+        const clamped = Math.max(18, Math.min(90, Math.round(age)));
+        if (clamped !== state.startAge) {
+          state.startAge = clamped;
+          slider.value = clamped;
+          renderDynamic();
+          updateReadout();
+        }
+      }
+
+      // Event bindings
+      const slider = document.getElementById('age-slider');
+      slider.addEventListener('input', (e) => {
+        setStartAge(Number(e.target.value));
+      });
+
+      // Baseline group highlight toggle buttons
+      document.querySelectorAll('.group-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.highlightGroup = btn.dataset.group;
+          document.querySelectorAll('.group-btn').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          document.querySelectorAll('.group-btn').forEach((b) => {
+            if (b === btn) {
+              b.className = 'group-btn px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-xs transition';
+            } else {
+              b.className = 'group-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition';
+            }
+          });
+          renderAll();
+        });
+      });
+
+      // Variability bands toggle
+      document.getElementById('toggle-bands').addEventListener('change', (e) => {
+        state.showBands = e.target.checked;
+        renderAll();
+      });
+
+      // Direct scrubbing on SVG (mouse & touch pointer events)
+      const svg = document.getElementById('chart-svg');
+      function updateAgeFromPointer(clientX) {
+        const rect = svg.getBoundingClientRect();
+        const svgX = ((clientX - rect.left) / rect.width) * WIDTH;
+        setStartAge(xInvert(svgX));
+      }
+
+      svg.addEventListener('pointerdown', (e) => {
+        state.isDragging = true;
+        svg.setPointerCapture(e.pointerId);
+        updateAgeFromPointer(e.clientX);
+      });
+      svg.addEventListener('pointermove', (e) => {
+        if (!state.isDragging) return;
+        updateAgeFromPointer(e.clientX);
+      });
+      svg.addEventListener('pointerup', (e) => {
+        state.isDragging = false;
+        try { svg.releasePointerCapture(e.pointerId); } catch (_) {}
+      });
+      svg.addEventListener('pointercancel', () => {
+        state.isDragging = false;
+      });
+
+      // Initial render
+      renderGrid();
+      renderDifficulty();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
