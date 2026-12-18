@@ -119,7 +119,7 @@
           <span>Sedentary</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="w-6 border-t-[3px] border-dashed border-[#0d8a5e]"></span>
+          <span class="inline-flex"><span class="w-3 border-t-[3px] border-dashed border-[#1e6ec4]"></span><span class="w-3 border-t-[3px] border-dashed border-[#6b7280]"></span></span>
           <span>Starts lifting (at selected age)</span>
         </div>
         <div class="flex items-center gap-2">
@@ -694,26 +694,26 @@
             if (v !== null) pts.push([a, v]);
           }
 
-          // Optional dashed-green variability band around "Starts lifting"
+          // Variability band around "Starts lifting", in the source group's colour
           if (state.showBands && pts.length > 1) {
             const up = pts.map(([a, v]) => [a, Math.min(Y_MAX, v + getLiftBand(T, a))]);
             const lo = pts.map(([a, v]) => [a, Math.max(Y_MIN, v - getLiftBand(T, a))]);
             el('path', {
               d: buildBandPath(up, lo),
-              fill: COLORS.st,
+              fill: COLORS[grp],
               'fill-opacity': 0.11,
-              stroke: COLORS.st,
+              stroke: COLORS[grp],
               'stroke-opacity': 0.25,
               'stroke-width': 1,
               'stroke-dasharray': '4 4'
             }, gDyn);
           }
 
-          // Main "Starts lifting" dashed green line
+          // Main "Starts lifting" dashed line, matching the solid line it stems from
           el('path', {
             d: buildLinePath(pts),
             fill: 'none',
-            stroke: COLORS.st,
+            stroke: COLORS[grp],
             'stroke-width': 2.6,
             'stroke-dasharray': '6 4',
             'stroke-linecap': 'round'
@@ -726,7 +726,7 @@
             cx: pxT,
             cy: py,
             r: 5.5,
-            fill: COLORS.st,
+            fill: COLORS[grp],
             stroke: '#ffffff',
             'stroke-width': 2
           }, gInt);
