@@ -25,7 +25,7 @@ const imgSrc=b=>b.image&&b.image.file?b.image.file:null;
 
 async function init(){
   try{
-    const r=await fetch("data/bikes.json"); if(!r.ok)throw new Error(r.status);
+    const r=await fetch("data/bikes.json?v=20261219b"); if(!r.ok)throw new Error(r.status);
     const data=await r.json(); BIKES=data.bikes||data; byId=new Map(BIKES.map(b=>[b.id,b]));
     $("#dataStamp").textContent=`Data checked ${data.checked||"2026-12-19"}. ${BIKES.filter(b=>b.role==="disruptor").length} disruptors and ${BIKES.filter(b=>b.role==="rival").length} established rivals.`;
   }catch(e){ $("#grid").innerHTML=`<p class="empty">Catalogue data could not be loaded (${esc(e.message)}). Serve this folder over HTTP rather than opening the file directly.</p>`; return; }
