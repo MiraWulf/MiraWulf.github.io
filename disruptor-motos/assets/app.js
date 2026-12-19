@@ -25,7 +25,7 @@ const imgSrc=b=>b.image&&b.image.file?b.image.file:null;
 
 async function init(){
   try{
-    const r=await fetch("data/bikes.json?v=20261219c"); if(!r.ok)throw new Error(r.status);
+    const r=await fetch("data/bikes.json?v=20261219d"); if(!r.ok)throw new Error(r.status);
     const data=await r.json(); BIKES=data.bikes||data; byId=new Map(BIKES.map(b=>[b.id,b]));
     $("#dataStamp").textContent=`Data checked ${data.checked||"2026-12-19"}. ${BIKES.filter(b=>b.role==="disruptor").length} disruptors and ${BIKES.filter(b=>b.role==="rival").length} established rivals.`;
   }catch(e){ $("#grid").innerHTML=`<p class="empty">Catalogue data could not be loaded (${esc(e.message)}). Serve this folder over HTTP rather than opening the file directly.</p>`; return; }
@@ -77,7 +77,7 @@ function reset(){
   Object.keys(state.ranges).forEach(k=>state.ranges[k]=[null,null]);
   $("#fSearch").value="";["#fBrand","#fStatus"].forEach(s=>$(s).value="");
   $("#fSort").value="name";$("#fAdjustable").checked=false;$("#fRivals").checked=false;
-  $$("[data-range]").forEach(i=>i.value="");syncChips();apply();
+  $$("[data-range]").forEach(i=>i.value="");$$("[data-route]").forEach(x=>x.setAttribute("aria-pressed",!x.dataset.route));syncChips();apply();
 }
 function setView(v){view=v;$("#viewCards").setAttribute("aria-pressed",v==="cards");$("#viewTable").setAttribute("aria-pressed",v==="table");apply(false);}
 function inRange(v,[lo,hi]){if(lo==null&&hi==null)return true;if(v==null)return false;return (lo==null||v>=lo)&&(hi==null||v<=hi);}
