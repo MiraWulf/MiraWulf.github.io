@@ -40,16 +40,15 @@ function uniq(k,role){return [...new Set(BIKES.filter(b=>!role||b.role===role).m
 function buildControls(){
   chipGroup("#fPowertrain",[["ice","Petrol (ICE)"],["electric","Electric"]],state.powertrain);
   chipGroup("#fCategory",Object.entries(CAT).filter(([k])=>BIKES.some(b=>b.category===k)),state.category);
-  fillSelect("#fBrand",uniq("brand")); fillSelect("#fOrigin",uniq("origin","disruptor"));
+  fillSelect("#fBrand",uniq("brand"));
   fillSelect("#fStatus",Object.entries(STATUS).filter(([k])=>BIKES.some(b=>b.uk_status===k)));
-  fillSelect("#fLicence",uniq("licence").map(v=>[v,licenceLabel(v)])); fillSelect("#fRegime",uniq("service_regime").map(v=>[v,regimeLabel(v)]));
-  const ranges=[["price","Price £"],["power","Power bhp"],["torque","Torque Nm"],["weight","Weight kg"],["seat","Seat mm"],["travel","Travel mm"]];
+    const ranges=[["price","Price £"],["power","Power bhp"],["weight","Weight kg"]];
   $("#fRanges").innerHTML=ranges.map(([k,label])=>`<div class="range"><span>${label}</span>
     <input type="number" inputmode="numeric" placeholder="Min" aria-label="${label} minimum" data-range="${k}" data-end="0">
     <input type="number" inputmode="numeric" placeholder="Max" aria-label="${label} maximum" data-range="${k}" data-end="1"></div>`).join("");
   $$("[data-range]").forEach(i=>i.addEventListener("input",()=>{state.ranges[i.dataset.range][+i.dataset.end]=i.value===""?null:+i.value;apply();}));
   $("#fSearch").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();apply();});
-  [["#fBrand","brand"],["#fOrigin","origin"],["#fStatus","status"],["#fLicence","licence"],["#fRegime","regime"],["#fSort","sort"]].forEach(([sel,k])=>
+  [["#fBrand","brand"],["#fStatus","status"],["#fSort","sort"]].forEach(([sel,k])=>
     $(sel).addEventListener("change",e=>{state[k]=e.target.value;apply();}));
   $("#fAdjustable").addEventListener("change",e=>{state.adjustable=e.target.checked;apply();});
   $("#fRivals").addEventListener("change",e=>{state.rivals=e.target.checked;apply();});
@@ -76,7 +75,7 @@ function reset(){
   Object.assign(state,{q:"",brand:"",origin:"",status:"",licence:"",regime:"",adjustable:false,rivals:false,sort:"name"});
   state.powertrain.clear();state.category.clear();
   Object.keys(state.ranges).forEach(k=>state.ranges[k]=[null,null]);
-  $("#fSearch").value="";["#fBrand","#fOrigin","#fStatus","#fLicence","#fRegime"].forEach(s=>$(s).value="");
+  $("#fSearch").value="";["#fBrand","#fStatus"].forEach(s=>$(s).value="");
   $("#fSort").value="name";$("#fAdjustable").checked=false;$("#fRivals").checked=false;
   $$("[data-range]").forEach(i=>i.value="");syncChips();apply();
 }
@@ -84,7 +83,7 @@ function setView(v){view=v;$("#viewCards").setAttribute("aria-pressed",v==="card
 function inRange(v,[lo,hi]){if(lo==null&&hi==null)return true;if(v==null)return false;return (lo==null||v>=lo)&&(hi==null||v<=hi);}
 function filtered(){
   let list=BIKES.filter(b=>{
-    if(b.role==="rival"&&!state.rivals)return false;
+    if(b.role==="rival"&&!state.rivals&&!(state.brand&&b.brand===state.brand))return false;
     if(state.powertrain.size&&!state.powertrain.has(b.powertrain))return false;
     if(state.category.size&&!state.category.has(b.category))return false;
     if(state.brand&&b.brand!==state.brand)return false;
@@ -112,7 +111,7 @@ function filtered(){
 function apply(push=true){const list=filtered();render(list);if(push)writeURL();}
 function render(list){
   scale={power:Math.max(1,...list.map(b=>b.power_bhp||0)),weight:Math.max(1,...list.map(b=>b.weight_kg||0)),ptw:Math.max(1,...list.map(b=>ptw(b)||0))};
-  const sn=$("#scaleNote"); if(sn)sn.textContent=list.length?`Bars are scaled to the highest value in the current filtered set (power ${fmt(scale.power)} bhp · weight ${fmt(scale.weight)} kg · ${fmt(scale.ptw)} bhp/tonne). Longer weight bar = heavier, not better.`:"";
+  const sn=$("#scaleNote"); if(sn)sn.textContent=list.length?`Bars are scaled to the highest value in the current filtered set (power ${fmt(scale.power)} bhp · weight ${fmt(scale.weight)} kg). Longer weight bar = heavier, not better.`:"";
   $("#resultsCount").textContent=`${list.length} bike${list.length===1?"":"s"} shown`;
   $("#empty").hidden=list.length>0;
   $("#grid").hidden=view!=="cards"; $("#tableWrap").hidden=view!=="table";
@@ -121,7 +120,7 @@ function render(list){
   $$("[data-detail]").forEach(el=>el.addEventListener("click",()=>openDetail(el.dataset.detail)));
   $$("[data-compare]").forEach(el=>el.addEventListener("click",()=>toggleCompare(el.dataset.compare)));
 }
-function bars(b,sc=scale,showPtw=true){
+function bars(b,sc=scale,showPtw=false){
   const row=(label,val,max,unit,cls)=>val==null?"":`<div class="bar-row"><span>${label}</span>
     <div class="bar-track" role="img" aria-label="${label} ${fmt(val,val%1?1:0)} ${unit}, scaled against ${fmt(max)} ${unit}"><div class="bar-fill ${cls}" style="width:${Math.max(2,Math.min(100,val/max*100))}%"></div></div>
     <span class="bar-val">${fmt(val,val%1?1:0)} ${unit}</span></div>`;

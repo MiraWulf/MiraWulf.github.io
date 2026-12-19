@@ -10724,6 +10724,102 @@
    },
    "confidence": "medium",
    "notes": "£8,800 includes prep/delivery/PDI/petrol/VAT per dealer page. Power/travel unpublished in sources checked = null."
+  },
+  {
+   "id": "altis-omega",
+   "role": "disruptor",
+   "brand": "Altis Powersports",
+   "model": "Omega",
+   "variant": "60kW off-road",
+   "model_year": 2026,
+   "origin": "Electric disruptor",
+   "powertrain": "electric",
+   "category": "electric-offroad",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Listed in stock by UK official dealer Lucas Cycles at £6,695 (checked 19 Dec 2026); Altis UK product page live. Off-road only.",
+   "price_gbp": 6695,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-19",
+   "licence": "off-road-only",
+   "engine": "144V electric motor, single-speed, air-cooled",
+   "cc": null,
+   "cylinders": null,
+   "gears": 1,
+   "power_bhp": 80.5,
+   "power_rpm": null,
+   "power_basis": "UK-listed 60kW peak, converted x1.341; 20kW rated continuous. Some overseas listings quote 55kW peak - version differences not confirmed.",
+   "torque_nm": 1054,
+   "torque_rpm": null,
+   "torque_basis": "rear-wheel claimed",
+   "weight_kg": 116,
+   "weight_basis": "claimed-unspecified",
+   "frame": "Welded aluminium alloy",
+   "front_suspension": "Adjustable upside-down fork",
+   "rear_suspension": "Adjustable monoshock (brand not published)",
+   "front_travel_mm": 250,
+   "rear_travel_mm": 240,
+   "suspension_adjustability": "adjustable (details not published)",
+   "brakes": "Hydraulic discs, 260mm front (dual-piston) / 240mm rear (single-piston)",
+   "wheels_tyres": "21in front / 18in rear, 80/100-21 and 100/90-18 knobbly tyres",
+   "seat_mm": 920,
+   "ground_clearance_mm": 320,
+   "wheelbase_mm": 1400,
+   "fuel_litres": null,
+   "battery_kwh": 5.04,
+   "range_text": "Manufacturer claims 120km at 45km/h; hard motocross riding time not published.",
+   "charging_text": "Approx 2h for 20-80% claimed on overseas listings; UK charging spec not published.",
+   "electronics": [
+    "Ride modes (details vary by listing)"
+   ],
+   "equipment": [
+    "TFT display"
+   ],
+   "warranty": null,
+   "importer": "Lucas Cycles (UK official dealer)",
+   "rival_id": "ktm-450-sx-f",
+   "rival_rationale": "ICE benchmark, clearly labelled: full-size competition motocross bike of similar weight and intended use; service regimes differ fundamentally (electric chassis/battery care vs competition ICE engine schedule). The closest electric equivalent, Stark VARG MX, is itself a disruptor in this catalogue.",
+   "analysis": "A full-size electric motocross bike positioned against the Stark VARG MX at a much lower UK price, with a smaller 5.04kWh battery and shorter claimed suspension travel (250mm front vs 310mm on the Stark). UK specification sources conflict on peak power (60kW UK dealer/importer pages vs 55kW on some overseas listings), and no trusted independent review was found, so performance and durability claims are manufacturer/dealer figures only.",
+   "pros": [
+    "Full-size 21/18in chassis at £6,695 UK dealer price",
+    "144V system, 60kW peak claimed",
+    "116kg including battery claimed"
+   ],
+   "cons": [
+    "5.04kWh battery is smaller than Stark VARG MX 7.2kWh",
+    "Peak power quoted as 55kW and 60kW in different listings",
+    "No trusted independent review found; UK warranty not published"
+   ],
+   "ownership": "Sold through UK specialist dealer(s); warranty terms not published in UK sources found - verify in writing before purchase.",
+   "reviews": [],
+   "sources": [
+    {
+     "label": "Altis Powersports UK - Omega",
+     "url": "https://www.altispowersports.co.uk/products/altis-omega.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Lucas Cycles UK listing",
+     "url": "https://www.lucascycles.co.uk/talaria-electric-bikes/altis-omega-60kw-off-road-black/",
+     "kind": "importer"
+    }
+   ],
+   "image": {
+    "file": "images/altis-omega.webp",
+    "source_page": "https://www.altispowersports.co.uk/products/altis-omega.html",
+    "direct_url": "https://shop-img.yybcdn.com/133502166041802949/i/2604/3657e4a306ff90e60eb805a3cf0b46e2.jpg",
+    "credit": "Manufacturer product photo via Altis Powersports UK",
+    "alt": "Altis Omega electric motocross bike in black"
+   },
+   "confidence": "medium",
+   "notes": "Battery 144V 35Ah = 5.04kWh. Rear travel 240mm from overseas spec sheet; UK page publishes front travel only. 55kW vs 60kW peak-power conflict flagged, UK figure used.",
+   "intended_use": "Competition motocross / full-size electric off-road",
+   "service_regime": "electric-low-maintenance",
+   "service_minor": null,
+   "service_major": null,
+   "valve_check": null,
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "Not published in UK sources found"
   }
  ]
 }
