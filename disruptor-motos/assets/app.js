@@ -5,6 +5,15 @@ const fmt=(v,d=0)=>v==null||v===""?"—":Number(v).toLocaleString("en-GB",{maxim
 const money=v=>v==null?"Price TBC":"£"+fmt(v);
 const CAT={naked:"Naked",sports:"Sports",adventure:"Adventure",retro:"Retro","cafe-racer":"Café racer",ujm:"UJM-style",enduro:"Enduro",motocross:"Motocross",rally:"Rally",supermoto:"Supermoto","electric-road":"Electric road","electric-offroad":"Electric off-road"};
 const STATUS={"on-sale":"On sale in UK",preorder:"UK pre-order",announced:"UK announced","prototype-announced":"Prototype announced"};
+const PRICE_BASIS={"+OTR":"+ OTR","on-road":"on the road","rrp-unspecified":"RRP (OTR not stated)"};
+const WEIGHT_BASIS={kerb:"kerb",wet:"wet",dry:"dry","claimed-unspecified":"claimed, basis not stated"};
+const WEIGHT_SHORT={kerb:"kerb",wet:"wet",dry:"dry","claimed-unspecified":"claimed"};
+const REGIME={road:"Road","adventure-road":"Adventure / road","electric-low-maintenance":"Electric, low maintenance","competition-enduro":"Competition enduro","competition-motocross":"Competition motocross","dual-sport-trail":"Dual-sport / trail","rally-competition":"Rally competition",unknown:"Not stated"};
+const LICENCE={"off-road-only":"Off-road only"};
+const priceBasis=b=>PRICE_BASIS[b.price_basis]||b.price_basis||"";
+const weightBasis=b=>WEIGHT_BASIS[b.weight_basis]||b.weight_basis||"";
+const regimeLabel=v=>REGIME[v]||String(v||"").replaceAll("-"," ");
+const licenceLabel=v=>LICENCE[v]||v||"";
 let BIKES=[],byId=new Map(),compare=new Set(),view="cards",scale={power:1,weight:1,ptw:1};
 const state={q:"",powertrain:new Set(),category:new Set(),brand:"",origin:"",status:"",licence:"",regime:"",adjustable:false,rivals:false,sort:"name",
  ranges:{price:[null,null],power:[null,null],torque:[null,null],weight:[null,null],seat:[null,null],travel:[null,null]}};
@@ -23,6 +32,7 @@ async function init(){
   buildControls(); readURL(); renderHero(); renderRoutes(); apply(false);
   $("#electricBtn").addEventListener("click",()=>{state.powertrain=new Set(["electric"]);syncChips();apply();$("#catalogue").scrollIntoView({behavior:"smooth"});});
   $$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+  $$("dialog").forEach(d=>d.addEventListener("close",()=>{if(d.dataset.scrollY!=null)window.scrollTo(0,+d.dataset.scrollY);}));
   $("#compareOpen").addEventListener("click",openCompare);
   $("#compareClear").addEventListener("click",()=>{compare.clear();renderTray();apply(false);});
 }
@@ -32,7 +42,7 @@ function buildControls(){
   chipGroup("#fCategory",Object.entries(CAT).filter(([k])=>BIKES.some(b=>b.category===k)),state.category);
   fillSelect("#fBrand",uniq("brand")); fillSelect("#fOrigin",uniq("origin","disruptor"));
   fillSelect("#fStatus",Object.entries(STATUS).filter(([k])=>BIKES.some(b=>b.uk_status===k)));
-  fillSelect("#fLicence",uniq("licence")); fillSelect("#fRegime",uniq("service_regime"));
+  fillSelect("#fLicence",uniq("licence").map(v=>[v,licenceLabel(v)])); fillSelect("#fRegime",uniq("service_regime").map(v=>[v,regimeLabel(v)]));
   const ranges=[["price","Price £"],["power","Power bhp"],["torque","Torque Nm"],["weight","Weight kg"],["seat","Seat mm"],["travel","Travel mm"]];
   $("#fRanges").innerHTML=ranges.map(([k,label])=>`<div class="range"><span>${label}</span>
     <input type="number" inputmode="numeric" placeholder="Min" aria-label="${label} minimum" data-range="${k}" data-end="0">
@@ -124,15 +134,15 @@ function card(b){
       <span class="badge ${b.powertrain==="electric"?"electric":""}">${b.role==="rival"?"Established rival":esc(CAT[b.category]||b.category)}</span></div>
     <div class="card-body">
       <h3><small>${esc(b.brand)} · ${esc(STATUS[b.uk_status]||"")}</small>${esc(b.model)}${b.variant?" "+esc(b.variant):""}</h3>
-      <div class="price">${money(b.price_gbp)} <small>${esc(b.price_basis||"")}</small></div>
+      <div class="price">${money(b.price_gbp)} <small>${esc(priceBasis(b))}</small></div>
       <div class="specrow">
         <div><b>${fmt(b.power_bhp,b.power_bhp%1?1:0)}</b><span>bhp</span></div>
         <div><b>${fmt(b.torque_nm,b.torque_nm%1?1:0)}</b><span>Nm${b.torque_basis&&/rear/.test(b.torque_basis)?" rear":""}</span></div>
-        <div><b>${fmt(b.weight_kg)}</b><span>kg ${esc(b.weight_basis||"")}</span></div>
+        <div><b>${fmt(b.weight_kg)}</b><span>kg ${esc(WEIGHT_SHORT[b.weight_basis]||b.weight_basis||"")}</span></div>
         <div><b>${fmt(ptw(b))}</b><span>bhp/tonne</span></div>
       </div>
       ${bars(b)}
-      ${b.service_regime&&b.service_regime!=="unknown"?`<p class="regime-badge">Service regime: <b>${esc(b.service_regime.replaceAll("-"," "))}</b>${b.service_minor?" · "+esc(b.service_minor):""}</p>`:""}
+      ${b.service_regime&&b.service_regime!=="unknown"?`<p class="regime-badge">Service regime: <b>${esc(regimeLabel(b.service_regime))}</b>${b.service_minor?" · "+esc(b.service_minor):""}</p>`:""}
       ${rival?`<p class="rival-line">Closest rival: <b>${esc(name(rival))}</b> · ${money(rival.price_gbp)} · ${fmt(rival.power_bhp)} bhp · ${fmt(rival.weight_kg)} kg</p>`:""}
       <div class="card-actions">
         <button class="btn" type="button" data-detail="${esc(b.id)}">Details</button>
@@ -146,7 +156,7 @@ function table(list){
     <td><button type="button" class="btn" data-detail="${esc(b.id)}">${esc(name(b))}</button></td>
     <td>${esc(CAT[b.category]||b.category)}</td><td class="num">${money(b.price_gbp)}</td>
     <td class="num">${fmt(b.power_bhp)}</td><td class="num">${fmt(b.torque_nm)}</td>
-    <td class="num">${fmt(b.weight_kg)} ${esc(b.weight_basis||"")}</td><td class="num">${fmt(ptw(b))}</td>
+    <td class="num">${fmt(b.weight_kg)} ${esc(WEIGHT_SHORT[b.weight_basis]||"")}</td><td class="num">${fmt(ptw(b))}</td>
     <td class="num">${perBhp(b)?"£"+fmt(perBhp(b)):"—"}</td><td>${r?esc(name(r)):"—"}</td>
     <td><button type="button" class="btn compare-btn" data-compare="${esc(b.id)}" aria-pressed="${compare.has(b.id)}">+</button></td></tr>`;}).join("")}</tbody></table>`;
 }
@@ -162,11 +172,11 @@ function renderTray(){
   $("#compareOpen").disabled=compare.size<2;
 }
 function specRows(b){
-  const rows=[["UK status",STATUS[b.uk_status]],["Price",b.price_gbp?`${money(b.price_gbp)} ${b.price_basis||""} (checked ${b.price_checked||"—"})`:null],
-   ["Licence",b.licence],["Engine / motor",b.engine],["Capacity",b.cc?b.cc+" cc":null],["Gears",b.gears],
+  const rows=[["UK status",STATUS[b.uk_status]],["Price",b.price_gbp?`${money(b.price_gbp)} ${priceBasis(b)} (checked ${b.price_checked||"—"})`:null],
+   ["Licence",licenceLabel(b.licence)],["Engine / motor",b.engine],["Capacity",b.cc?b.cc+" cc":null],["Gears",b.gears],
    ["Power",b.power_bhp?`${fmt(b.power_bhp,1)} bhp${b.power_rpm?" @ "+fmt(b.power_rpm)+" rpm":""} (${b.power_basis||"claimed"})`:null],
    ["Torque",b.torque_nm?`${fmt(b.torque_nm,1)} Nm${b.torque_rpm?" @ "+fmt(b.torque_rpm)+" rpm":""} (${b.torque_basis||"claimed"})`:null],
-   ["Weight",b.weight_kg?`${fmt(b.weight_kg)} kg (${b.weight_basis||"basis not published"})`:null],
+   ["Weight",b.weight_kg?`${fmt(b.weight_kg)} kg (${weightBasis(b)||"basis not published"})`:null],
    ["Power-to-weight",ptw(b)?fmt(ptw(b))+" bhp/tonne":null],["£ per bhp",perBhp(b)?"£"+fmt(perBhp(b)):null],
    ["Frame",b.frame],["Front suspension",b.front_suspension],["Rear suspension",b.rear_suspension],
    ["Travel F/R",b.front_travel_mm||b.rear_travel_mm?`${fmt(b.front_travel_mm)} / ${fmt(b.rear_travel_mm)} mm`:null],
@@ -176,7 +186,7 @@ function specRows(b){
    ["Battery",b.battery_kwh?b.battery_kwh+" kWh":null],["Range / riding time",b.range_text],["Charging",b.charging_text],
    ["Electronics",(b.electronics||[]).join(", ")||null],["Equipment",(b.equipment||[]).join(", ")||null],
    ["Warranty",b.warranty],["Importer",b.importer],["Intended use",b.intended_use],
-   ["Service regime",b.service_regime?b.service_regime.replaceAll("-"," "):null],
+   ["Service regime",b.service_regime?regimeLabel(b.service_regime):null],
    ["Minor service",b.service_minor||"Not published"],["Major service",b.service_major],
    ["Valve check",b.valve_check],["Piston / top-end",b.piston_top_end],
    ["First service",b.first_service],["Service schedule basis",b.service_basis]];
@@ -213,26 +223,26 @@ function openDetail(id){
     ${b.notes?`<p class="fineprint">${esc(b.notes)}</p>`:""}</section>
    </div>`;
   $$("#detailBody [data-detail]").forEach(el=>el.addEventListener("click",()=>openDetail(el.dataset.detail)));
-  const d=$("#detailDialog"); if(!d.open)d.showModal(); d.scrollTop=0;
+  const d=$("#detailDialog"); if(!d.open){d.dataset.scrollY=window.scrollY;d.showModal();} d.scrollTop=0;
 }
 function openCompare(){
   const list=[...compare].map(id=>byId.get(id)).filter(Boolean);
   const cScale={power:Math.max(1,...list.map(b=>b.power_bhp||0)),weight:Math.max(1,...list.map(b=>b.weight_kg||0)),ptw:Math.max(1,...list.map(b=>ptw(b)||0))};
-  const rows=[["Power / weight bars",b=>bars(b,cScale)],["Price",b=>money(b.price_gbp)+(b.price_basis?" "+b.price_basis:"")],["Category",b=>CAT[b.category]||b.category],
+  const rows=[["Power / weight bars",b=>bars(b,cScale)],["Price",b=>money(b.price_gbp)+(priceBasis(b)?" "+priceBasis(b):"")],["Category",b=>CAT[b.category]||b.category],
    ["UK status",b=>STATUS[b.uk_status]||"—"],["Power",b=>fmt(b.power_bhp,1)+" bhp"],
    ["Torque",b=>fmt(b.torque_nm,1)+" Nm"+(b.torque_basis?" ("+b.torque_basis+")":"")],
-   ["Weight",b=>fmt(b.weight_kg)+" kg "+(b.weight_basis||"")],["bhp/tonne",b=>fmt(ptw(b))],
+   ["Weight",b=>fmt(b.weight_kg)+" kg "+(weightBasis(b)?"("+weightBasis(b)+")":"")],["bhp/tonne",b=>fmt(ptw(b))],
    ["£/bhp",b=>perBhp(b)?"£"+fmt(perBhp(b)):"—"],["Seat",b=>fmt(b.seat_mm)+" mm"],
    ["Travel F/R",b=>`${fmt(b.front_travel_mm)} / ${fmt(b.rear_travel_mm)} mm`],
    ["Suspension",b=>`${b.front_suspension||"—"}; ${b.rear_suspension||"—"}`],
    ["Adjustability",b=>b.suspension_adjustability||"—"],["Fuel/battery",b=>b.fuel_litres?b.fuel_litres+" L":b.battery_kwh?b.battery_kwh+" kWh":"—"],
-   ["Service regime",b=>(b.service_regime||"unknown").replaceAll("-"," ")],
+   ["Service regime",b=>regimeLabel(b.service_regime||"unknown")],
    ["Minor service",b=>b.service_minor||"Not published"],["Major / valve / piston",b=>[b.service_major,b.valve_check,b.piston_top_end].filter(Boolean).join(" · ")||"Not published"],
    ["Warranty",b=>b.warranty||"—"]];
-  $("#compareBody").innerHTML=`<div class="table-wrap"><table><thead><tr><th></th>${list.map(b=>`<th>${esc(name(b))}</th>`).join("")}</tr></thead>
+  $("#compareBody").innerHTML=`<div class="table-wrap"><table class="compare-table"><thead><tr><th></th>${list.map(b=>`<th>${esc(name(b))}</th>`).join("")}</tr></thead>
    <tbody>${rows.map(([label,fn])=>`<tr><th>${esc(label)}</th>${list.map(b=>`<td>${label.includes("bars")?fn(b):esc(fn(b))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
    <p class="fineprint">Weight bases and electric torque bases differ between manufacturers; check each bike's detail page before treating small differences as decisive.</p>`;
-  $("#compareDialog").showModal();
+  const cd=$("#compareDialog"); cd.dataset.scrollY=window.scrollY; cd.showModal();
 }
 function renderHero(){
   const dis=BIKES.filter(b=>b.role==="disruptor");
@@ -272,7 +282,7 @@ function writeURL(){
   if(state.category.size)p.set("cat",[...state.category].join(","));
   if(state.brand)p.set("brand",state.brand); if(state.sort!=="name")p.set("sort",state.sort);
   if(compare.size)p.set("compare",[...compare].join(","));
-  history.replaceState(null,"",p.toString()?"?"+p:"#catalogue");
+  history.replaceState(null,"",p.toString()?"?"+p:location.pathname);
 }
 function readURL(){
   const p=new URLSearchParams(location.search);

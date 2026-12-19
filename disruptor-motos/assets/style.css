@@ -118,3 +118,21 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 td .bars{min-width:180px}
 
 .regime-badge{margin:0;background:rgba(240,168,50,.1);border:1px solid rgba(240,168,50,.45);color:var(--amber2);border-radius:12px;padding:7px 11px;font-size:.88rem;text-transform:capitalize}
+
+[hidden]{display:none!important}
+.layout>*{min-width:0}.results{min-width:0}
+.table-wrap{max-width:100%}
+td.num,th.num{white-space:nowrap}
+td .btn{padding:6px 12px;border-radius:12px;text-align:left}
+.stat{flex:1 1 104px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tray-items{flex-wrap:wrap;overflow:visible;white-space:normal;justify-content:center}
+.tray-items span{text-align:center}
+.regime-badge{text-transform:none}
+.dialog-close{background:var(--panel2);border-color:var(--amber);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.spec-list{grid-template-columns:minmax(120px,auto) 1fr}
+.compare-table{min-width:0;width:100%}
+.compare-table th,.compare-table td{overflow-wrap:anywhere}
+.compare-table td .bars{min-width:130px}
+.compare-table .bar-row{grid-template-columns:42px 1fr 56px;font-size:.72rem;gap:5px}
+@media(max-width:560px){.compare-table th,.compare-table td{padding:8px 7px}.dialog.wide{padding:16px}.detail{padding:6px 16px 24px}}
