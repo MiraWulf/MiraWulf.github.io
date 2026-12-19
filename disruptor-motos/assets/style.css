@@ -141,3 +141,5 @@ td .btn{padding:6px 12px;border-radius:12px;text-align:left}
 .compare-table th:first-child{width:24%;overflow-wrap:normal;word-break:normal}
 .compare-table td{overflow-wrap:anywhere}
 @media(max-width:980px){.stat{flex:1 1 40%}}
+.compare-table{table-layout:fixed}
+.compare-table td .bars{min-width:0}
