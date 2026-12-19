@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=(v,d=0)=>v==null||v===""?"—":Number(v).toLocaleString("en-GB",{maximumFractionDigits:d,minimumFractionDigits:d});
 const money=v=>v==null?"Price TBC":"£"+fmt(v);
-const CAT={naked:"Naked",sports:"Sports",adventure:"Adventure",retro:"Retro","cafe-racer":"Café racer",ujm:"UJM-style",enduro:"Enduro",motocross:"Motocross",rally:"Rally",supermoto:"Supermoto","electric-road":"Electric road","electric-offroad":"Electric off-road"};
+const CAT={naked:"Naked",sports:"Sports",adventure:"Adventure",retro:"Retro & café racer",ujm:"UJM-style",enduro:"Enduro",motocross:"Motocross",rally:"Rally",supermoto:"Supermoto",electric:"Electric"};
 const STATUS={"on-sale":"On sale in UK",preorder:"UK pre-order",announced:"UK announced","prototype-announced":"Prototype announced"};
 const PRICE_BASIS={"+OTR":"+ OTR","on-road":"on the road","rrp-unspecified":"RRP (OTR not stated)"};
 const WEIGHT_BASIS={kerb:"kerb",wet:"wet",dry:"dry","claimed-unspecified":"claimed, basis not stated"};
@@ -14,7 +14,7 @@ const priceBasis=b=>PRICE_BASIS[b.price_basis]||b.price_basis||"";
 const weightBasis=b=>WEIGHT_BASIS[b.weight_basis]||b.weight_basis||"";
 const regimeLabel=v=>REGIME[v]||String(v||"").replaceAll("-"," ");
 const licenceLabel=v=>LICENCE[v]||v||"";
-let BIKES=[],byId=new Map(),compare=new Set(),view="cards",scale={power:1,weight:1,ptw:1};
+let BIKES=[],byId=new Map(),compare=new Set(),view="cards",scale={power:1,weight:1,price:1,ptw:1};
 const state={q:"",powertrain:new Set(),category:new Set(),brand:"",origin:"",status:"",licence:"",regime:"",adjustable:false,rivals:false,sort:"name",
  ranges:{price:[null,null],power:[null,null],torque:[null,null],weight:[null,null],seat:[null,null],travel:[null,null]}};
 const ptw=b=>(b.power_bhp&&b.weight_kg)?b.power_bhp/b.weight_kg*1000:null;
@@ -25,7 +25,7 @@ const imgSrc=b=>b.image&&b.image.file?b.image.file:null;
 
 async function init(){
   try{
-    const r=await fetch("data/bikes.json?v=20261219b"); if(!r.ok)throw new Error(r.status);
+    const r=await fetch("data/bikes.json?v=20261219c"); if(!r.ok)throw new Error(r.status);
     const data=await r.json(); BIKES=data.bikes||data; byId=new Map(BIKES.map(b=>[b.id,b]));
     $("#dataStamp").textContent=`Data checked ${data.checked||"2026-12-19"}. ${BIKES.filter(b=>b.role==="disruptor").length} disruptors and ${BIKES.filter(b=>b.role==="rival").length} established rivals.`;
   }catch(e){ $("#grid").innerHTML=`<p class="empty">Catalogue data could not be loaded (${esc(e.message)}). Serve this folder over HTTP rather than opening the file directly.</p>`; return; }
@@ -110,8 +110,8 @@ function filtered(){
 }
 function apply(push=true){const list=filtered();render(list);if(push)writeURL();}
 function render(list){
-  scale={power:Math.max(1,...list.map(b=>b.power_bhp||0)),weight:Math.max(1,...list.map(b=>b.weight_kg||0)),ptw:Math.max(1,...list.map(b=>ptw(b)||0))};
-  const sn=$("#scaleNote"); if(sn)sn.textContent=list.length?`Bars are scaled to the highest value in the current filtered set (power ${fmt(scale.power)} bhp · weight ${fmt(scale.weight)} kg). Longer weight bar = heavier, not better.`:"";
+  scale={power:Math.max(1,...list.map(b=>b.power_bhp||0)),weight:Math.max(1,...list.map(b=>b.weight_kg||0)),price:Math.max(1,...list.map(b=>b.price_gbp||0)),ptw:Math.max(1,...list.map(b=>ptw(b)||0))};
+  const sn=$("#scaleNote"); if(sn)sn.textContent=list.length?`Bars are scaled to the highest value in the current filtered set (power ${fmt(scale.power)} bhp · weight ${fmt(scale.weight)} kg · price £${fmt(scale.price)}). Longer weight/price bars = heavier/pricier, not better.`:"";
   $("#resultsCount").textContent=`${list.length} bike${list.length===1?"":"s"} shown`;
   $("#empty").hidden=list.length>0;
   $("#grid").hidden=view!=="cards"; $("#tableWrap").hidden=view!=="table";
@@ -124,7 +124,7 @@ function bars(b,sc=scale,showPtw=false){
   const row=(label,val,max,unit,cls)=>val==null?"":`<div class="bar-row"><span>${label}</span>
     <div class="bar-track" role="img" aria-label="${label} ${fmt(val,val%1?1:0)} ${unit}, scaled against ${fmt(max)} ${unit}"><div class="bar-fill ${cls}" style="width:${Math.max(2,Math.min(100,val/max*100))}%"></div></div>
     <span class="bar-val">${fmt(val,val%1?1:0)} ${unit}</span></div>`;
-  return `<div class="bars">${row("Power",b.power_bhp,sc.power,"bhp","power")}${row("Weight",b.weight_kg,sc.weight,"kg","weight")}${showPtw?row("Bhp/t",ptw(b),sc.ptw,"","ptw"):""}</div>`;
+  return `<div class="bars">${row("Power",b.power_bhp,sc.power,"bhp","power")}${row("Weight",b.weight_kg,sc.weight,"kg","weight")}${b.price_gbp==null?"":`<div class="bar-row"><span>Price</span><div class="bar-track" role="img" aria-label="Price £${fmt(b.price_gbp)}, scaled against £${fmt(sc.price)}"><div class="bar-fill price" style="width:${Math.max(2,Math.min(100,b.price_gbp/sc.price*100))}%"></div></div><span class="bar-val">£${fmt(b.price_gbp)}</span></div>`}${showPtw?row("Bhp/t",ptw(b),sc.ptw,"","ptw"):""}</div>`;
 }
 function card(b){
   const rival=byId.get(b.rival_id),src=imgSrc(b);
@@ -193,7 +193,7 @@ function specRows(b){
 }
 function openDetail(id){
   const b=byId.get(id);if(!b)return;const rival=byId.get(b.rival_id),src=imgSrc(b);
-  const pairScale=rival?{power:Math.max(b.power_bhp||0,rival.power_bhp||0,1),weight:Math.max(b.weight_kg||0,rival.weight_kg||0,1),ptw:Math.max(ptw(b)||0,ptw(rival)||0,1)}:scale;
+  const pairScale=rival?{power:Math.max(b.power_bhp||0,rival.power_bhp||0,1),weight:Math.max(b.weight_kg||0,rival.weight_kg||0,1),price:Math.max(b.price_gbp||0,rival.price_gbp||0,1),ptw:Math.max(ptw(b)||0,ptw(rival)||0,1)}:scale;
   const delta=(x,y,unit,lower)=>x==null||y==null?"":`<span class="delta">${x-y>0?"+":""}${fmt(x-y,Math.abs(x-y)%1?1:0)} ${unit}</span>`;
   $("#detailBody").innerHTML=`
    ${src?`<figure class="detail-hero" style="margin:0"><img src="${esc(src)}" alt="${esc(b.image.alt||name(b))}">
@@ -214,7 +214,7 @@ function openDetail(id){
       <div class="mid">VS</div>
       <article><b>${esc(name(rival))}</b><br>${money(rival.price_gbp)} · ${fmt(rival.power_bhp)} bhp · ${fmt(rival.torque_nm)} Nm · ${fmt(rival.weight_kg)} kg${bars(rival,pairScale)}
       <br><button class="btn" type="button" data-detail="${esc(rival.id)}">View rival</button></article></div>
-      <p class="fineprint">Bars above are scaled to the higher of these two bikes for each measure; longer weight bar means heavier.</p><p>Difference (disruptor − rival): price ${delta(b.price_gbp,rival.price_gbp,"£")} · power ${delta(b.power_bhp,rival.power_bhp,"bhp")} · weight ${delta(b.weight_kg,rival.weight_kg,"kg")}</p></section>`:""}
+      <p class="fineprint">Bars above are scaled to the higher of these two bikes for each measure; longer weight/price bars mean heavier/pricier.</p><p>Difference (disruptor − rival): price ${delta(b.price_gbp,rival.price_gbp,"£")} · power ${delta(b.power_bhp,rival.power_bhp,"bhp")} · weight ${delta(b.weight_kg,rival.weight_kg,"kg")}</p></section>`:""}
     <section><h3>Reviews &amp; impressions</h3>
       ${(b.reviews||[]).length?b.reviews.map(r=>`<div class="review"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source)} — ${esc(r.title||"review")}</a> <small>(${esc(r.type||"")})</small><p>${esc(r.summary||"")}</p></div>`).join(""):"<p>No trusted review found yet; assessment above is based on published specifications only.</p>"}
     </section>
@@ -226,8 +226,8 @@ function openDetail(id){
 }
 function openCompare(){
   const list=[...compare].map(id=>byId.get(id)).filter(Boolean);
-  const cScale={power:Math.max(1,...list.map(b=>b.power_bhp||0)),weight:Math.max(1,...list.map(b=>b.weight_kg||0)),ptw:Math.max(1,...list.map(b=>ptw(b)||0))};
-  const rows=[["Power / weight bars",b=>bars(b,cScale)],["Price",b=>money(b.price_gbp)+(priceBasis(b)?" "+priceBasis(b):"")],["Category",b=>CAT[b.category]||b.category],
+  const cScale={power:Math.max(1,...list.map(b=>b.power_bhp||0)),weight:Math.max(1,...list.map(b=>b.weight_kg||0)),price:Math.max(1,...list.map(b=>b.price_gbp||0)),ptw:Math.max(1,...list.map(b=>ptw(b)||0))};
+  const rows=[["Power / weight / price bars",b=>bars(b,cScale)],["Price",b=>money(b.price_gbp)+(priceBasis(b)?" "+priceBasis(b):"")],["Category",b=>CAT[b.category]||b.category],
    ["UK status",b=>STATUS[b.uk_status]||"—"],["Power",b=>fmt(b.power_bhp,1)+" bhp"],
    ["Torque",b=>fmt(b.torque_nm,1)+" Nm"+(b.torque_basis?" ("+b.torque_basis+")":"")],
    ["Weight",b=>fmt(b.weight_kg)+" kg "+(weightBasis(b)?"("+weightBasis(b)+")":"")],["bhp/tonne",b=>fmt(ptw(b))],
@@ -245,16 +245,14 @@ function openCompare(){
 }
 function renderHero(){
   const dis=BIKES.filter(b=>b.role==="disruptor");
-  const stats=[[dis.length,"disruptors"],[BIKES.filter(b=>b.role==="rival").length,"rivals"],
-   [dis.filter(b=>b.powertrain==="electric").length,"electric"],
-   [dis.filter(b=>["enduro","motocross","rally","electric-offroad"].includes(b.category)).length,"off-road"]];
+  const stats=[[dis.length,"disruptors"],[BIKES.filter(b=>b.role==="rival").length,"established rivals"]];
   $("#heroStats").innerHTML=stats.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
   const hero=dis.find(b=>/zxmoto/i.test(b.brand)&&imgSrc(b))||dis.find(b=>imgSrc(b));
   if(hero)$("#heroFig").innerHTML=`<img src="${esc(imgSrc(hero))}" alt="${esc(hero.image.alt||name(hero))}">
     <figcaption>${esc(name(hero))}<small>${money(hero.price_gbp)} · ${fmt(hero.power_bhp)} bhp · ${fmt(hero.weight_kg)} kg — photo: ${esc(hero.image.credit||"manufacturer press photo")}</small></figcaption>`;
 }
 function renderRoutes(){
-  const routes=[["All bikes",null],["Adventure","adventure"],["Sports & naked","sports-naked"],["Off-road","offroad"],["Retro & UJM","retro"],["Electric","electric"]];
+  const routes=[["All bikes",null],["Adventure","adventure"],["Sports & naked","sports-naked"],["Off-road","offroad"],["Retro & café racer","retro"],["Electric","electric"]];
   $("#routes").innerHTML=routes.map(([l,v])=>`<button type="button" class="route" data-route="${v||""}" aria-pressed="${!v}"><b>${l}</b><span>${routeCount(v)} bikes</span></button>`).join("");
   $$("[data-route]").forEach(el=>el.addEventListener("click",()=>{
     $$("[data-route]").forEach(x=>x.setAttribute("aria-pressed",x===el));
@@ -263,7 +261,7 @@ function renderRoutes(){
     if(v==="electric")state.powertrain.add("electric");
     else if(v==="sports-naked")["sports","naked"].forEach(c=>state.category.add(c));
     else if(v==="offroad")["enduro","motocross","rally"].forEach(c=>state.category.add(c));
-    else if(v==="retro")["retro","cafe-racer","ujm"].forEach(c=>state.category.add(c));
+    else if(v==="retro")["retro","ujm"].forEach(c=>state.category.add(c));
     else if(v)state.category.add(v);
     syncChips();apply();$("#catalogue").scrollIntoView({behavior:"smooth"});
   }));
@@ -271,7 +269,7 @@ function renderRoutes(){
 function routeCount(v){
   const dis=BIKES.filter(b=>b.role==="disruptor");
   if(!v)return dis.length; if(v==="electric")return dis.filter(b=>b.powertrain==="electric").length;
-  const map={"sports-naked":["sports","naked"],offroad:["enduro","motocross","rally","electric-offroad"],retro:["retro","cafe-racer","ujm"]};
+  const map={"sports-naked":["sports","naked"],offroad:["enduro","motocross","rally"],retro:["retro","ujm"]};
   return dis.filter(b=>(map[v]||[v]).includes(b.category)).length;
 }
 function writeURL(){
