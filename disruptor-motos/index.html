@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disruptor Motos — MiraWulf</title>
+<meta name="description" content="Chinese, Indian and electric disruptor motorcycles available or announced in the UK, compared neutrally with their closest established rivals: price, bhp, Nm, weight and suspension.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 90,35 72,95 28,95 10,35' fill='%230a101d'/%3E%3Cpolygon points='35,40 48,48 34,55' fill='%23f0a832'/%3E%3Cpolygon points='65,40 52,48 66,55' fill='%23f0a832'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#catalogue">Skip to catalogue</a>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="MiraWulf home">
+    <svg class="wolf" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 88,30 74,96 26,96 12,30" fill="#0d1524" stroke="#f0a832" stroke-width="3"/><polygon points="30,38 47,47 31,56" fill="#f0a832"/><polygon points="70,38 53,47 69,56" fill="#f0a832"/><polygon points="50,58 60,78 50,90 40,78" fill="#7286a3"/></svg>
+    <span>Mira<strong>Wulf</strong></span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#catalogue">Catalogue</a><a href="#electric">Electric</a><a href="#method">Method &amp; sources</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">UK-available &amp; UK-announced · Neutral database</p>
+    <h1>Disruptor<br><span>Motos</span></h1>
+    <p class="lede">Chinese, Indian and electric challenger motorcycles, measured against their closest Japanese and European rivals — on price, power, torque, weight and suspension, not hype.</p>
+    <div class="hero-stats" id="heroStats" aria-live="polite"></div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#catalogue">Browse the catalogue</a>
+      <a class="btn" href="#method">How to read the numbers</a>
+    </div>
+  </div>
+  <figure class="hero-fig" id="heroFig"></figure>
+</section>
+
+<section class="routes" aria-label="Category routes" id="routes"></section>
+
+<main id="catalogue" class="layout">
+  <aside class="filters" aria-label="Filters">
+    <div class="filters-head"><h2>Filter</h2><button id="resetFilters" type="button">Reset</button></div>
+    <label class="field">Search<input id="fSearch" type="search" placeholder="Brand, model, rival…" autocomplete="off"></label>
+    <fieldset><legend>Powertrain</legend><div class="chips" id="fPowertrain"></div></fieldset>
+    <fieldset><legend>Category</legend><div class="chips" id="fCategory"></div></fieldset>
+    <label class="field">Brand<select id="fBrand"><option value="">All brands</option></select></label>
+    <label class="field">Origin<select id="fOrigin"><option value="">All origins</option></select></label>
+    <label class="field">UK status<select id="fStatus"><option value="">All statuses</option></select></label>
+    <label class="field">Licence<select id="fLicence"><option value="">Any licence</option></select></label>
+    <label class="field">Service regime<select id="fRegime"><option value="">Any regime</option></select></label>
+    <div class="ranges" id="fRanges"></div>
+    <label class="check"><input type="checkbox" id="fAdjustable"> Adjustable suspension</label>
+    <label class="check"><input type="checkbox" id="fRivals"> Show established rivals in grid</label>
+    <label class="field">Sort by<select id="fSort">
+      <option value="name">Name</option><option value="price-asc">Price: low to high</option>
+      <option value="price-desc">Price: high to low</option><option value="power-desc">Power (bhp)</option>
+      <option value="torque-desc">Torque (Nm)</option><option value="weight-asc">Weight: lightest</option>
+      <option value="ptw-desc">Power-to-weight (bhp/tonne)</option><option value="value-asc">£ per bhp</option>
+      <option value="travel-desc">Suspension travel</option>
+    </select></label>
+    <div class="viewtoggle" role="group" aria-label="View">
+      <button id="viewCards" type="button" aria-pressed="true">Cards</button>
+      <button id="viewTable" type="button" aria-pressed="false">Table</button>
+    </div>
+  </aside>
+
+  <section class="results" aria-label="Motorcycles">
+    <div class="results-head">
+      <h2 id="resultsTitle">Catalogue</h2>
+      <p id="resultsCount" aria-live="polite"></p>
+    </div>
+    <p class="scale-note" id="scaleNote"></p>
+    <div id="grid" class="grid"></div>
+    <div id="tableWrap" class="table-wrap" hidden></div>
+    <p id="empty" class="empty" hidden>No bikes match those filters. <button type="button" id="emptyReset">Reset filters</button></p>
+  </section>
+</main>
+
+<section id="electric" class="band">
+  <h2>Electric, kept separate on purpose</h2>
+  <p>Electric bikes are filtered separately because headline torque and range are not directly comparable with petrol bikes. Rear-wheel torque figures are labelled as such and never ranked against crankshaft torque. Range and riding-time claims show their basis where the manufacturer publishes one.</p>
+  <button class="btn primary" id="electricBtn" type="button">Show electric bikes</button>
+</section>
+
+<section id="method" class="band method">
+  <h2>Method &amp; sources</h2>
+  <div class="method-grid">
+    <article><h3>UK only</h3><p>Every disruptor listed is on sale, on pre-order or formally announced for the UK. Overseas-only models are excluded. Prototypes are labelled as prototypes.</p></article>
+    <article><h3>Power &amp; torque</h3><p>Power is shown in bhp and torque in Nm. PS and kW claims are converted (1 PS = 0.986 bhp; 1 kW = 1.341 bhp) and the basis is recorded per bike.</p></article>
+    <article><h3>Weight honesty</h3><p>Dry, kerb and wet weights are not interchangeable, so the basis is printed next to every figure. Power-to-weight uses the published weight and should be read with that caveat.</p></article>
+    <article><h3>Prices</h3><p>UK prices show whether they include on-the-road charges where known, with a checked date. “+OTR” prices will cost more at the dealer.</p></article>
+    <article><h3>Rivals &amp; service regime</h3><p>Each disruptor is paired with its closest established competitor by style, power, weight and intended use. Competition motocross/enduro bikes are not treated as equivalent to dual-sport/trail bikes: service intervals (miles/km and/or engine hours, valve and piston/top-end checks) are shown where published and marked “Not published” where they are not — never inferred from a similar model.</p></article>
+    <article><h3>Photos &amp; reviews</h3><p>Photographs are manufacturer or importer press images, hosted here and credited per bike. Review summaries are neutral paraphrases with links to the original trusted source; no review text is reproduced.</p></article>
+  </div>
+  <p class="fineprint" id="dataStamp"></p>
+</section>
+
+<footer>
+  <span>MiraWulf · Disruptor Motos</span>
+  <span>Neutral data, checked sources, no invented specs. Unknown means not published — not zero.</span>
+</footer>
+
+<div id="compareTray" class="compare-tray" hidden>
+  <div class="tray-items" id="trayItems"></div>
+  <div class="tray-actions">
+    <button id="compareOpen" class="btn primary" type="button">Compare</button>
+    <button id="compareClear" class="btn" type="button">Clear</button>
+  </div>
+</div>
+
+<dialog id="detailDialog" class="dialog" aria-labelledby="detailTitle">
+  <button class="dialog-close" data-close type="button" aria-label="Close details">×</button>
+  <div id="detailBody"></div>
+</dialog>
+
+<dialog id="compareDialog" class="dialog wide" aria-labelledby="compareTitle">
+  <button class="dialog-close" data-close type="button" aria-label="Close comparison">×</button>
+  <h2 id="compareTitle">Side-by-side comparison</h2>
+  <div id="compareBody"></div>
+</dialog>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
