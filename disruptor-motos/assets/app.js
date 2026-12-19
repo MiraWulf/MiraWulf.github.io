@@ -34,7 +34,7 @@ async function init(){
   $$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
   $$("dialog").forEach(d=>d.addEventListener("close",()=>{if(d.dataset.scrollY!=null)window.scrollTo(0,+d.dataset.scrollY);}));
   $("#compareOpen").addEventListener("click",openCompare);
-  $("#compareClear").addEventListener("click",()=>{compare.clear();renderTray();apply(false);});
+  $("#compareClear").addEventListener("click",()=>{compare.clear();renderTray();apply(false);writeURL();});
 }
 function uniq(k,role){return [...new Set(BIKES.filter(b=>!role||b.role===role).map(b=>b[k]).filter(Boolean))].sort();}
 function buildControls(){
