@@ -3,19 +3,18 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=(v,d=0)=>v==null||v===""?"—":Number(v).toLocaleString("en-GB",{maximumFractionDigits:d,minimumFractionDigits:d});
 const money=v=>v==null?"Price TBC":"£"+fmt(v);
-const CAT={naked:"Naked",sports:"Sports",adventure:"Adventure",retro:"Retro & café racer",ujm:"UJM-style",enduro:"Enduro",motocross:"Motocross",rally:"Rally",supermoto:"Supermoto",electric:"Electric"};
+const CAT={naked:"Naked",sports:"Sports",adventure:"Adventure",retro:"Retro & café racer",ujm:"UJM-style",enduro:"Enduro/MX",rally:"Rally",supermoto:"Supermoto"};
 const STATUS={"on-sale":"On sale in UK",preorder:"UK pre-order",announced:"UK announced","prototype-announced":"Prototype announced"};
-const PRICE_BASIS={"+OTR":"+ OTR","on-road":"on the road","rrp-unspecified":"RRP (OTR not stated)"};
 const WEIGHT_BASIS={kerb:"kerb",wet:"wet",dry:"dry","claimed-unspecified":"claimed, basis not stated"};
 const WEIGHT_SHORT={kerb:"kerb",wet:"wet",dry:"dry","claimed-unspecified":"claimed"};
 const REGIME={road:"Road","adventure-road":"Adventure / road","electric-low-maintenance":"Electric, low maintenance","competition-enduro":"Competition enduro","competition-motocross":"Competition motocross","dual-sport-trail":"Dual-sport / trail","rally-competition":"Rally competition",unknown:"Not stated"};
 const LICENCE={"off-road-only":"Off-road only"};
-const priceBasis=b=>PRICE_BASIS[b.price_basis]||b.price_basis||"";
+const priceBasis=b=>b.price_gbp?"RRP":"";
 const weightBasis=b=>WEIGHT_BASIS[b.weight_basis]||b.weight_basis||"";
 const regimeLabel=v=>REGIME[v]||String(v||"").replaceAll("-"," ");
 const licenceLabel=v=>LICENCE[v]||v||"";
 let BIKES=[],byId=new Map(),compare=new Set(),view="cards",scale={power:1,weight:1,price:1,ptw:1};
-const state={q:"",powertrain:new Set(),category:new Set(),brand:"",origin:"",status:"",licence:"",regime:"",adjustable:false,rivals:false,sort:"name",
+const state={q:"",powertrain:new Set(),category:new Set(),brand:"",origin:"",status:"",licence:"",regime:"",adjustable:false,rivals:false,sort:"power-desc",
  ranges:{price:[null,null],power:[null,null],torque:[null,null],weight:[null,null],seat:[null,null],travel:[null,null]}};
 const ptw=b=>(b.power_bhp&&b.weight_kg)?b.power_bhp/b.weight_kg*1000:null;
 const perBhp=b=>(b.price_gbp&&b.power_bhp)?b.price_gbp/b.power_bhp:null;
@@ -25,7 +24,7 @@ const imgSrc=b=>b.image&&b.image.file?b.image.file:null;
 
 async function init(){
   try{
-    const r=await fetch("data/bikes.json?v=20261219d"); if(!r.ok)throw new Error(r.status);
+    const r=await fetch("data/bikes.json?v=20261222a"); if(!r.ok)throw new Error(r.status);
     const data=await r.json(); BIKES=data.bikes||data; byId=new Map(BIKES.map(b=>[b.id,b]));
     $("#dataStamp").textContent=`Data checked ${data.checked||"2026-12-19"}. ${BIKES.filter(b=>b.role==="disruptor").length} disruptors and ${BIKES.filter(b=>b.role==="rival").length} established rivals.`;
   }catch(e){ $("#grid").innerHTML=`<p class="empty">Catalogue data could not be loaded (${esc(e.message)}). Serve this folder over HTTP rather than opening the file directly.</p>`; return; }
@@ -51,7 +50,6 @@ function buildControls(){
   [["#fBrand","brand"],["#fStatus","status"],["#fSort","sort"]].forEach(([sel,k])=>
     $(sel).addEventListener("change",e=>{state[k]=e.target.value;apply();}));
   $("#fAdjustable").addEventListener("change",e=>{state.adjustable=e.target.checked;apply();});
-  $("#fRivals").addEventListener("change",e=>{state.rivals=e.target.checked;apply();});
   $("#resetFilters").addEventListener("click",reset); $("#emptyReset").addEventListener("click",reset);
   $("#viewCards").addEventListener("click",()=>setView("cards"));
   $("#viewTable").addEventListener("click",()=>setView("table"));
@@ -72,18 +70,17 @@ function fillSelect(sel,items){
     const o=document.createElement("option");o.value=v;o.textContent=l;el.appendChild(o);});
 }
 function reset(){
-  Object.assign(state,{q:"",brand:"",origin:"",status:"",licence:"",regime:"",adjustable:false,rivals:false,sort:"name"});
+  Object.assign(state,{q:"",brand:"",origin:"",status:"",licence:"",regime:"",adjustable:false,rivals:false,sort:"power-desc"});
   state.powertrain.clear();state.category.clear();
   Object.keys(state.ranges).forEach(k=>state.ranges[k]=[null,null]);
   $("#fSearch").value="";["#fBrand","#fStatus"].forEach(s=>$(s).value="");
-  $("#fSort").value="name";$("#fAdjustable").checked=false;$("#fRivals").checked=false;
+  $("#fSort").value="power-desc";$("#fAdjustable").checked=false;
   $$("[data-range]").forEach(i=>i.value="");$$("[data-route]").forEach(x=>x.setAttribute("aria-pressed",!x.dataset.route));syncChips();apply();
 }
 function setView(v){view=v;$("#viewCards").setAttribute("aria-pressed",v==="cards");$("#viewTable").setAttribute("aria-pressed",v==="table");apply(false);}
 function inRange(v,[lo,hi]){if(lo==null&&hi==null)return true;if(v==null)return false;return (lo==null||v>=lo)&&(hi==null||v<=hi);}
 function filtered(){
   let list=BIKES.filter(b=>{
-    if(b.role==="rival"&&!state.rivals&&!(state.brand&&b.brand===state.brand))return false;
     if(state.powertrain.size&&!state.powertrain.has(b.powertrain))return false;
     if(state.category.size&&!state.category.has(b.category))return false;
     if(state.brand&&b.brand!==state.brand)return false;
@@ -138,11 +135,9 @@ function card(b){
         <div><b>${fmt(b.power_bhp,b.power_bhp%1?1:0)}</b><span>bhp</span></div>
         <div><b>${fmt(b.torque_nm,b.torque_nm%1?1:0)}</b><span>Nm${b.torque_basis&&/rear/.test(b.torque_basis)?" rear":""}</span></div>
         <div><b>${fmt(b.weight_kg)}</b><span>kg ${esc(WEIGHT_SHORT[b.weight_basis]||b.weight_basis||"")}</span></div>
-        <div><b>${fmt(ptw(b))}</b><span>bhp/tonne</span></div>
       </div>
       ${bars(b)}
-      ${b.service_regime&&b.service_regime!=="unknown"?`<p class="regime-badge">Service regime: <b>${esc(regimeLabel(b.service_regime))}</b>${b.service_minor?" · "+esc(b.service_minor):""}</p>`:""}
-      ${rival?`<p class="rival-line">Closest rival: <b>${esc(name(rival))}</b> · ${money(rival.price_gbp)} · ${fmt(rival.power_bhp)} bhp · ${fmt(rival.weight_kg)} kg</p>`:""}
+      ${b.analysis?`<p class="card-desc">${esc(b.analysis)}</p>`:""}
       <div class="card-actions">
         <button class="btn" type="button" data-detail="${esc(b.id)}">Details</button>
         <button class="btn compare-btn" type="button" data-compare="${esc(b.id)}" aria-pressed="${compare.has(b.id)}">${compare.has(b.id)?"In compare ✓":"Compare +"}</button>
@@ -252,32 +247,30 @@ function renderHero(){
     <figcaption>${esc(name(hero))}<small>${money(hero.price_gbp)} · ${fmt(hero.power_bhp)} bhp · ${fmt(hero.weight_kg)} kg — photo: ${esc(hero.image.credit||"manufacturer press photo")}</small></figcaption>`;
 }
 function renderRoutes(){
-  const routes=[["All bikes",null],["Adventure","adventure"],["Sports & naked","sports-naked"],["Off-road","offroad"],["Retro & café racer","retro"],["Electric","electric"]];
+  const routes=[["All bikes",null],["Adventure","adventure"],["Sports & naked","sports-naked"],["Off-road","offroad"],["Retro & café racer","retro"]];
   $("#routes").innerHTML=routes.map(([l,v])=>`<button type="button" class="route" data-route="${v||""}" aria-pressed="${!v}"><b>${l}</b><span>${routeCount(v)} bikes</span></button>`).join("");
   $$("[data-route]").forEach(el=>el.addEventListener("click",()=>{
     $$("[data-route]").forEach(x=>x.setAttribute("aria-pressed",x===el));
     state.category.clear();state.powertrain.clear();
     const v=el.dataset.route;
-    if(v==="electric")state.powertrain.add("electric");
-    else if(v==="sports-naked")["sports","naked"].forEach(c=>state.category.add(c));
-    else if(v==="offroad")["enduro","motocross","rally"].forEach(c=>state.category.add(c));
+    if(v==="sports-naked")["sports","naked"].forEach(c=>state.category.add(c));
+    else if(v==="offroad")["enduro","rally"].forEach(c=>state.category.add(c));
     else if(v==="retro")["retro","ujm"].forEach(c=>state.category.add(c));
     else if(v)state.category.add(v);
     syncChips();apply();$("#catalogue").scrollIntoView({behavior:"smooth"});
   }));
 }
 function routeCount(v){
-  const dis=BIKES.filter(b=>b.role==="disruptor");
-  if(!v)return dis.length; if(v==="electric")return dis.filter(b=>b.powertrain==="electric").length;
-  const map={"sports-naked":["sports","naked"],offroad:["enduro","motocross","rally"],retro:["retro","ujm"]};
-  return dis.filter(b=>(map[v]||[v]).includes(b.category)).length;
+  if(!v)return BIKES.length;
+  const map={"sports-naked":["sports","naked"],offroad:["enduro","rally"],retro:["retro","ujm"]};
+  return BIKES.filter(b=>(map[v]||[v]).includes(b.category)).length;
 }
 function writeURL(){
   const p=new URLSearchParams();
   if(state.q)p.set("q",state.q);
   if(state.powertrain.size)p.set("power",[...state.powertrain].join(","));
   if(state.category.size)p.set("cat",[...state.category].join(","));
-  if(state.brand)p.set("brand",state.brand); if(state.sort!=="name")p.set("sort",state.sort);
+  if(state.brand)p.set("brand",state.brand); if(state.sort!=="power-desc")p.set("sort",state.sort);
   if(compare.size)p.set("compare",[...compare].join(","));
   history.replaceState(null,"",p.toString()?"?"+p:location.pathname);
 }
@@ -287,7 +280,7 @@ function readURL(){
   (p.get("power")||"").split(",").filter(Boolean).forEach(v=>state.powertrain.add(v));
   (p.get("cat")||"").split(",").filter(Boolean).forEach(v=>state.category.add(v));
   state.brand=p.get("brand")||"";$("#fBrand").value=state.brand;
-  state.sort=p.get("sort")||"name";$("#fSort").value=state.sort;
+  state.sort=p.get("sort")||"power-desc";$("#fSort").value=state.sort;
   (p.get("compare")||"").split(",").filter(id=>byId.has(id)).slice(0,4).forEach(id=>compare.add(id));
   syncChips();renderTray();
 }

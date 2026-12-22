@@ -61,7 +61,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:600;color:var(--muted);f
 .card h3{margin:0;font-size:1.28rem;line-height:1.15}.card h3 small{display:block;color:var(--dim);font-size:.85rem;font-weight:600}
 .price{font-family:"IBM Plex Mono",monospace;color:var(--amber2);font-weight:600}
 .price small{color:var(--dim)}
-.specrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.specrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .specrow div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:7px 2px}
 .specrow b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.02rem}
 .specrow span{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
@@ -107,7 +107,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .vs .mid{align-self:center;font-weight:900;color:var(--amber);font-size:1.3rem}
 .delta{font-family:"IBM Plex Mono",monospace;color:var(--amber2)}
 @media(max-width:980px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.filters{position:static}.topbar nav{display:none}}
-@media(max-width:560px){.specrow{grid-template-columns:repeat(2,1fr)}.vs{grid-template-columns:1fr}.vs .mid{text-align:center}.compare-tray{border-radius:22px;flex-direction:column;align-items:stretch}.hero-fig img{min-height:220px}}
+@media(max-width:560px){.specrow{grid-template-columns:repeat(3,1fr)}.vs{grid-template-columns:1fr}.vs .mid{text-align:center}.compare-tray{border-radius:22px;flex-direction:column;align-items:stretch}.hero-fig img{min-height:220px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .bars{display:grid;gap:7px;margin-top:2px}
 .bar-row{display:grid;grid-template-columns:52px 1fr 74px;gap:8px;align-items:center;font-size:.8rem;color:var(--muted)}
@@ -147,3 +147,5 @@ td .btn{padding:6px 12px;border-radius:12px;text-align:left}
 @media(max-width:980px){.stat{flex:1 1 40%}}
 .compare-table{table-layout:fixed}
 .compare-table td .bars{min-width:0}
+
+.card-desc{color:var(--muted);font-size:.92rem;line-height:1.45;margin:0}

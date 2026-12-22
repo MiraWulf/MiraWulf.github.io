@@ -123,6 +123,10 @@
           <span class="w-5 h-[2px] bg-[#b93838]"></span>
           <span>Illustrative difficulty zone</span>
         </div>
+        <div class="flex items-center gap-2" id="band-legend">
+          <span class="w-5 h-3 rounded-sm bg-[#0d8a5e]/20 border border-[#0d8a5e]/30"></span>
+          <span>Variability band (illustrative spread)</span>
+        </div>
       </div>
     </header>
 
@@ -145,6 +149,15 @@
           <button data-group="both" class="group-btn px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-xs transition">Both</button>
           <button data-group="sedentary" class="group-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition">Sedentary</button>
           <button data-group="active" class="group-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition">Active, no strength training</button>
+        </div>
+      </div>
+
+      <!-- Variability bands toggle -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-medium text-stone-500">Variability bands:</span>
+        <div class="inline-flex rounded-lg bg-stone-200/70 p-0.5 text-xs font-medium" role="group" aria-label="Variability bands on or off">
+          <button data-bands="on" class="bands-btn px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-xs transition" aria-pressed="true">On</button>
+          <button data-bands="off" class="bands-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition" aria-pressed="false">Off</button>
         </div>
       </div>
 
@@ -280,6 +293,7 @@
         <li><strong class="text-stone-800">The red line is not a frailty diagnosis.</strong> Frailty and sarcopenia are assessed from several things together — strength, muscle quantity and quality, walking speed and physical performance, plus wider health and social factors. The line here simply marks where everyday tasks like rising from a chair or climbing stairs may start to feel hard for someone on the modelled average curve. Many people cross it much earlier or later than the average curve.</li>
         <li><strong class="text-stone-800">Dashed lines assume consistent, progressive training that continues.</strong> Gains on a specific trained exercise are often larger than gains in general capacity — a meta-analysis in older adults found roughly 24–33% improvements on trained lifts — so this model deliberately uses smaller gains for its general index. Stopping training gives some of the benefit back.</li>
         <li><strong class="text-stone-800">Male and female curves differ mainly in reserve, not in a menopause cliff.</strong> The Both view is the average of the two; Male sits a bit higher and Female a bit lower because the difficulty zone stands for absolute tasks and women on average have less strength reserve to draw on, with a modest extra steepening for women across roughly ages 45–55. Evidence for accelerated lean-mass loss across the menopause transition exists but is modest and hard to separate from ordinary ageing, and in older adults men lose strength at least as fast in percentage terms — so no sharp drop at 50 is drawn.</li>
+        <li><strong class="text-stone-800">The shaded bands are illustrative spread, not confidence intervals.</strong> They widen with age (roughly ±5 index points in early adulthood to ±11 by the mid-90s) to show that people vary around each average curve and vary more later in life. They are not measured percentiles, and plenty of individuals sit outside them. Toggle them off above the chart if you prefer the clean lines.</li>
         <li><strong class="text-stone-800">Real lives are bumpier.</strong> Illness, injury, hospital stays, medication, body size, sex, genetics, nutrition and general activity all move an individual curve, sometimes in sudden steps that a smooth line cannot show.</li>
         <li>This page is general information, not medical advice. If you have pain, falls, a long-term condition, or have been inactive for a long time, talk to a clinician or physiotherapist about starting safely.</li>
       </ul>
@@ -328,7 +342,8 @@
         startAge: 75,
         sex: 'both', // 'male' | 'female' | 'both'
         highlightGroup: 'both', // 'both' | 'sedentary' | 'active'
-        isDragging: false
+        isDragging: false,
+        showBands: true
       };
 
       // Color palette (data-journalism inspired)
@@ -663,6 +678,15 @@
         ['st', 'active', 'sedentary'].forEach((id) => {
           const fn = (a) => getCurve(state.sex, id, a);
           const meanPts = ages.map((a) => [a, fn(a)]);
+          if (state.showBands) {
+            const half = (a) => interpolatePoints([[18,5],[30,6],[50,7],[70,9],[95,11]], a);
+            const upper = ages.map((a) => [a, fn(a) + half(a)]);
+            const lower = ages.slice().reverse().map((a) => [a, Math.max(0, fn(a) - half(a))]);
+            el('path', {
+              d: buildLinePath(upper) + ' ' + lower.map((pt) => `L ${xScale(pt[0]).toFixed(2)} ${yScale(pt[1]).toFixed(2)}`).join(' ') + ' Z',
+              fill: COLORS[id], stroke: 'none', opacity: dimmed(id) ? 0.05 : 0.14
+            }, gCurves);
+          }
           el('path', {
             d: buildLinePath(meanPts),
             fill: 'none',
@@ -869,6 +893,21 @@
               : 'sex-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition';
           });
           renderAll();
+        });
+      });
+
+      // Variability bands toggle
+      document.querySelectorAll('.bands-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.showBands = btn.dataset.bands === 'on';
+          document.querySelectorAll('.bands-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            b.className = b === btn
+              ? 'bands-btn px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-xs transition'
+              : 'bands-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition';
+          });
+          document.getElementById('band-legend').style.display = state.showBands ? '' : 'none';
+          renderBaselines();
         });
       });
 
