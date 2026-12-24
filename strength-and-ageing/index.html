@@ -553,9 +553,14 @@
       // Personal calibration: blend factor 0 = sedentary curve,
       // 1 = active curve, from self-assessed history/activity.
       function personalBlend() {
+        // Score 0-1, training history weighted heaviest: this is a
+        // strength chart. Mapped to -0.35..1.8 so the extremes sit
+        // below the sedentary average and well above the active
+        // line, approaching the lifelong lifter.
         const p = state.personalInputs;
-        return 0.30 * (p.walk / 4) + 0.25 * (p.cardio / 3)
-          + 0.20 * (1 - p.sit / 4) + 0.25 * (p.history / 3);
+        const score = 0.45 * (p.history / 3) + 0.20 * (p.walk / 4)
+          + 0.15 * (p.cardio / 3) + 0.20 * (1 - p.sit / 4);
+        return -0.35 + 2.15 * score;
       }
       const personalBaseline = (sex, age) => {
         const f = personalBlend();
@@ -568,14 +573,15 @@
         const f = personalBlend();
         const sedGain = interpolatePoints([[18,0.32],[30,0.30],[50,0.33],[65,0.36],[75,0.35],[85,0.30],[90,0.27]], T);
         const actGain = interpolatePoints([[18,0.24],[30,0.21],[50,0.23],[65,0.25],[75,0.24],[85,0.20],[90,0.18]], T);
-        const eventualGain = sedGain * (1 - f) + actGain * f;
+        const fc = Math.max(0, Math.min(1, f));
+        const eventualGain = sedGain * (1 - fc) + actGain * fc;
         const years = age - T;
         const adapt = interpolatePoints([[0,0],[1,0.38],[2,0.55],[5,0.80],[10,0.95],[15,0.99],[20,1]], years);
         const relative = personalBaseline(sex, age) * (1 + eventualGain * adapt);
         // Previous training blocks shrink the residual gap: regaining
         // is faster than building from nothing.
         const residualGap = interpolatePoints([[18,0],[30,2],[40,4],[50,6],[65,8],[75,10],[85,12],[90,13]], T)
-          * (1 - 0.15 * state.personalInputs.history);
+          * (1 - 0.2 * state.personalInputs.history);
         const initialGap = Math.max(0,
           (getCurve(sex, 'st', T) - personalBaseline(sex, T)) - residualGap);
         const convergence = getCurve(sex, 'st', age)
@@ -804,6 +810,10 @@
             const v = getPersonalTrajectory(state.sex, a);
             if (v !== null) pts.push([a, v]);
           }
+          const hist = [];
+          for (let a = AGE_MIN; a <= T; a += 0.5) hist.push([a, personalBaseline(state.sex, a)]);
+          el('path', { d: buildLinePath(hist), fill: 'none', stroke: '#7a5fb8',
+            'stroke-width': 3, 'stroke-linecap': 'round' }, gDyn);
           el('path', { d: buildLinePath(pts), fill: 'none', stroke: '#7a5fb8',
             'stroke-width': 3, 'stroke-dasharray': '6 4', 'stroke-linecap': 'round' }, gDyn);
           el('circle', { cx: pxT, cy: yScale(personalBaseline(state.sex, T)), r: 5.5,
@@ -900,11 +910,15 @@
             cross === null ? 'stays above to 95' : `crosses at ${Math.round(cross)}`;
           document.getElementById('readout-yrs-act').textContent = 'your forecast';
           document.getElementById('readout-stage').textContent = 'Your personal forecast';
-          const f = Math.round(personalBlend() * 100);
+          const fb = personalBlend();
+          const f = Math.round(fb * 100);
+          const fDesc = fb < 0 ? 'below the sedentary average'
+            : fb <= 1 ? `${f}% of the way from the sedentary curve to the active curve`
+            : 'above the active curve, approaching the lifelong lifter';
           document.getElementById('readout-note').textContent =
-            `Your answers place your starting point ${f}% of the way from the sedentary curve to the active curve. The purple dashed line applies the same gradual training model from there. Self-assessment only: genetics, illness and injury are not captured.`;
+            `Your answers place your starting point ${fDesc}. The solid purple line is your estimated path so far; the dashed line applies the same gradual training model from your age. Self-assessment only: genetics, illness and injury are not captured.`;
           const sum = document.getElementById('personal-summary');
-          if (sum) sum.textContent = `Baseline: ${f}% of the way from sedentary to active at age ${T}.`;
+          if (sum) sum.textContent = `Baseline at age ${T}: ${fDesc}.`;
           return;
         }
         document.getElementById('slider-age-badge').textContent = `Age ${T}`;
