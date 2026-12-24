@@ -815,6 +815,10 @@
           for (let a = AGE_MIN; a <= T; a += 0.5) hist.push([a, personalBaseline(state.sex, a)]);
           el('path', { d: buildLinePath(hist), fill: 'none', stroke: '#7a5fb8',
             'stroke-width': 3, 'stroke-linecap': 'round' }, gDyn);
+          const noTrain = [];
+          for (let a = T; a <= AGE_MAX; a += 0.5) noTrain.push([a, personalBaseline(state.sex, a)]);
+          el('path', { d: buildLinePath(noTrain), fill: 'none', stroke: '#7a5fb8',
+            'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.45 }, gDyn);
           el('path', { d: buildLinePath(pts), fill: 'none', stroke: '#7a5fb8',
             'stroke-width': 3, 'stroke-dasharray': '6 4', 'stroke-linecap': 'round' }, gDyn);
           el('circle', { cx: pxT, cy: yScale(personalBaseline(state.sex, T)), r: 5.5,
@@ -909,9 +913,15 @@
           for (let a = T; a <= 95; a += 0.25) {
             if (getPersonalTrajectory(state.sex, a) <= DIFFICULTY_Y) { cross = a; break; }
           }
+          let crossBase = null;
+          for (let a = T; a <= 95; a += 0.25) {
+            if (personalBaseline(state.sex, a) <= DIFFICULTY_Y) { crossBase = a; break; }
+          }
           document.getElementById('readout-yrs-sed').textContent =
-            cross === null ? 'stays above to 95' : `crosses at ${Math.round(cross)}`;
-          document.getElementById('readout-yrs-act').textContent = (()=>{let c=null;for(let a=T;a<=95;a+=0.25){if(personalBaseline(state.sex,a)<=DIFFICULTY_Y){c=a;break;}}return c===null?'stays above to 95':`crosses at ${Math.round(c)}`;})();
+            crossBase === null ? 'stays above to 95'
+            : cross === null ? `${Math.round(crossBase)} → 95+ (+${Math.round(95 - crossBase)} yrs)`
+            : `${Math.round(crossBase)} → ${Math.round(cross)} (+${Math.round(cross - crossBase)} yrs)`;
+          document.getElementById('readout-yrs-act').textContent = crossBase === null ? 'stays above to 95' : `crosses at ${Math.round(crossBase)}`;
           document.getElementById('readout-stage').textContent = 'Your personal forecast';
           const fb = personalBlend();
           const f = Math.round(fb * 100);
