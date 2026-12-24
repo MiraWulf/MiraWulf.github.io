@@ -210,7 +210,7 @@
         </div>
       </div>
       <div class="relative flex items-center">
-        <input id="age-slider" type="range" min="18" max="90" step="1" value="75" class="age-slider" aria-label="Starting age for strength training" />
+        <input id="age-slider" type="range" min="18" max="90" step="1" value="50" class="age-slider" aria-label="Starting age for strength training" />
       </div>
       <div class="relative h-4 text-[11px] font-medium text-stone-400 mt-1.5 tabular-nums" aria-hidden="true">
         <span class="absolute -translate-x-1/2" style="left:0%">18</span>
@@ -230,25 +230,25 @@
         <!-- Metric 1: Start Age -->
         <div class="bg-white rounded-xl border border-stone-200/80 p-3.5 sm:p-4">
           <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Selected Start Age</div>
-          <div id="readout-age" class="mt-1 text-2xl sm:text-3xl font-bold text-stone-900 tabular-nums">Age 75</div>
-          <div id="readout-stage" class="mt-0.5 text-xs text-emerald-700 font-medium">Starting later still helps</div>
+          <div id="readout-age" class="mt-1 text-2xl sm:text-3xl font-bold text-stone-900 tabular-nums">Age 50</div>
+          <div id="readout-stage" class="mt-0.5 text-xs text-emerald-700 font-medium">Midlife: still very trainable</div>
         </div>
 
         <!-- Metric 2: Estimated Capacity Gain (3-5 yrs) -->
         <div class="bg-white rounded-xl border border-stone-200/80 p-3.5 sm:p-4">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Index gain after 4 years</div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Gain vs not starting · 2 / 5 / 10 yrs</div>
           <div class="mt-1.5 space-y-1">
             <div class="flex items-center justify-between text-sm">
               <span class="text-stone-600 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span>Sedentary
               </span>
-              <span id="readout-gain-sed" class="font-bold text-emerald-700 tabular-nums">+17%</span>
+              <span id="readout-gain-sed" class="font-bold text-emerald-700 tabular-nums">+18% · +26% · +31%</span>
             </div>
             <div class="flex items-center justify-between text-sm">
               <span class="text-stone-600 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#1e6ec4]"></span>Active, no training
               </span>
-              <span id="readout-gain-act" class="font-bold text-emerald-700 tabular-nums">+11%</span>
+              <span id="readout-gain-act" class="font-bold text-emerald-700 tabular-nums">+13% · +18% · +22%</span>
             </div>
           </div>
         </div>
@@ -261,7 +261,7 @@
               <span class="text-stone-600 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span>Sedentary
               </span>
-              <span id="readout-yrs-sed" class="font-bold text-stone-900 tabular-nums">77 → 85 (+8 yrs)</span>
+              <span id="readout-yrs-sed" class="font-bold text-stone-900 tabular-nums">77 → 87 (+10 yrs)</span>
             </div>
             <div class="flex items-center justify-between text-sm">
               <span class="text-stone-600 flex items-center gap-1.5">
@@ -291,7 +291,7 @@
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong class="text-stone-800">This is a schematic, not a prediction.</strong> The curves are synthesised from broad patterns in the literature — strength typically peaks in early adulthood, declines gradually, then faster in later life, and older adults who have trained long-term tend to be substantially stronger than sedentary peers. No study measured these exact three lines.</li>
         <li><strong class="text-stone-800">The red line is not a frailty diagnosis.</strong> Frailty and sarcopenia are assessed from several things together — strength, muscle quantity and quality, walking speed and physical performance, plus wider health and social factors. The line here simply marks where everyday tasks like rising from a chair or climbing stairs may start to feel hard for someone on the modelled average curve. Many people cross it much earlier or later than the average curve.</li>
-        <li><strong class="text-stone-800">Dashed lines assume consistent, progressive training that continues.</strong> Gains on a specific trained exercise are often larger than gains in general capacity — a meta-analysis in older adults found roughly 24–33% improvements on trained lifts — so this model deliberately uses smaller gains for its general index. Stopping training gives some of the benefit back.</li>
+        <li><strong class="text-stone-800">Dashed lines assume consistent, progressive training that continues for years.</strong> Adaptation is gradual: fast at first (neural adaptation, coordination, regaining lost muscle), still meaningful at 2–5 years, slower at 5–10, and creeping on towards 15–20 years — a plateau on one programme is not the same as reaching your potential. Older sedentary beginners get the largest <em>relative</em> gain in this model (more disuse to reverse from a lower baseline), but relative is not absolute: the dashed line stays below the lifelong-trained curve, by more the later you start, because ageing still reduces muscle mass, responsiveness and recovery. Gains on a specific trained exercise are often larger than gains in general capacity — a meta-analysis in older adults found roughly 24–33% improvements on trained lifts — so this general index uses smaller figures. Stopping training gives some of the benefit back.</li>
         <li><strong class="text-stone-800">Male and female curves differ mainly in reserve, not in a menopause cliff.</strong> The Both view is the average of the two; Male sits a bit higher and Female a bit lower because the difficulty zone stands for absolute tasks and women on average have less strength reserve to draw on, with a modest extra steepening for women across roughly ages 45–55. Evidence for accelerated lean-mass loss across the menopause transition exists but is modest and hard to separate from ordinary ageing, and in older adults men lose strength at least as fast in percentage terms — so no sharp drop at 50 is drawn.</li>
         <li><strong class="text-stone-800">The shaded bands are illustrative spread, not confidence intervals.</strong> They widen with age (roughly ±5 index points in early adulthood to ±11 by the mid-90s) to show that people vary around each average curve and vary more later in life. They are not measured percentiles, and plenty of individuals sit outside them. Toggle them off above the chart if you prefer the clean lines.</li>
         <li><strong class="text-stone-800">Real lives are bumpier.</strong> Illness, injury, hospital stays, medication, body size, sex, genetics, nutrition and general activity all move an individual curve, sometimes in sudden steps that a smooth line cannot show.</li>
@@ -339,7 +339,7 @@
 
       // App state
       let state = {
-        startAge: 75,
+        startAge: 50,
         sex: 'both', // 'male' | 'female' | 'both'
         highlightGroup: 'both', // 'both' | 'sedentary' | 'active'
         isDragging: false,
@@ -461,52 +461,41 @@
       /**
        * Dynamic "starts lifting" trajectory from starting age T.
        * Assumes consistent progressive training that continues.
-       * Peak index gain is deliberately smaller than typical gains on a
-       * specific trained lift, because this index represents general
-       * capacity. Peak is reached at ~3 years, capped just below the
-       * lifelong-trained curve; after that, decline follows roughly the
-       * trained slope (a little faster for late starters).
+       *
+       * The gain is relative to where the untrained baseline would
+       * have been at the same age, not to the starting value: ageing
+       * keeps pulling the baseline down while training lifts the
+       * person above it. Eventual relative gain is largest for
+       * older sedentary beginners (more disuse to reverse, lower
+       * baseline), smaller for active starters, and tapers again at
+       * very late starts. Absolute strength still favours starting
+       * young: the dashed line is capped below the lifelong-trained
+       * curve, by a gap that widens with start age.
+       *
+       * Adaptation is gradual: about 55% of the eventual relative
+       * gain by year 2 (neural adaptation, coordination, regaining
+       * lost muscle), 80% by year 5, 95% by year 10, effectively
+       * all of it by 15-20 years. A plateau on one programme is not
+       * genetic potential, so the curve keeps creeping up relative
+       * to baseline long after year 3, even though ageing decline
+       * eventually dominates the absolute line.
        */
       function getLiftTrajectory(sex, group, startAge, age) {
         if (age < startAge) return null;
-        const startVal = getCurve(sex, group, startAge);
-
         const gainPoints = group === 'sedentary'
-          ? [[18, 0.36], [25, 0.31], [30, 0.26], [45, 0.24], [60, 0.22], [75, 0.20], [90, 0.18]]
-          : [[18, 0.26], [25, 0.22], [30, 0.18], [45, 0.16], [60, 0.15], [75, 0.14], [90, 0.12]];
-        const gainFraction = interpolatePoints(gainPoints, startAge);
-
-        // Starting at 18-20 essentially catches the lifelong-trained
-        // curve — training much younger than that buys little extra.
-        // The remaining gap below the trained curve then grows with
-        // starting age, reaching 3 index points from age 35.
-        const trainedGap = startAge <= 20 ? 0
-          : startAge >= 35 ? 3
-          : 3 * (startAge - 20) / 15;
-
-        const peakAge = Math.min(95, startAge + 3);
-        const peakVal = Math.max(
-          startVal,
-          Math.min(startVal * (1 + gainFraction), getCurve(sex, 'st', peakAge) - trainedGap)
+          ? [[18, 0.32], [30, 0.30], [50, 0.33], [65, 0.36], [75, 0.35], [85, 0.30], [90, 0.27]]
+          : [[18, 0.24], [30, 0.21], [50, 0.23], [65, 0.25], [75, 0.24], [85, 0.20], [90, 0.18]];
+        const eventualGain = interpolatePoints(gainPoints, startAge);
+        const adapt = interpolatePoints(
+          [[0, 0], [1, 0.38], [2, 0.55], [5, 0.80], [10, 0.95], [15, 0.99], [20, 1]],
+          age - startAge
         );
-
-        if (age <= peakAge) {
-          const t = (age - startAge) / Math.max(1, peakAge - startAge);
-          const eased = 1 - (1 - t) * (1 - t); // most gain early
-          return startVal + (peakVal - startVal) * eased;
-        }
-        // After the initial gain, follow the trained curve's shape
-        // proportionally. (The previous version subtracted the trained
-        // curve's decline from its peak-age value, which flatlined for
-        // anyone starting before ~27: the trained curve is still rising
-        // then, so the "decline" stayed at zero for a decade-plus.)
-        // Late starters decline a little faster than lifelong trainers.
-        const declineFactor = startAge >= 75 ? 1.2 : startAge >= 60 ? 1.1 : 1.0;
-        const trainedDelta = getCurve(sex, 'st', age) - getCurve(sex, 'st', peakAge);
-        const followed = trainedDelta >= 0
-          ? peakVal + trainedDelta * (peakVal / getCurve(sex, 'st', peakAge))
-          : peakVal + trainedDelta * declineFactor;
-        return Math.max(5, Math.min(followed, getCurve(sex, 'st', age) - trainedGap));
+        const trainedGap = interpolatePoints(
+          [[18, 0], [20, 0], [35, 3], [50, 5], [65, 7], [80, 9], [90, 10]],
+          startAge
+        );
+        const lifted = getCurve(sex, group, age) * (1 + eventualGain * adapt);
+        return Math.max(5, Math.min(lifted, getCurve(sex, 'st', age) - trainedGap));
       }
 
       // First age (from startSearch) at which a curve is at/below the
@@ -793,13 +782,16 @@
         document.getElementById('slider-age-badge').textContent = `Age ${T}`;
         document.getElementById('readout-age').textContent = `Age ${T}`;
 
-        // Modelled index gain after 4 years, vs the starting point.
-        // (Compared with not starting at all, the gap is larger, because
-        // the baseline curve keeps declining over those 4 years.)
-        const targetAge = Math.min(95, T + 4);
-        const gainPct = (sex, group) =>
-          Math.max(0, Math.round((getLiftTrajectory(sex, group, T, targetAge) / getCurve(sex, group, T) - 1) * 100));
-        const gainTxt = (group) => `+${gainPct(state.sex, group)}%`;
+        // Modelled gain vs not starting at all, at 2, 5 and 10
+        // years: how far above the untrained baseline curve the
+        // dashed line sits at that age. (Net of ageing, the absolute
+        // line still eventually turns down.)
+        const gainPct = (group, years) => {
+          const a = Math.min(95, T + years);
+          return Math.round((getLiftTrajectory(state.sex, group, T, a) / getCurve(state.sex, group, a) - 1) * 100);
+        };
+        const gainTxt = (group) =>
+          [2, 5, 10].map((y) => `${gainPct(group, y) >= 0 ? '+' : ''}${gainPct(group, y)}%`).join(' · ');
         document.getElementById('readout-gain-sed').textContent = gainTxt('sedentary');
         document.getElementById('readout-gain-act').textContent = gainTxt('active');
 
