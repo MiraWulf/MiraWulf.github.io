@@ -490,12 +490,30 @@
           [[0, 0], [1, 0.38], [2, 0.55], [5, 0.80], [10, 0.95], [15, 0.99], [20, 1]],
           age - startAge
         );
-        const trainedGap = interpolatePoints(
-          [[18, 0], [20, 0], [35, 3], [50, 5], [65, 7], [80, 9], [90, 10]],
+        const relative = getCurve(sex, group, age) * (1 + eventualGain * adapt);
+        // Long-run convergence: someone who starts at 20 and trains
+        // for decades should end up essentially on the lifelong
+        // curve, and a 40-year-old starter should be close by 70,
+        // not tailing away below it. So blend from the relative-gain
+        // model above towards a convergence model that approaches
+        // the trained curve minus a residual gap (wider the later
+        // the start), with the remaining gap decaying over decades
+        // of training. The blend weight reaches 1 after ~40 years.
+        const residualGap = interpolatePoints(
+          [[18, 0], [30, 1], [40, 2], [50, 3.5], [65, 5], [75, 6.5], [85, 8], [90, 9]],
           startAge
         );
-        const lifted = getCurve(sex, group, age) * (1 + eventualGain * adapt);
-        return Math.max(5, Math.min(lifted, getCurve(sex, 'st', age) - trainedGap));
+        const initialGap = Math.max(0,
+          (getCurve(sex, 'st', startAge) - getCurve(sex, group, startAge)) - residualGap);
+        const years = age - startAge;
+        const convergence = getCurve(sex, 'st', age)
+          - residualGap - initialGap * Math.exp(-years / 12);
+        const w = interpolatePoints(
+          [[0, 0], [5, 0.15], [10, 0.45], [15, 0.75], [25, 0.95], [40, 1]],
+          years
+        );
+        const lifted = (1 - w) * relative + w * convergence;
+        return Math.max(5, Math.min(lifted, getCurve(sex, 'st', age) - residualGap));
       }
 
       // First age (from startSearch) at which a curve is at/below the
