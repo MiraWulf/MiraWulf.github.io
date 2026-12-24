@@ -161,6 +161,33 @@
         </div>
       </div>
 
+      <!-- Personal calibration toggle -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-medium text-stone-500">Personal:</span>
+        <div class="inline-flex rounded-lg bg-stone-200/70 p-0.5 text-xs font-medium" role="group" aria-label="Personal calibration on or off">
+          <button data-personal="off" class="personal-btn px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-xs transition" aria-pressed="true">Off</button>
+          <button data-personal="on" class="personal-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition" aria-pressed="false">On</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Personal calibration panel -->
+    <section id="personal-panel" hidden class="px-5 py-4 sm:px-8 bg-violet-50/60 border-b border-violet-100">
+      <p class="text-xs sm:text-sm text-stone-700 mb-3">Calibrate the dashed line to you. This is a self-assessment, not a measurement: it places your starting point between the sedentary and active curves, then applies the same gradual training model. It cannot capture genetics, illness or injury history.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-xs sm:text-sm">
+        <label class="block"><span class="font-medium text-stone-700">Your age: <b id="p-age-val">42</b></span>
+          <input id="p-age" type="range" min="18" max="90" step="1" value="42" class="w-full" aria-label="Your age"></label>
+        <label class="block"><span class="font-medium text-stone-700">Strength training history: <b id="p-history-val"></b></span>
+          <input id="p-history" type="range" min="0" max="3" step="1" value="1" class="w-full" aria-label="Strength training history"></label>
+        <label class="block"><span class="font-medium text-stone-700">Walking per day: <b id="p-walk-val"></b></span>
+          <input id="p-walk" type="range" min="0" max="4" step="1" value="2" class="w-full" aria-label="Walking per day"></label>
+        <label class="block"><span class="font-medium text-stone-700">Sitting: <b id="p-sit-val"></b></span>
+          <input id="p-sit" type="range" min="0" max="4" step="1" value="3" class="w-full" aria-label="How much of the day you sit"></label>
+        <label class="block"><span class="font-medium text-stone-700">Sport / cardio: <b id="p-cardio-val"></b></span>
+          <input id="p-cardio" type="range" min="0" max="3" step="1" value="0" class="w-full" aria-label="Sport and cardio frequency"></label>
+      </div>
+      <p id="personal-summary" class="mt-3 text-xs sm:text-sm font-medium text-violet-900"></p>
     </section>
 
     <!-- SVG Chart Container -->
@@ -205,7 +232,7 @@
         <div class="flex items-center gap-2">
           <span class="text-xs text-stone-500 hidden sm:inline">or drag directly on the chart</span>
           <span id="slider-age-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white tabular-nums">
-            Age 75
+            Age 50
           </span>
         </div>
       </div>
@@ -343,7 +370,9 @@
         sex: 'both', // 'male' | 'female' | 'both'
         highlightGroup: 'both', // 'both' | 'sedentary' | 'active'
         isDragging: false,
-        showBands: true
+        showBands: true,
+        personal: false,
+        personalInputs: { age: 42, history: 1, walk: 2, sit: 3, cardio: 0 }
       };
 
       // Color palette (data-journalism inspired)
@@ -517,6 +546,42 @@
           [[0, 0], [5, 0.08], [10, 0.25], [15, 0.45], [25, 0.65], [40, 0.8]],
           years
         ) * interpolatePoints([[18, 1], [30, 0.9], [50, 0.75], [75, 0.6]], startAge);
+        const lifted = (1 - w) * relative + w * convergence;
+        return Math.max(5, Math.min(lifted, getCurve(sex, 'st', age) - residualGap));
+      }
+
+      // Personal calibration: blend factor 0 = sedentary curve,
+      // 1 = active curve, from self-assessed history/activity.
+      function personalBlend() {
+        const p = state.personalInputs;
+        return 0.30 * (p.walk / 4) + 0.25 * (p.cardio / 3)
+          + 0.20 * (1 - p.sit / 4) + 0.25 * (p.history / 3);
+      }
+      const personalBaseline = (sex, age) => {
+        const f = personalBlend();
+        return getCurve(sex, 'sedentary', age) * (1 - f)
+          + getCurve(sex, 'active', age) * f;
+      };
+      function getPersonalTrajectory(sex, age) {
+        const T = state.personalInputs.age;
+        if (age < T) return null;
+        const f = personalBlend();
+        const sedGain = interpolatePoints([[18,0.32],[30,0.30],[50,0.33],[65,0.36],[75,0.35],[85,0.30],[90,0.27]], T);
+        const actGain = interpolatePoints([[18,0.24],[30,0.21],[50,0.23],[65,0.25],[75,0.24],[85,0.20],[90,0.18]], T);
+        const eventualGain = sedGain * (1 - f) + actGain * f;
+        const years = age - T;
+        const adapt = interpolatePoints([[0,0],[1,0.38],[2,0.55],[5,0.80],[10,0.95],[15,0.99],[20,1]], years);
+        const relative = personalBaseline(sex, age) * (1 + eventualGain * adapt);
+        // Previous training blocks shrink the residual gap: regaining
+        // is faster than building from nothing.
+        const residualGap = interpolatePoints([[18,0],[30,2],[40,4],[50,6],[65,8],[75,10],[85,12],[90,13]], T)
+          * (1 - 0.15 * state.personalInputs.history);
+        const initialGap = Math.max(0,
+          (getCurve(sex, 'st', T) - personalBaseline(sex, T)) - residualGap);
+        const convergence = getCurve(sex, 'st', age)
+          - residualGap - initialGap * Math.exp(-years / 12);
+        const w = interpolatePoints([[0,0],[5,0.08],[10,0.25],[15,0.45],[25,0.65],[40,0.8]], years)
+          * interpolatePoints([[18,1],[30,0.9],[50,0.75],[75,0.6]], T);
         const lifted = (1 - w) * relative + w * convergence;
         return Math.max(5, Math.min(lifted, getCurve(sex, 'st', age) - residualGap));
       }
@@ -733,6 +798,21 @@
           opacity: 0.75
         }, gInt);
 
+        if (state.personal) {
+          const pts = [];
+          for (let a = T; a <= AGE_MAX; a += 0.5) {
+            const v = getPersonalTrajectory(state.sex, a);
+            if (v !== null) pts.push([a, v]);
+          }
+          el('path', { d: buildLinePath(pts), fill: 'none', stroke: '#7a5fb8',
+            'stroke-width': 3, 'stroke-dasharray': '6 4', 'stroke-linecap': 'round' }, gDyn);
+          el('circle', { cx: pxT, cy: yScale(personalBaseline(state.sex, T)), r: 5.5,
+            fill: '#7a5fb8', stroke: '#ffffff', 'stroke-width': 2 }, gInt);
+          const lbl = el('text', { x: pxT, y: Math.max(MARGIN.top + 16, yScale(personalBaseline(state.sex, T)) - 14),
+            'text-anchor': 'middle', fill: '#5b21b6', 'font-size': '11.5', 'font-weight': '700' }, gInt);
+          lbl.textContent = `Your forecast (${T})`;
+          return;
+        }
         const groups = [];
         if (state.highlightGroup === 'both' || state.highlightGroup === 'active') groups.push('active');
         if (state.highlightGroup === 'both' || state.highlightGroup === 'sedentary') groups.push('sedentary');
@@ -802,6 +882,31 @@
       // Update dynamic readout panel with real-time science metrics
       function updateReadout() {
         const T = state.startAge;
+        if (state.personal) {
+          document.getElementById('slider-age-badge').textContent = `Age ${T}`;
+          document.getElementById('readout-age').textContent = `Age ${T}`;
+          const gain = (y) => {
+            const a = Math.min(95, T + y);
+            const pct = Math.round((getPersonalTrajectory(state.sex, a) / personalBaseline(state.sex, a) - 1) * 100);
+            return `${pct >= 0 ? '+' : ''}${pct}%`;
+          };
+          document.getElementById('readout-gain-sed').textContent = [2,5,10].map(gain).join(' · ');
+          document.getElementById('readout-gain-act').textContent = 'your forecast';
+          let cross = null;
+          for (let a = T; a <= 95; a += 0.25) {
+            if (getPersonalTrajectory(state.sex, a) <= DIFFICULTY_Y) { cross = a; break; }
+          }
+          document.getElementById('readout-yrs-sed').textContent =
+            cross === null ? 'stays above to 95' : `crosses at ${Math.round(cross)}`;
+          document.getElementById('readout-yrs-act').textContent = 'your forecast';
+          document.getElementById('readout-stage').textContent = 'Your personal forecast';
+          const f = Math.round(personalBlend() * 100);
+          document.getElementById('readout-note').textContent =
+            `Your answers place your starting point ${f}% of the way from the sedentary curve to the active curve. The purple dashed line applies the same gradual training model from there. Self-assessment only: genetics, illness and injury are not captured.`;
+          const sum = document.getElementById('personal-summary');
+          if (sum) sum.textContent = `Baseline: ${f}% of the way from sedentary to active at age ${T}.`;
+          return;
+        }
         document.getElementById('slider-age-badge').textContent = `Age ${T}`;
         document.getElementById('readout-age').textContent = `Age ${T}`;
 
@@ -870,6 +975,11 @@
         if (clamped !== state.startAge) {
           state.startAge = clamped;
           slider.value = clamped;
+          if (state.personal) {
+            state.personalInputs.age = clamped;
+            document.getElementById('p-age').value = clamped;
+            syncPersonalLabels();
+          }
           renderDynamic();
           updateReadout();
         }
@@ -925,6 +1035,48 @@
           renderBaselines();
         });
       });
+
+      // Personal calibration
+      const P_LABELS = {
+        history: ['None at all', 'A bit here and there', 'A few solid blocks', 'Years of regular training'],
+        walk: ['Under 3k steps', '3-5k steps', '5-8k steps', '8-12k steps', '12k+ steps'],
+        sit: ['On my feet all day', 'Mostly standing/moving', 'Mixed', 'Desk job, some movement', 'Desk job, sit most of the day'],
+        cardio: ['None', 'Occasional', 'Weekly', 'Several times a week']
+      };
+      function syncPersonalLabels() {
+        const p = state.personalInputs;
+        document.getElementById('p-age-val').textContent = p.age;
+        ['history','walk','sit','cardio'].forEach((k) => {
+          document.getElementById(`p-${k}-val`).textContent = P_LABELS[k][p[k]];
+        });
+      }
+      document.querySelectorAll('.personal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.personal = btn.dataset.personal === 'on';
+          document.querySelectorAll('.personal-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            b.className = b === btn
+              ? 'personal-btn px-2.5 py-1 rounded-md bg-white text-stone-900 shadow-xs transition'
+              : 'personal-btn px-2.5 py-1 rounded-md text-stone-600 hover:text-stone-900 transition';
+          });
+          document.getElementById('personal-panel').hidden = !state.personal;
+          if (state.personal) {
+            state.startAge = state.personalInputs.age;
+            slider.value = state.startAge;
+            syncPersonalLabels();
+          }
+          renderAll();
+        });
+      });
+      ['age','history','walk','sit','cardio'].forEach((k) => {
+        document.getElementById(`p-${k}`).addEventListener('input', (e) => {
+          state.personalInputs[k] = Number(e.target.value);
+          if (k === 'age') { state.startAge = state.personalInputs.age; slider.value = state.startAge; }
+          syncPersonalLabels();
+          renderAll();
+        });
+      });
+      syncPersonalLabels();
 
       // Direct scrubbing on SVG (mouse & touch pointer events)
       const svg = document.getElementById('chart-svg');
