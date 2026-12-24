@@ -267,13 +267,13 @@
           <div class="mt-1.5 space-y-1">
             <div class="flex items-center justify-between text-sm">
               <span class="text-stone-600 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span>Sedentary
+                <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span><span class="readout-label-sed">Sedentary</span>
               </span>
               <span id="readout-gain-sed" class="font-bold text-emerald-700 tabular-nums">+18% · +26% · +31%</span>
             </div>
             <div class="flex items-center justify-between text-sm">
               <span class="text-stone-600 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#1e6ec4]"></span>Active, no training
+                <span class="w-2 h-2 rounded-full bg-[#1e6ec4]"></span><span class="readout-label-act">Active, no training</span>
               </span>
               <span id="readout-gain-act" class="font-bold text-emerald-700 tabular-nums">+13% · +18% · +22%</span>
             </div>
@@ -286,13 +286,13 @@
           <div class="mt-1.5 space-y-1">
             <div class="flex items-center justify-between text-sm">
               <span class="text-stone-600 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span>Sedentary
+                <span class="w-2 h-2 rounded-full bg-[#6b7280]"></span><span class="readout-label-sed">Sedentary</span>
               </span>
               <span id="readout-yrs-sed" class="font-bold text-stone-900 tabular-nums">77 → 87 (+10 yrs)</span>
             </div>
             <div class="flex items-center justify-between text-sm">
               <span class="text-stone-600 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#1e6ec4]"></span>Active, no training
+                <span class="w-2 h-2 rounded-full bg-[#1e6ec4]"></span><span class="readout-label-act">Active, no training</span>
               </span>
               <span id="readout-yrs-act" class="font-bold text-stone-900 tabular-nums">87 → 93 (+7 yrs)</span>
             </div>
@@ -560,7 +560,8 @@
         const p = state.personalInputs;
         const score = 0.45 * (p.history / 3) + 0.20 * (p.walk / 4)
           + 0.15 * (p.cardio / 3) + 0.20 * (1 - p.sit / 4);
-        return -0.35 + 2.15 * score;
+        const historyBonus = [0, 0, 0.15, 0.55][p.history];
+        return -0.35 + 2.15 * score + historyBonus;
       }
       const personalBaseline = (sex, age) => {
         const f = personalBlend();
@@ -901,14 +902,16 @@
             return `${pct >= 0 ? '+' : ''}${pct}%`;
           };
           document.getElementById('readout-gain-sed').textContent = [2,5,10].map(gain).join(' · ');
-          document.getElementById('readout-gain-act').textContent = 'your forecast';
+          document.getElementById('readout-gain-act').textContent = '—';
+          document.querySelectorAll('.readout-label-sed').forEach(e=>e.textContent='You');
+          document.querySelectorAll('.readout-label-act').forEach(e=>e.textContent='Not training');
           let cross = null;
           for (let a = T; a <= 95; a += 0.25) {
             if (getPersonalTrajectory(state.sex, a) <= DIFFICULTY_Y) { cross = a; break; }
           }
           document.getElementById('readout-yrs-sed').textContent =
             cross === null ? 'stays above to 95' : `crosses at ${Math.round(cross)}`;
-          document.getElementById('readout-yrs-act').textContent = 'your forecast';
+          document.getElementById('readout-yrs-act').textContent = (()=>{let c=null;for(let a=T;a<=95;a+=0.25){if(personalBaseline(state.sex,a)<=DIFFICULTY_Y){c=a;break;}}return c===null?'stays above to 95':`crosses at ${Math.round(c)}`;})();
           document.getElementById('readout-stage').textContent = 'Your personal forecast';
           const fb = personalBlend();
           const f = Math.round(fb * 100);
@@ -932,6 +935,8 @@
           const a = Math.min(95, T + years);
           return Math.round((getLiftTrajectory(state.sex, group, T, a) / getCurve(state.sex, group, a) - 1) * 100);
         };
+        document.querySelectorAll('.readout-label-sed').forEach(e=>e.textContent='Sedentary');
+        document.querySelectorAll('.readout-label-act').forEach(e=>e.textContent='Active, no training');
         const gainTxt = (group) =>
           [2, 5, 10].map((y) => `${gainPct(group, y) >= 0 ? '+' : ''}${gainPct(group, y)}%`).join(' · ');
         document.getElementById('readout-gain-sed').textContent = gainTxt('sedentary');
