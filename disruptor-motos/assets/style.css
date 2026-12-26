@@ -174,3 +174,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .hero::after{background:linear-gradient(90deg,rgba(6,9,17,.55) 0%,rgba(6,9,17,.25) 55%,transparent 85%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
 .card,.filters,.route,.band{background:linear-gradient(170deg,rgba(16,27,46,.93),rgba(13,21,36,.93))}
 @media(max-width:980px){body::before{background-position:72% 12%}}
+
+/* bar value pill at left so bar end/length stays visible; wider compare labels */
+.bar-val{left:5px;right:auto}
+@media(max-width:560px){.compare-table th:first-child{width:90px;font-size:.68rem;letter-spacing:.02em;overflow-wrap:normal;word-break:normal}.compare-table .bar-val{left:3px;right:auto}}

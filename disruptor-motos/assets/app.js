@@ -24,7 +24,7 @@ const imgSrc=b=>b.image&&b.image.file?b.image.file:null;
 
 async function init(){
   try{
-    const r=await fetch("data/bikes.json?v=20261226a"); if(!r.ok)throw new Error(r.status);
+    const r=await fetch("data/bikes.json?v=20261226b"); if(!r.ok)throw new Error(r.status);
     const data=await r.json(); BIKES=data.bikes||data; byId=new Map(BIKES.map(b=>[b.id,b]));
     $("#dataStamp").textContent=`Data checked ${data.checked||"2026-12-19"}. ${BIKES.filter(b=>b.role==="disruptor").length} disruptors and ${BIKES.filter(b=>b.role==="rival").length} established rivals.`;
   }catch(e){ $("#grid").innerHTML=`<p class="empty">Catalogue data could not be loaded (${esc(e.message)}). Serve this folder over HTTP rather than opening the file directly.</p>`; return; }
@@ -219,11 +219,11 @@ function openCompare(){
   const rows=[["Power / weight / price bars",b=>bars(b,cScale)],["Price",b=>money(b.price_gbp)+(priceBasis(b)?" "+priceBasis(b):"")],["Category",b=>CAT[b.category]||b.category],
    ["UK status",b=>STATUS[b.uk_status]||"—"],["Power",b=>fmt(b.power_bhp,1)+" bhp"],
    ["Torque",b=>fmt(b.torque_nm,1)+" Nm"+(b.torque_basis?" ("+b.torque_basis+")":"")],
-   ["Weight",b=>fmt(b.weight_kg)+" kg "+(weightBasis(b)?"("+weightBasis(b)+")":"")],["bhp/tonne",b=>fmt(ptw(b))],
+   ["Weight",b=>fmt(b.weight_kg)+" kg "+(weightBasis(b)?"("+weightBasis(b)+")":"")],["bhp/t",b=>fmt(ptw(b))],
    ["£/bhp",b=>perBhp(b)?"£"+fmt(perBhp(b)):"—"],["Seat",b=>fmt(b.seat_mm)+" mm"],
    ["Travel F/R",b=>`${fmt(b.front_travel_mm)} / ${fmt(b.rear_travel_mm)} mm`],
    ["Suspension",b=>`${b.front_suspension||"—"}; ${b.rear_suspension||"—"}`],
-   ["Adjustability",b=>b.suspension_adjustability||"—"],["Fuel/battery",b=>b.fuel_litres?b.fuel_litres+" L":b.battery_kwh?b.battery_kwh+" kWh":"—"],
+   ["Adjustment",b=>b.suspension_adjustability||"—"],["Fuel / batt.",b=>b.fuel_litres?b.fuel_litres+" L":b.battery_kwh?b.battery_kwh+" kWh":"—"],
    ["Service regime",b=>regimeLabel(b.service_regime||"unknown")],
    ["Minor service",b=>b.service_minor||"Not published"],["Major / valve / piston",b=>[b.service_major,b.valve_check,b.piston_top_end].filter(Boolean).join(" · ")||"Not published"],
    ["Warranty",b=>b.warranty||"—"]];
