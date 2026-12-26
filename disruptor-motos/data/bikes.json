@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19",
+ "checked": "2026-12-26",
  "note": "UK-available/UK-announced disruptors; neutral database. Unknown = not published.",
  "bikes": [
   {
@@ -10820,6 +10820,3610 @@
    "piston_top_end": null,
    "first_service": null,
    "service_basis": "Not published in UK sources found"
+  },
+  {
+   "id": "aprilia-tuareg-660",
+   "role": "rival",
+   "brand": "Aprilia",
+   "model": "Tuareg 660",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Aprilia UK lists Tuareg 660 at £10,999 RRP incl. VAT, test rides at authorised dealers; 2026 version mentioned in UK promotion",
+   "price_gbp": 10999,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "659cc liquid-cooled parallel twin, 270-degree crank, ride-by-wire",
+   "cc": 659,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 79.1,
+   "power_rpm": 9250,
+   "power_basis": "59kW/80HP converted",
+   "torque_nm": 70,
+   "torque_rpm": 6500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 204,
+   "weight_basis": "kerb (187kg dry claimed)",
+   "frame": "Steel trellis with aluminium plates",
+   "front_suspension": "Kayaba 43mm USD fork",
+   "rear_suspension": "Kayaba monoshock, linkage",
+   "front_travel_mm": 240,
+   "rear_travel_mm": 240,
+   "suspension_adjustability": "fully adjustable front and rear",
+   "brakes": "Twin 300mm floating front discs, Brembo calipers; 260mm rear disc",
+   "wheels_tyres": "90/90-21, 150/70R18; tubeless spoked wheels",
+   "seat_mm": 860,
+   "ground_clearance_mm": 240,
+   "wheelbase_mm": 1525,
+   "fuel_litres": 18,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "4 riding modes",
+    "traction control",
+    "engine-brake control",
+    "cruise control",
+    "dual-channel ABS"
+   ],
+   "equipment": [
+    "5in TFT",
+    "hand guards",
+    "tubeless spoked wheels"
+   ],
+   "warranty": "2 years unlimited mileage, extendable to 4 with dealer servicing",
+   "importer": "Aprilia UK (Piaggio Group)",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Long-travel middleweight adventure bike with fully adjustable Kayaba suspension and tubeless spoked wheels; priced above the Tenere 700 and Transalp class.",
+   "pros": [
+    "240mm travel both ends, fully adjustable",
+    "Tubeless 21/18in spoked wheels",
+    "Cruise control standard"
+   ],
+   "cons": [
+    "£10,999 RRP",
+    "860mm seat",
+    "Valve check every 20,000km"
+   ],
+   "ownership": "Aprilia UK dealer network; service intervals halve for off-road use per manual reporting.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "Aprilia Tuareg 660 review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/aprilia/tuareg-660/",
+     "summary": "Rated 4/5; praised engine and on/off-road chassis, noted stock tyres limited in wet and mud.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Aprilia UK Tuareg 660 price",
+     "url": "https://www.aprilia.com/gb_EN/models/tuareg/tuareg-660-parallel-twin-4-stroke-2025/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Aprilia Tuareg 660 technical specification",
+     "url": "https://wlassets.aprilia.com/wlassets/aprilia/gb/tech_spec/Tuareg/Tuareg-660_tech_spec_EN_UK/original/Tuareg-660_tech_spec_EN_UK.pdf?1743521802607",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Autotrader Tuareg 660 review, warranty and servicing",
+     "url": "https://www.autotrader.co.uk/bikes/content/aprilia-tuareg-660-review-2021",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/aprilia-tuareg-660.webp",
+    "source_page": "https://intrepidmoto.com/top-10-adv-touring-motorcycles-of-2023/",
+    "direct_url": "https://intrepidmoto.com/wp-content/uploads/aprillia-tuareg-660-1.jpg",
+    "credit": "Aprilia press photo via Intrepid Moto",
+    "alt": "Aprilia Tuareg 660 in blue, white and red"
+   },
+   "confidence": "high",
+   "notes": "UK dealers advertised 2026 model at £8,999 basic / £9,228 on the road in Dec 2026, below Aprilia UK £10,999 RRP; RRP used. A2 version available.",
+   "intended_use": "Adventure, on/off road",
+   "service_regime": "adventure-road",
+   "service_minor": "Every 10,000 km / 6,200 miles or annually",
+   "service_major": "Every 20,000 km / 12,400 miles",
+   "valve_check": "Every 20,000 km / 12,400 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km / 600 miles",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "honda-xl750-transalp",
+   "role": "rival",
+   "brand": "Honda",
+   "model": "XL750 Transalp",
+   "variant": "E-Clutch",
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Honda UK dealers list 2026 XL750 Transalp E-Clutch on the road from £9,999",
+   "price_gbp": 9999,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "755cc liquid-cooled parallel twin, 270-degree crank, uni-cam, Honda E-Clutch",
+   "cc": 755,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 90.5,
+   "power_rpm": 9500,
+   "power_basis": "67.5kW converted",
+   "torque_nm": 75,
+   "torque_rpm": 7250,
+   "torque_basis": "crank claimed",
+   "weight_kg": 216,
+   "weight_basis": "kerb, E-Clutch version",
+   "frame": "Steel diamond",
+   "front_suspension": "Showa 43mm SFF-CA USD fork",
+   "rear_suspension": "Showa Pro-Link monoshock, remote reservoir",
+   "front_travel_mm": 200,
+   "rear_travel_mm": 190,
+   "suspension_adjustability": "preload, compression and rebound adjustable front and rear (2026)",
+   "brakes": "Twin 310mm front discs, axial 2-piston calipers; 256mm rear disc",
+   "wheels_tyres": "90/90-21, 150/70R18; tube-type spoked wheels",
+   "seat_mm": 850,
+   "ground_clearance_mm": 210,
+   "wheelbase_mm": 1560,
+   "fuel_litres": 16.9,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "5 riding modes",
+    "Honda Selectable Torque Control",
+    "wheelie control",
+    "rear ABS switch-off"
+   ],
+   "equipment": [
+    "Honda E-Clutch",
+    "5in TFT",
+    "RoadSync connectivity",
+    "aluminium bash plate (E-Clutch)"
+   ],
+   "warranty": "2 years, extendable to 6 with authorised-dealer servicing",
+   "importer": "Honda UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Middleweight adventure twin with 21in front wheel and, for 2026, E-Clutch and fully adjustable Showa suspension; tube-type tyres remain a limitation versus tubeless rivals.",
+   "pros": [
+    "90.5bhp from 755cc twin",
+    "Fully adjustable suspension (2026)",
+    "8,000-mile service intervals"
+   ],
+   "cons": [
+    "Tube-type tyres",
+    "216kg kerb in E-Clutch form",
+    "850mm seat"
+   ],
+   "ownership": "Honda UK dealer network; 35kW A2 version available, restorable to full power by dealer.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "Honda XL750 Transalp review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/honda/xl750-transalp/2023/",
+     "summary": "Praised the 91bhp twin and manageable 208kg pre-E-Clutch weight; noted peaky delivery.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Honda dealer XL750 Transalp price and specification",
+     "url": "https://www.lloydmotorgroup.com/NewBikes/Honda-Motorcycles/XL750-Transalp/XL750-TRANSALP/160",
+     "kind": "official-uk"
+    },
+    {
+     "label": "2026 Transalp E-Clutch suspension and specification",
+     "url": "https://www.cyclenews.com/2026/04/article/2026-honda-transalp-specs-and-price/",
+     "kind": "news"
+    },
+    {
+     "label": "Honda UK warranty",
+     "url": "https://www.honda.co.uk/motorcycles/owners/honda-warranty.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Honda 755 twin maintenance schedule",
+     "url": "https://rpm-vault.com/en/blog/honda-hornet-transalp-africa-twin-maintenance",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/honda-xl750-transalp.webp",
+    "source_page": "https://www.brandt.fi/medialle/ajankohtaista/2014/(show)/485076",
+    "direct_url": "https://www.brandt.fi/var/brandt/storage/images/hondabikes/uutiset-ja-tapahtumat/2023/23ym-honda-xl750-transalp/23ym-01-xl750-transalp-ross-white-nh196-rhs-020/5883273-1-fin-FI/23ym-01-xl750-transalp-ross-white-nh196-rhs-020_reference.jpg",
+    "credit": "Honda press photo via Brandt (Honda Finland importer)",
+    "alt": "Honda XL750 Transalp on a mountain road"
+   },
+   "confidence": "high",
+   "notes": "Weight conflict by version: 208kg quoted for earlier/manual model, 210kg 2025, 216kg 2026 E-Clutch; 216kg used for the priced E-Clutch version. Photo shows earlier colour scheme.",
+   "intended_use": "Adventure, road and light off-road",
+   "service_regime": "adventure-road",
+   "service_minor": "Every 12,000 km / 8,000 miles or annually",
+   "service_major": "Every 24,000 km / 16,000 miles",
+   "valve_check": "Every 24,000 km / 16,000 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km / 600 miles",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "honda-crf1100l-africa-twin",
+   "role": "rival",
+   "brand": "Honda",
+   "model": "CRF1100L Africa Twin",
+   "variant": "Base manual",
+   "model_year": 2025,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Honda UK lists CRF1100L Africa Twin (manual) at £13,399 with complimentary Adventure Pack",
+   "price_gbp": 13399,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "1084cc liquid-cooled parallel twin, 270-degree crank, uni-cam",
+   "cc": 1084,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 100.6,
+   "power_rpm": 7500,
+   "power_basis": "75.0kW converted",
+   "torque_nm": 112,
+   "torque_rpm": 5500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 231,
+   "weight_basis": "kerb, manual base model",
+   "frame": "Steel semi-double cradle",
+   "front_suspension": "Showa 45mm cartridge USD fork",
+   "rear_suspension": "Showa Pro-Link monoshock",
+   "front_travel_mm": 230,
+   "rear_travel_mm": 220,
+   "suspension_adjustability": "preload and damping adjustable (manual adjusters on base; EERA electronic on ES)",
+   "brakes": "Twin 310mm front discs, radial 4-piston calipers; 256mm rear disc",
+   "wheels_tyres": "90/90-21, 150/70R18; tubeless spoked wheels",
+   "seat_mm": 850,
+   "ground_clearance_mm": 250,
+   "wheelbase_mm": 1575,
+   "fuel_litres": 18.8,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "6-axis IMU",
+    "cornering ABS",
+    "Honda Selectable Torque Control",
+    "wheelie control",
+    "5 riding modes",
+    "cruise control"
+   ],
+   "equipment": [
+    "6.5in TFT touchscreen",
+    "Apple CarPlay/Android Auto (wired)",
+    "USB socket"
+   ],
+   "warranty": "2 years, extendable to 6 with authorised-dealer servicing",
+   "importer": "Honda UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Large-capacity adventure twin with 21/18in tubeless wheels and long-travel Showa suspension; base manual model undercuts the electronic-suspension and DCT versions by a wide margin.",
+   "pros": [
+    "112Nm at 5,500rpm",
+    "250mm ground clearance",
+    "Tubeless spoked wheels"
+   ],
+   "cons": [
+    "231kg kerb",
+    "£13,399 before options",
+    "Quickshifter is an accessory"
+   ],
+   "ownership": "Honda UK dealer network; DCT and EERA electronic suspension versions cost substantially more.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "Honda Africa Twin ES DCT review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/honda/crf1100l-africa-twin-es/",
+     "summary": "Welcome updates but price criticised; ES DCT at £15,899 versus £13,199 base at time of review. Review covers ES DCT, not base manual.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Honda UK Africa Twin specifications and price",
+     "url": "https://www.honda.co.uk/motorcycles/range/adventure/crf1100l-africa-twin/specifications-and-price.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Honda UK warranty",
+     "url": "https://www.honda.co.uk/motorcycles/owners/honda-warranty.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Honda Africa Twin maintenance schedule",
+     "url": "https://rpm-vault.com/en/blog/honda-hornet-transalp-africa-twin-maintenance",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/honda-crf1100l-africa-twin.webp",
+    "source_page": "https://www.1000ps.com/en-gb/model/9897/honda-crf1100l-africa-twin-adventure-sports-dct/2025",
+    "direct_url": "https://images.1000ps.net//images_bikekat/2021/2-Honda/9895-CRF1100L_Africa_Twin/015-637374913939584279-honda-crf1100l-africa-twin.jpg",
+    "credit": "Honda press photo via 1000PS",
+    "alt": "Honda CRF1100L Africa Twin riding off road"
+   },
+   "confidence": "high",
+   "notes": "Honda UK page also lists 233kg and EERA suspension for the ES variant; base manual 231kg used. Seat adjusts 850/870mm.",
+   "intended_use": "Adventure, on/off road",
+   "service_regime": "adventure-road",
+   "service_minor": "Every 12,000 km / 8,000 miles or annually",
+   "service_major": "Every 24,000 km / 16,000 miles",
+   "valve_check": "Every 24,000 km / 16,000 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km / 600 miles",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "honda-nc750x",
+   "role": "rival",
+   "brand": "Honda",
+   "model": "NC750X",
+   "variant": "Manual",
+   "model_year": 2025,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Honda UK dealers list NC750X from £7,599 (manual); DCT version also offered",
+   "price_gbp": 7599,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "745cc liquid-cooled SOHC parallel twin",
+   "cc": 745,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 57.8,
+   "power_rpm": 6750,
+   "power_basis": "43.1kW converted",
+   "torque_nm": 69,
+   "torque_rpm": 4750,
+   "torque_basis": "crank claimed",
+   "weight_kg": 216,
+   "weight_basis": "kerb, manual (DCT 226kg)",
+   "frame": "Steel diamond",
+   "front_suspension": "Showa 41mm telescopic fork (SDBV)",
+   "rear_suspension": "Pro-Link monoshock",
+   "front_travel_mm": 120,
+   "rear_travel_mm": 120,
+   "suspension_adjustability": "no damping adjustment published",
+   "brakes": "Twin 296mm front discs (2025 update); 240mm rear disc",
+   "wheels_tyres": "120/70ZR17, 160/60ZR17; cast wheels",
+   "seat_mm": 802,
+   "ground_clearance_mm": 145,
+   "wheelbase_mm": 1525,
+   "fuel_litres": 14.1,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "4 riding modes",
+    "Honda Selectable Torque Control",
+    "ABS"
+   ],
+   "equipment": [
+    "Built-in storage compartment",
+    "colour TFT (2025)",
+    "optional DCT version"
+   ],
+   "warranty": "2 years, extendable to 6 with authorised-dealer servicing",
+   "importer": "Honda UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Road-focused adventure-styled commuter/tourer prioritising economy, storage and low running costs over power or off-road ability; DCT version is the popular option.",
+   "pros": [
+    "£7,599 manual price",
+    "69Nm at 4,750rpm",
+    "Built-in storage and 802mm seat"
+   ],
+   "cons": [
+    "57.8bhp",
+    "216kg for the output",
+    "120mm suspension travel, road only"
+   ],
+   "ownership": "Honda UK dealer network; claimed economy around 81mpg in MCN reporting.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "Honda NC750X review (2025-on)",
+     "url": "https://www.motorcyclenews.com/bike-reviews/honda/nc750x/2025/",
+     "summary": "Smoother and greener update; 58bhp, spritely rather than fast, DCT favoured by most buyers.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Honda dealer NC750X price and specification",
+     "url": "https://www.lloydmotorgroup.com/NewBikes/Honda-Motorcycles/NC/NC750X/2214",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Honda NC750X maintenance schedule",
+     "url": "https://motormanage.app/maintenance-schedules/honda-nc750x",
+     "kind": "news"
+    },
+    {
+     "label": "Honda UK warranty",
+     "url": "https://www.honda.co.uk/motorcycles/owners/honda-warranty.html",
+     "kind": "official-uk"
+    }
+   ],
+   "image": {
+    "file": "images/honda-nc750x.webp",
+    "source_page": "https://www.1000PS.at/motorrad-bilder-detail-honda-nc750x-2025-23783",
+    "direct_url": "https://www.motorrad-bilder.at/thumbs/995x/slideshows/291/023783/504480_25YM_Honda_NC750X.jpg",
+    "credit": "Honda press photo via 1000PS",
+    "alt": "Green Honda NC750X parked by a lake"
+   },
+   "confidence": "medium",
+   "notes": "Dealer specification page mixes pre-2025 data (single front disc, 800mm seat, 214kg); 2025 figures used (twin 296mm discs, 802mm seat, 216kg manual). DCT £8,399 reported.",
+   "intended_use": "Road adventure / commuter tourer",
+   "service_regime": "adventure-road",
+   "service_minor": "Every 12,000 km / 8,000 miles or annually",
+   "service_major": "Every 24,000 km / 16,000 miles",
+   "valve_check": "Every 24,000 km / 16,000 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km / 600 miles",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "yamaha-tracer-7",
+   "role": "rival",
+   "brand": "Yamaha",
+   "model": "Tracer 7",
+   "variant": null,
+   "model_year": 2025,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Yamaha UK dealer catalogue lists 2025 Tracer 7 at £8,908 total; MCN listed £8,804 new",
+   "price_gbp": 8908,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "689cc CP2 liquid-cooled parallel twin, 270-degree crank",
+   "cc": 689,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 72.4,
+   "power_rpm": 8750,
+   "power_basis": "54kW/73.4PS converted",
+   "torque_nm": 68,
+   "torque_rpm": 6500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 203,
+   "weight_basis": "wet, manual (Y-AMT 206kg)",
+   "frame": "Steel diamond",
+   "front_suspension": "KYB 41mm USD fork",
+   "rear_suspension": "Link monoshock",
+   "front_travel_mm": 130,
+   "rear_travel_mm": 139,
+   "suspension_adjustability": "preload and rebound adjustable front and rear",
+   "brakes": "Twin 298mm front discs, radial 4-piston calipers; 245mm rear disc",
+   "wheels_tyres": "120/70ZR17, 180/55R17; cast wheels",
+   "seat_mm": 830,
+   "ground_clearance_mm": 140,
+   "wheelbase_mm": 1495,
+   "fuel_litres": 18,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Riding modes",
+    "switchable traction control",
+    "cruise control",
+    "ABS"
+   ],
+   "equipment": [
+    "5in TFT",
+    "adjustable seat 830/850mm",
+    "18L tank"
+   ],
+   "warranty": "3 years (Yamaha UK, 2025-on road bikes)",
+   "importer": "Yamaha Motor UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Road-focused middleweight sports tourer using the CP2 twin; 2025 update added USD forks, radial brakes, cruise control and a larger 18L tank.",
+   "pros": [
+    "203kg wet",
+    "18L tank",
+    "40,000km valve-check interval"
+   ],
+   "cons": [
+    "72.4bhp",
+    "Road-only 17in wheels",
+    "GT version adds £1,300 approx."
+   ],
+   "ownership": "Yamaha UK dealer network; GT and Y-AMT versions also offered.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "Yamaha Tracer 7 review (2025-on)",
+     "url": "https://www.motorcyclenews.com/bike-reviews/yamaha/tracer-7/2025/",
+     "summary": "Fun and functional updates; uprated suspension and brakes, rider modes and cruise control.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Yamaha UK dealer Tracer 7 price and specification",
+     "url": "https://yamaha-motor.uk.com/crescent-bournemouth/catalogue/motorcycles/category/sport-touring/2025-tracer-7/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Yamaha Tracer 7 specification",
+     "url": "https://pkpowersports.co.uk/new/bikes/yamaha/tracer-7/details/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Yamaha Tracer 7 maintenance schedule",
+     "url": "https://rpm-vault.com/en/blog/yamaha-tracer-7-maintenance-schedule",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/yamaha-tracer-7.webp",
+    "source_page": "https://2wo.gr/market1/dokimes-eksoplismou-anavati/13733-oi-nees-times-ton-yamaha-tracer-7-tracer-7-gt",
+    "direct_url": "https://2wo.gr/images/News/2025/May/Yamaha_Tracer_7_Tracer_7_GT_2025/2025-Yamaha-MT07TR-EU-Redline-Static-001-03.jpg",
+    "credit": "Yamaha press photo via 2WO",
+    "alt": "Red Yamaha Tracer 7 side profile"
+   },
+   "confidence": "high",
+   "notes": "Price conflict: MCN £8,804 versus Yamaha dealer catalogue £8,908 total; dealer figure used. Rear travel listed 139mm in Yamaha specification, 142mm on some dealer pages.",
+   "intended_use": "Road adventure / sports tourer",
+   "service_regime": "adventure-road",
+   "service_minor": "Every 10,000 km / 6,000 miles or annually",
+   "service_major": "Every 20,000 km / 12,000 miles",
+   "valve_check": "Every 40,000 km / 24,000 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km / 600 miles",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "yamaha-tracer-9",
+   "role": "rival",
+   "brand": "Yamaha",
+   "model": "Tracer 9",
+   "variant": "Base manual",
+   "model_year": 2025,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Yamaha UK dealer catalogue lists 2025 Tracer 9 range; base manual reported at £11,134, with dealer offers below RRP",
+   "price_gbp": 11134,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "890cc CP3 liquid-cooled inline triple",
+   "cc": 890,
+   "cylinders": 3,
+   "gears": 6,
+   "power_bhp": 117.3,
+   "power_rpm": 10000,
+   "power_basis": "87.5kW/119PS converted",
+   "torque_nm": 93,
+   "torque_rpm": 7000,
+   "torque_basis": "crank claimed",
+   "weight_kg": 219,
+   "weight_basis": "wet, manual (Y-AMT 224kg)",
+   "frame": "Aluminium Deltabox-style diamond",
+   "front_suspension": "KYB 41mm fork",
+   "rear_suspension": "KYB link monoshock",
+   "front_travel_mm": 130,
+   "rear_travel_mm": 131,
+   "suspension_adjustability": "fully adjustable front and rear",
+   "brakes": "Twin 298mm front discs; 267mm rear disc",
+   "wheels_tyres": "120/70ZR17, 180/55ZR17; SpinForged cast wheels",
+   "seat_mm": 845,
+   "ground_clearance_mm": 135,
+   "wheelbase_mm": 1500,
+   "fuel_litres": 19,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Yamaha Ride Control modes",
+    "lean-sensitive traction control and ABS",
+    "cruise control",
+    "cornering LED headlights"
+   ],
+   "equipment": [
+    "7in TFT",
+    "10-step adjustable screen",
+    "USB-C",
+    "adjustable seat 845/860mm"
+   ],
+   "warranty": "3 years (Yamaha UK, 2025-on road bikes)",
+   "importer": "Yamaha Motor UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Base version of Yamaha's CP3 sports tourer; strong triple engine and fully adjustable KYB suspension without the GT/GT+ electronic suspension and luggage.",
+   "pros": [
+    "117.3bhp CP3 triple",
+    "Fully adjustable KYB suspension",
+    "19L tank"
+   ],
+   "cons": [
+    "219kg wet",
+    "845mm seat in low position",
+    "GT/GT+ versions cost far more"
+   ],
+   "ownership": "Yamaha UK dealer network; GT (£13,958) and GT+ versions also offered.",
+   "reviews": [],
+   "sources": [
+    {
+     "label": "Yamaha dealer Tracer 9 specification",
+     "url": "https://pkpowersports.co.uk/new/bikes/yamaha/tracer-9/details/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Tracer 9 range pricing report",
+     "url": "https://mypitshop.com/yamaha-tracer-9-gt-review/",
+     "kind": "news"
+    },
+    {
+     "label": "Yamaha CP3 maintenance intervals (Tracer 900 manual)",
+     "url": "https://www.manuals.co.uk/yamaha/tracer-900-2016/manual?p=65",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/yamaha-tracer-9.webp",
+    "source_page": "https://paultan.org/2026/10/20/yamaha-y-amt-recall-over-potential-gearshift-failure/2025_yam_mt09atr_eu_smx_det_010_03_preview/",
+    "direct_url": "https://paultan.org/cdn-img/?url=/image/2026/10/2025_YAM_MT09ATR_EU_SMX_STA_001_03_preview.jpg&w=1600&fit=scale-down&format=auto&q=85",
+    "credit": "Yamaha press photo via Paul Tan",
+    "alt": "Black Yamaha Tracer 9 side profile in mountains"
+   },
+   "confidence": "medium",
+   "notes": "Base price weakly sourced: £11,134 reported, £11,008 seen at a show, Yamaha dealer catalogue showed £9,508 (apparent discount) for a Tracer 9 listing that now resolves to GT at £13,958. Verify RRP before publishing. Photo is Y-AMT version of base model. Service intervals from CP3 manual reporting.",
+   "intended_use": "Road adventure / sports tourer",
+   "service_regime": "adventure-road",
+   "service_minor": "Every 10,000 km / 6,000 miles or annually",
+   "service_major": "Every 20,000 km / 12,000 miles",
+   "valve_check": "Every 40,000 km / 24,000 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km / 600 miles",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "triumph-tiger-sport-660",
+   "role": "rival",
+   "brand": "Triumph",
+   "model": "Tiger Sport 660",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Triumph UK lists new Tiger Sport 660 from £9,325",
+   "price_gbp": 9325,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "660cc liquid-cooled inline triple, 240-degree firing order",
+   "cc": 660,
+   "cylinders": 3,
+   "gears": 6,
+   "power_bhp": 93.7,
+   "power_rpm": 11250,
+   "power_basis": "95PS/70kW converted",
+   "torque_nm": 68,
+   "torque_rpm": 8250,
+   "torque_basis": "crank claimed",
+   "weight_kg": 211,
+   "weight_basis": "wet",
+   "frame": "Tubular steel perimeter",
+   "front_suspension": "Showa 41mm separate-function USD fork",
+   "rear_suspension": "Showa monoshock, remote preload",
+   "front_travel_mm": 150,
+   "rear_travel_mm": 150,
+   "suspension_adjustability": "front non-adjustable; rear remote preload only",
+   "brakes": "Twin 310mm front discs, Nissin 2-piston calipers; 255mm rear disc",
+   "wheels_tyres": "120/70ZR17, 180/55ZR17; cast wheels",
+   "seat_mm": 835,
+   "ground_clearance_mm": null,
+   "wheelbase_mm": 1418,
+   "fuel_litres": 18.6,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "IMU cornering ABS and traction control",
+    "riding modes",
+    "cruise control",
+    "quickshifter"
+   ],
+   "equipment": [
+    "TFT/LCD display",
+    "phone connectivity",
+    "adjustable screen"
+   ],
+   "warranty": "2 years unlimited mileage",
+   "importer": "Triumph Motorcycles UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Road-focused adventure sports triple; 2026 update raised output to 95PS and enlarged the tank to 18.6L, keeping 10,000-mile service intervals.",
+   "pros": [
+    "93.7bhp triple (2026)",
+    "10,000-mile service intervals",
+    "18.6L tank"
+   ],
+   "cons": [
+    "211kg wet",
+    "Front fork non-adjustable",
+    "Road-only 17in wheels"
+   ],
+   "ownership": "Triumph UK dealer network; A2 restriction kit available.",
+   "reviews": [
+    {
+     "source": "Bennetts BikeSocial",
+     "title": "Triumph Tiger Sport 660 review (2025)",
+     "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/triumph/tiger-sport-660-2025",
+     "summary": "Rated 4/5 at £8,995 in 80bhp form; review predates the 2026 95PS engine update.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Triumph UK Tiger Sport 660 price",
+     "url": "https://triumphmotorcycles.co.uk/motorcycles/adventure/tiger-sport/tiger-sport-660",
+     "kind": "official-uk"
+    },
+    {
+     "label": "2026 Tiger Sport 660 specification",
+     "url": "https://www.moto-academie.fr/en/motos/triumph-tiger-sport-660-2026",
+     "kind": "news"
+    },
+    {
+     "label": "Tiger Sport 660 service intervals",
+     "url": "https://maintenanceschedule.com/triumph-tiger-sport-660-maintenance/",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/triumph-tiger-sport-660.webp",
+    "source_page": "https://www.1000ps.de/motorrad-bilder-detail-triumph-tiger-sport-660-2026-25064",
+    "direct_url": "https://www.motorrad-bilder.at/slideshows/291/025064/Triumph_TigerSport_660__Statics_Launch_2026_12.jpg",
+    "credit": "Triumph press photo via 1000PS",
+    "alt": "Blue Triumph Tiger Sport 660 on a mountain road"
+   },
+   "confidence": "medium",
+   "notes": "2026 model substantially revised (95PS, 68Nm, 211kg, 18.6L); some sources still quote 2025 figures (81PS, 207kg, 17.2L, £8,995). Valve interval carried from pre-2026 handbook reporting; ground clearance not published in sources checked.",
+   "intended_use": "Road adventure / sports tourer",
+   "service_regime": "adventure-road",
+   "service_minor": "Every 16,000 km / 10,000 miles or annually",
+   "service_major": "Every 32,000 km / 20,000 miles",
+   "valve_check": "Every 32,000 km / 20,000 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km / 600 miles",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "bmw-f-800-gs",
+   "role": "rival",
+   "brand": "BMW",
+   "model": "F 800 GS",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "BMW Motorrad UK lists 2026 F 800 GS at £9,760",
+   "price_gbp": 9760,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "895cc liquid-cooled parallel twin",
+   "cc": 895,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 85.8,
+   "power_rpm": 6750,
+   "power_basis": "64kW/87hp converted",
+   "torque_nm": 91,
+   "torque_rpm": 6750,
+   "torque_basis": "crank claimed",
+   "weight_kg": 227,
+   "weight_basis": "kerb, road ready",
+   "frame": "Steel bridge frame",
+   "front_suspension": "41mm telescopic fork",
+   "rear_suspension": "Central spring strut, aluminium twin-sided swingarm",
+   "front_travel_mm": 170,
+   "rear_travel_mm": 170,
+   "suspension_adjustability": "front non-adjustable; rear rebound adjustable (preload via handwheel on some specifications)",
+   "brakes": "Twin 305mm floating front discs, 2-piston calipers; 265mm rear disc",
+   "wheels_tyres": "110/80R19, 150/70R17; cast wheels",
+   "seat_mm": 815,
+   "ground_clearance_mm": 200,
+   "wheelbase_mm": 1556,
+   "fuel_litres": 15,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS Pro",
+    "Dynamic Traction Control",
+    "riding modes"
+   ],
+   "equipment": [
+    "LED headlight",
+    "on-board computer Pro",
+    "USB port",
+    "12V socket"
+   ],
+   "warranty": "3 years (BMW Motorrad UK)",
+   "importer": "BMW Motorrad UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Road-biased middleweight GS using the 895cc twin in softer tune, with a low 815mm seat and 19in front wheel; options packages add much of the touring equipment.",
+   "pros": [
+    "815mm seat, lower options available",
+    "91Nm torque",
+    "3-year warranty"
+   ],
+   "cons": [
+    "227kg kerb",
+    "170mm travel, front fork non-adjustable",
+    "15L tank"
+   ],
+   "ownership": "BMW Motorrad UK retailer network; A2 version available.",
+   "reviews": [],
+   "sources": [
+    {
+     "label": "BMW Motorrad UK F 800 GS",
+     "url": "https://www.bmw-motorrad.co.uk/en/models/adventure/f800gs.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "BMW Motorrad UK F 800 GS technical data",
+     "url": "https://www.bmw-motorrad.co.uk/en/models/adventure/f800gs/technicaldata.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "BMW F 800 GS service intervals from rider manual",
+     "url": "https://hubrix.bg/en/bmw/f-800-gs/",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/bmw-f-800-gs.webp",
+    "source_page": "https://bmw-motorrad.co.il/product/f-800-gs/",
+    "direct_url": "https://bmw-motorrad.co.il/wp-content/uploads/2024/06/DI23_000169797.jpg",
+    "credit": "BMW press photo via BMW Motorrad Israel importer",
+    "alt": "White BMW F 800 GS studio shot"
+   },
+   "confidence": "high",
+   "notes": "Torque rpm conflict: BMW UK states 91Nm at 6,750rpm, some secondary sources state peak at 4,500rpm; BMW UK figure used. One source lists £9,990 OTR versus BMW UK £9,760.",
+   "intended_use": "Adventure, road and light off-road",
+   "service_regime": "adventure-road",
+   "service_minor": "Every 10,000 km / 6,200 miles or annually",
+   "service_major": "Every 20,000 km / 12,400 miles",
+   "valve_check": "Every 20,000 km / 12,400 miles",
+   "piston_top_end": null,
+   "first_service": "500-1,200 km running-in service",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "ktm-890-adventure",
+   "role": "rival",
+   "brand": "KTM",
+   "model": "890 Adventure R",
+   "variant": "R (base 890 Adventure discontinued for 2025; 790 Adventure sits below it)",
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "UK KTM dealers list 2026 890 Adventure R in stock at £13,599 RRP, Dec 2026",
+   "price_gbp": 13599,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "889cc liquid-cooled LC8c parallel twin",
+   "cc": 889,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 103.5,
+   "power_rpm": 8000,
+   "power_basis": "105PS converted (x0.986)",
+   "torque_nm": 100,
+   "torque_rpm": 6500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 215,
+   "weight_basis": "wet",
+   "frame": "Chromoly steel frame, engine as stressed member",
+   "front_suspension": "WP XPLOR 48mm USD fork",
+   "rear_suspension": "WP XPLOR PDS monoshock",
+   "front_travel_mm": 240,
+   "rear_travel_mm": 240,
+   "suspension_adjustability": "fully adjustable",
+   "brakes": "Twin 320mm front discs, radial 4-piston calipers; 260mm rear",
+   "wheels_tyres": "Spoked tubeless 21/18in, 90/90-21 and 150/70-18, Mitas Enduro Trail+ reported",
+   "seat_mm": 880,
+   "ground_clearance_mm": 263,
+   "wheelbase_mm": 1528,
+   "fuel_litres": 20,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Cornering ABS with off-road mode",
+    "Lean-sensitive traction control",
+    "Ride modes",
+    "5in TFT, connectivity"
+   ],
+   "equipment": [
+    "Low-slung 20L tank",
+    "Bash plate"
+   ],
+   "warranty": "4 years manufacturer warranty (UK dealer listings)",
+   "importer": "KTM Sportmotorcycle UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "The off-road benchmark among middleweight adventure twins: long-travel WP XPLOR suspension, low-slung tank and 100Nm, at a premium price with some electronics as paid options.",
+   "pros": [
+    "240mm fully adjustable WP XPLOR travel",
+    "215kg fully fuelled, low centre of gravity",
+    "15,000km service intervals"
+   ],
+   "cons": [
+    "880mm seat, minimal wind protection",
+    "Quickshifter/cruise/Rally mode in paid Tech Pack after demo period",
+    "£13,599 RRP"
+   ],
+   "ownership": "KTM UK dealer network; 4-year warranty on current UK listings; service every 15,000km.",
+   "reviews": [
+    {
+     "source": "Auto Trader",
+     "title": "KTM 890 Adventure R (2025-) review",
+     "url": "https://www.autotrader.co.uk/bikes/content/ktm-890-adventure-r-review-2025",
+     "summary": "Rated 4/5; probably the most convincing off-road-biased middleweight adventure bike, but paid electronic options and extras add cost.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "KTM 890 Adventure R 2026 UK dealer specification and RRP",
+     "url": "https://www.jimaimracing.co.uk/product/ktm-890-adventure-r-2026/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "MotoGB 2026 KTM 890 Adventure R listing",
+     "url": "https://www.motogb.co.uk/model/2026-ktm-890-adventure-r-2238",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Auto Trader review and service intervals",
+     "url": "https://www.autotrader.co.uk/bikes/content/ktm-890-adventure-r-review-2025",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/ktm-890-adventure.webp",
+    "source_page": "https://www.motogb.co.uk/model/2026-ktm-890-adventure-r-2238",
+    "direct_url": "https://bikes.motobank.co.uk/storage/ktm/890-adventure-r-2238/i/photo-2238-24130.jpg",
+    "credit": "Manufacturer press photo via MotoGB (UK dealer network)",
+    "alt": "Orange and white KTM 890 Adventure R side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Greg asked for KTM 890 Adventure; the base model was dropped for 2025 (790 Adventure replaced it as the cheaper model), so this record is the current 890 Adventure R. Price excludes £49 OTR in dealer breakdown; £1,000 dealer contribution offers seen Dec 2026 not deducted. Power rpm/torque rpm from secondary spec sources.",
+   "intended_use": "Adventure, serious off-road",
+   "service_regime": "adventure-road",
+   "service_minor": "15,000 km (9,300 miles) or 12 months",
+   "service_major": "30,000 km (18,600 miles) valve and spark plug service",
+   "valve_check": "30,000 km (18,600 miles)",
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "published review/manual summary"
+  },
+  {
+   "id": "ducati-desertx",
+   "role": "rival",
+   "brand": "Ducati",
+   "model": "DesertX",
+   "variant": "V2 (2026 second generation)",
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Ducati UK lists DesertX V2 at £15,495; reached UK dealers spring 2026",
+   "price_gbp": 15495,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "890cc liquid-cooled 90-degree V2, variable intake valve timing",
+   "cc": 890,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 108.8,
+   "power_rpm": 9000,
+   "power_basis": "81.1kW converted (x1.341); Ducati quotes 110.3hp/PS",
+   "torque_nm": 92,
+   "torque_rpm": 7000,
+   "torque_basis": "crank claimed",
+   "weight_kg": 209,
+   "weight_basis": "wet",
+   "frame": "Aluminium monocoque",
+   "front_suspension": "KYB 46mm USD fork, fully adjustable",
+   "rear_suspension": "KYB shock, fully adjustable, remote preload, progressive link",
+   "front_travel_mm": 230,
+   "rear_travel_mm": 220,
+   "suspension_adjustability": "fully adjustable",
+   "brakes": "Twin 305mm front discs, Brembo monobloc 4-piston calipers; 265mm rear, cornering ABS",
+   "wheels_tyres": "Cross-spoked tubeless 21/18in, Pirelli Scorpion Rally STR 90/90-21 and 150/70R18",
+   "seat_mm": 880,
+   "ground_clearance_mm": 250,
+   "wheelbase_mm": 1615,
+   "fuel_litres": 18,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Riding and power modes",
+    "Cornering ABS",
+    "Ducati Traction Control",
+    "Wheelie control",
+    "Engine brake control",
+    "Quickshifter up/down",
+    "Cruise control"
+   ],
+   "equipment": [
+    "5in TFT",
+    "LED lighting",
+    "Two USB ports"
+   ],
+   "warranty": "4 years, unlimited mileage (Ducati 4Ever)",
+   "importer": "Ducati UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Second-generation DesertX with the non-desmo 890 V2, KYB long-travel suspension and 21/18in wheels; highly capable on and off road, and priced like it.",
+   "pros": [
+    "230/220mm fully adjustable KYB suspension",
+    "45,000km valve-check interval",
+    "4-year warranty, quickshifter and cruise standard"
+   ],
+   "cons": [
+    "£15,495, among the priciest middleweight adventure bikes",
+    "880mm seat",
+    "209kg is wet without fuel; roughly 223-226kg fuelled in press estimates"
+   ],
+   "ownership": "Ducati UK dealer network; oil service 15,000km/24 months, annual service, 4-year warranty.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "2026-on Ducati DesertX review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/ducati/desertx/2026/",
+     "summary": "4/5; off-road balance on par with a Tenere and easier to ride than its predecessor, but expensive next to Japanese rivals.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Ducati UK DesertX V2 price and technical specification",
+     "url": "https://www.ducati.com/gb/en/bikes/desertx/desertx-v2",
+     "kind": "official-uk"
+    },
+    {
+     "label": "MCN 2026 DesertX review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/ducati/desertx/2026/",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/ducati-desertx.webp",
+    "source_page": "https://www.ducati.com/gb/en/bikes/desertx/desertx-v2",
+    "direct_url": "https://images.ctfassets.net/x7j9qwvpvr5s/1IIHGdYpJRTmH3OWHqTG8A/f0c07cf17c4266138b8b24578835fdd3/2026-02-20_DesertX-V2-MY26-360_0017_it-16.png?fm=webp&q=95",
+    "credit": "Manufacturer press photo via Ducati UK",
+    "alt": "White Ducati DesertX V2 side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Launch price was £14,995 for orders to 30 June 2026; Ducati UK now lists £15,495. Weight is Ducati's wet-no-fuel figure, not comparable directly with fully-fuelled kerb weights. Ground clearance from UK press/dealer specification, not Ducati UK tech table.",
+   "intended_use": "Adventure, off-road focused",
+   "service_regime": "adventure-road",
+   "service_minor": "15,000 km (9,000 miles) / 24 months oil service; annual service 12 months",
+   "service_major": null,
+   "valve_check": "45,000 km (28,000 miles)",
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "manufacturer specification"
+  },
+  {
+   "id": "ducati-multistrada-v2",
+   "role": "rival",
+   "brand": "Ducati",
+   "model": "Multistrada V2",
+   "variant": "Base V2 (not V2 S Skyhook)",
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Ducati UK lists Multistrada V2 at £14,895, Dec 2026",
+   "price_gbp": 14895,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "890cc liquid-cooled 90-degree V2, variable intake valve timing",
+   "cc": 890,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 114.0,
+   "power_rpm": 10750,
+   "power_basis": "85kW converted (x1.341); 115.6PS",
+   "torque_nm": 92.1,
+   "torque_rpm": 8250,
+   "torque_basis": "crank claimed",
+   "weight_kg": 199,
+   "weight_basis": "wet",
+   "frame": "Aluminium monocoque",
+   "front_suspension": "Marzocchi 45mm USD fork, fully adjustable (manual)",
+   "rear_suspension": "Fully adjustable monoshock, remote preload",
+   "front_travel_mm": 170,
+   "rear_travel_mm": 170,
+   "suspension_adjustability": "fully adjustable",
+   "brakes": "Twin 320mm front discs, Brembo monobloc 4-piston calipers; 265mm rear, cornering ABS",
+   "wheels_tyres": "Cast 19/17in, Pirelli Scorpion Trail II 120/70ZR19 and 170/60ZR17",
+   "seat_mm": 830,
+   "ground_clearance_mm": null,
+   "wheelbase_mm": 1573,
+   "fuel_litres": 19,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Riding and power modes",
+    "Cornering ABS",
+    "Ducati Traction Control",
+    "Wheelie control",
+    "Engine brake control",
+    "Quickshifter up/down",
+    "Cruise control"
+   ],
+   "equipment": [
+    "5in TFT",
+    "LED lighting",
+    "USB port",
+    "Adjustable seat 830-850mm"
+   ],
+   "warranty": "4 years, unlimited mileage (Ducati 4Ever)",
+   "importer": "Ducati UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Road-biased adventure tourer sharing the 890 V2 engine; much lighter than the previous Multistrada V2, with manual suspension on the base model and Skyhook reserved for the V2 S.",
+   "pros": [
+    "114bhp and 199kg wet without fuel",
+    "45,000km valve-check interval",
+    "4-year warranty, quickshifter and cruise standard"
+   ],
+   "cons": [
+    "£14,895 base; V2 S is £17,495",
+    "Weight excludes fuel",
+    "19in front wheel and cast wheels limit serious off-road use"
+   ],
+   "ownership": "Ducati UK dealer network; oil service 15,000km/24 months, annual service, 4-year warranty.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "2025-on Ducati Multistrada V2 S review",
+     "url": "http://motorcyclenews.com/bike-reviews/ducati/multistrada-v2s/2025/",
+     "summary": "V2 S tested: faster, lighter and better handling than before; base V2 shares engine and chassis with manual suspension instead of Skyhook.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Ducati UK Multistrada V2 price and technical specification",
+     "url": "https://www.ducati.com/gb/en/bikes/multistrada/multistrada-v2",
+     "kind": "official-uk"
+    },
+    {
+     "label": "MCN Multistrada V2 S review",
+     "url": "http://motorcyclenews.com/bike-reviews/ducati/multistrada-v2s/2025/",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/ducati-multistrada-v2.webp",
+    "source_page": "https://www.ducati.com/gb/en/bikes/multistrada/multistrada-v2",
+    "direct_url": "https://images.ctfassets.net/x7j9qwvpvr5s/6zB3XOXldygMjvVP3glHDS/783d68ec9345e3defd713597559f63e5/2026-04-10_Multistrada-V2-MY26-360_0017_it-16.png?fm=webp&q=95",
+    "credit": "Manufacturer press photo via Ducati UK",
+    "alt": "Red Ducati Multistrada V2 side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Seat height adjustable 830-850mm; 830 recorded. Wheelbase 1,572.5mm rounded. Weight is wet without fuel. Suspension brand Marzocchi from MCN/launch coverage; Ducati UK table does not name the brand for the base model. Ground clearance not found in Ducati UK specification.",
+   "intended_use": "Road adventure / touring",
+   "service_regime": "adventure-road",
+   "service_minor": "15,000 km (9,000 miles) / 24 months oil service; annual service 12 months",
+   "service_major": null,
+   "valve_check": "45,000 km (28,000 miles)",
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "manufacturer specification"
+  },
+  {
+   "id": "moto-guzzi-v85-tt",
+   "role": "rival",
+   "brand": "Moto Guzzi",
+   "model": "V85 TT",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "adventure",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "UK dealers list 2026 V85 TT; RRP £12,240 with £1,000 campaign offers seen Dec 2026",
+   "price_gbp": 12240,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "853cc air-cooled transverse 90-degree V-twin, variable valve timing, shaft drive",
+   "cc": 853,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 78.9,
+   "power_rpm": 7750,
+   "power_basis": "80hp/PS converted (x0.986); MCN quotes 79bhp",
+   "torque_nm": 83,
+   "torque_rpm": 5100,
+   "torque_basis": "crank claimed",
+   "weight_kg": 230,
+   "weight_basis": "kerb",
+   "frame": "Tubular steel trellis",
+   "front_suspension": "KYB 41mm USD fork, preload and rebound adjustable",
+   "rear_suspension": "Lateral monoshock, preload and rebound adjustable, remote preload",
+   "front_travel_mm": 170,
+   "rear_travel_mm": 170,
+   "suspension_adjustability": "preload+rebound front; preload+rebound rear",
+   "brakes": "Twin 320mm front discs, Brembo monobloc radial calipers; 260mm rear, cornering ABS",
+   "wheels_tyres": "Cross-spoked tubeless 19/17in, 110/80-19 and 150/70-17, Michelin Anakee Adventure reported",
+   "seat_mm": 830,
+   "ground_clearance_mm": 210,
+   "wheelbase_mm": 1530,
+   "fuel_litres": 23,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "6-axis IMU cornering ABS",
+    "Traction control",
+    "Four riding modes",
+    "Cruise control"
+   ],
+   "equipment": [
+    "5in TFT",
+    "LED lighting",
+    "Hand guards",
+    "Aluminium sump plate",
+    "Adjustable windscreen"
+   ],
+   "warranty": "2 years",
+   "importer": "Piaggio Group UK (Moto Guzzi)",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Retro-styled, road-biased adventure bike with an air-cooled transverse V-twin and shaft drive; character, comfort and a 23-litre tank rather than off-road performance.",
+   "pros": [
+    "Shaft drive, low final-drive maintenance",
+    "23L tank and standard cruise control",
+    "830mm seat, approachable for the class"
+   ],
+   "cons": [
+    "230kg kerb for 79bhp",
+    "170mm travel limits harder off-road use",
+    "6,000-mile service intervals, shorter than many rivals"
+   ],
+   "ownership": "Moto Guzzi UK dealer network; shaft drive removes chain maintenance; 2-year warranty.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "2024 Moto Guzzi V85 TT review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/moto-guzzi/v85-tt/2024/",
+     "summary": "Updated V85 gains variable valve timing and IMU rider aids while keeping its charisma; service intervals 6,000 miles.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "UK dealer 2026 V85 TT specification and price breakdown",
+     "url": "https://prestonmotorcycles.co.uk/model/2026-moto-guzzi-v85-tt-850-2172",
+     "kind": "official-uk"
+    },
+    {
+     "label": "MCN V85 TT review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/moto-guzzi/v85-tt/2024/",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/moto-guzzi-v85-tt.webp",
+    "source_page": "https://prestonmotorcycles.co.uk/model/2026-moto-guzzi-v85-tt-850-2172",
+    "direct_url": "https://bikes.motobank.co.uk/storage/moto-guzzi/v85-tt-850-2172/c/giallo-wadi-2172.png",
+    "credit": "Manufacturer press photo via UK Moto Guzzi dealer",
+    "alt": "Yellow, white and blue Moto Guzzi V85 TT side profile on white background"
+   },
+   "confidence": "medium",
+   "notes": "Price conflict: RRP £12,240 in secondary sources; UK dealer page shows £11,240 basic + £180 OTR with an inclusive £1,000 campaign offer, so £12,240 RRP recorded. Kerb weight 230kg from dealer/secondary specification; manufacturer unladen/dry weight 209kg. MCN quotes about 228kg. Valve interval from earlier-generation Moto Guzzi schedule summaries; current manual is VIN-gated, so treat as reported.",
+   "intended_use": "Road adventure / retro touring",
+   "service_regime": "adventure-road",
+   "service_minor": "6,000 miles (10,000 km) or 12 months",
+   "service_major": null,
+   "valve_check": "10,000 km (reported, earlier-generation schedule)",
+   "piston_top_end": null,
+   "first_service": "1,500 km (reported, earlier-generation schedule)",
+   "service_basis": "MCN and published schedule summaries"
+  },
+  {
+   "id": "yamaha-mt-07",
+   "role": "rival",
+   "brand": "Yamaha",
+   "model": "MT-07",
+   "variant": "Manual (Y-AMT version £450 more in UK listings)",
+   "model_year": 2025,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Yamaha UK dealer network lists MT-07 at £7,408 on the road, Dec 2026",
+   "price_gbp": 7408,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "689cc liquid-cooled CP2 parallel twin, 270-degree crank",
+   "cc": 689,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 72.4,
+   "power_rpm": 8750,
+   "power_basis": "54kW converted (x1.341)",
+   "torque_nm": 67,
+   "torque_rpm": 6500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 183,
+   "weight_basis": "kerb",
+   "frame": "Steel diamond",
+   "front_suspension": "KYB 41mm USD fork, preload adjustable",
+   "rear_suspension": "Link monoshock, preload and rebound adjustable",
+   "front_travel_mm": 130,
+   "rear_travel_mm": 130,
+   "suspension_adjustability": "preload front; preload+rebound rear",
+   "brakes": "Twin 298mm front discs, radial 4-piston calipers; 245mm rear",
+   "wheels_tyres": "17in SpinForged wheels, 120/70ZR17 and 180/55ZR17, Dunlop Sportmax Q5A reported",
+   "seat_mm": 805,
+   "ground_clearance_mm": 140,
+   "wheelbase_mm": 1400,
+   "fuel_litres": 14,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Ride-by-wire, Yamaha Ride Control modes",
+    "Switchable traction control",
+    "5in TFT with connectivity"
+   ],
+   "equipment": [
+    "LED lighting",
+    "Self-cancelling indicators"
+   ],
+   "warranty": "3 years (MCN; Yamaha UK factory warranty listings)",
+   "importer": "Yamaha Motor UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Fourth-generation MT-07 keeps the torquey CP2 twin and light weight, adding USD forks, radial brakes and ride-by-wire; one of Europe's best-selling nakeds.",
+   "pros": [
+    "183kg kerb, 805mm seat",
+    "Strong CP2 midrange",
+    "£7,408 on the road in UK listings"
+   ],
+   "cons": [
+    "72bhp, less power than Hornet/GSX-8S class rivals",
+    "14L tank",
+    "Basic suspension adjustment"
+   ],
+   "ownership": "Large Yamaha UK dealer network; 6,000-mile services; strong used demand.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "2025-on Yamaha MT-07 review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/yamaha/mt-07/2025/",
+     "summary": "Fourth generation brings new refinement to the class-leading model, with USD forks and radial brakes.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Yamaha UK dealer MT-07 specification and on-road price",
+     "url": "https://yamaha-motor.uk.com/gtmotorcycles/catalogue/motorcycles/category/hyper-naked/2025-mt-07/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Flitwick Motorcycles MT-07 specification",
+     "url": "https://flitwickmotorcycles.co.uk/yamaha-motorcycles/asset/2025-mt-07/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "MCN MT-07 review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/yamaha/mt-07/2025/",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/yamaha-mt-07.webp",
+    "source_page": "https://yamaha-motor.uk.com/gtmotorcycles/catalogue/motorcycles/category/hyper-naked/2025-mt-07/",
+    "direct_url": "https://images.medialinksonline.com/imagestream/8792217x800x600.jpg",
+    "credit": "Manufacturer press photo via Yamaha Motor UK dealer network",
+    "alt": "Grey Yamaha MT-07 with blue wheels, three-quarter studio view"
+   },
+   "confidence": "high",
+   "notes": "Yamaha UK still lists this as the 2025 model year in Dec 2026, so model_year 2025 recorded. Torque conflict: manual version specification 67Nm; Y-AMT dealer pages quote 68Nm. A2 restriction available in UK market reporting; licence recorded as A for full-power version.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "6,000 miles (10,000 km) or 12 months",
+   "service_major": null,
+   "valve_check": "40,000 km (reported)",
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "published specification summaries"
+  },
+  {
+   "id": "yamaha-mt-09",
+   "role": "rival",
+   "brand": "Yamaha",
+   "model": "MT-09",
+   "variant": "Manual (Y-AMT version £550 more in UK listings)",
+   "model_year": 2025,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Yamaha UK dealer network lists MT-09 at £9,814 on the road, Dec 2026",
+   "price_gbp": 9814,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "890cc liquid-cooled CP3 inline triple",
+   "cc": 890,
+   "cylinders": 3,
+   "gears": 6,
+   "power_bhp": 117.3,
+   "power_rpm": 10000,
+   "power_basis": "87.5kW converted (x1.341); 119PS",
+   "torque_nm": 93,
+   "torque_rpm": 7000,
+   "torque_basis": "crank claimed",
+   "weight_kg": 193,
+   "weight_basis": "kerb",
+   "frame": "CF die-cast aluminium Deltabox",
+   "front_suspension": "KYB 41mm USD fork, fully adjustable",
+   "rear_suspension": "KYB link monoshock, preload and rebound adjustable",
+   "front_travel_mm": 130,
+   "rear_travel_mm": 117,
+   "suspension_adjustability": "fully adjustable front; preload+rebound rear",
+   "brakes": "Twin 298mm front discs, 4-piston calipers, Brembo radial master cylinder; 245mm rear",
+   "wheels_tyres": "17in SpinForged wheels, 120/70ZR17 and 180/55ZR17, Bridgestone Battlax Hypersport S23",
+   "seat_mm": 825,
+   "ground_clearance_mm": 140,
+   "wheelbase_mm": 1430,
+   "fuel_litres": 14,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Six-axis IMU",
+    "Lean-sensitive traction, slide and lift control",
+    "Brake control and back-slip regulator",
+    "Customisable ride modes",
+    "5in TFT with connectivity and navigation"
+   ],
+   "equipment": [
+    "LED lighting",
+    "Self-cancelling indicators",
+    "Emergency stop signalling"
+   ],
+   "warranty": "3 years factory warranty (Yamaha UK listings)",
+   "importer": "Yamaha Motor UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "CP3 triple naked with 93Nm, IMU rider aids and fully adjustable forks; MCN's 2024 Naked Bike of the Year and a value benchmark against European rivals.",
+   "pros": [
+    "117bhp and 93Nm at £9,814 on the road",
+    "IMU rider aids and adjustable suspension",
+    "Proven CP3 engine"
+   ],
+   "cons": [
+    "14L tank",
+    "825mm seat",
+    "Styling divides opinion"
+   ],
+   "ownership": "Large Yamaha UK dealer network; 6,000-mile services; 3-year factory warranty in current listings.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "2024 Yamaha MT-09 review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/yamaha/mt-09/2024/",
+     "summary": "The most complete sub-litre naked money can buy; crowned MCN Naked Bike of the Year 2024.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Yamaha UK dealer MT-09 specification, price and warranty",
+     "url": "https://yamaha-motor.uk.com/inmotion/catalogue/motorcycles/category/hyper-naked/2025-mt-09/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Flitwick Motorcycles MT-09 specification",
+     "url": "https://flitwickmotorcycles.co.uk/yamaha-motorcycles/asset/2025-mt-09/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "MCN MT-09 review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/yamaha/mt-09/2024/",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/yamaha-mt-09.webp",
+    "source_page": "https://yamaha-motor.uk.com/inmotion/catalogue/motorcycles/category/hyper-naked/2025-mt-09/",
+    "direct_url": "https://images.medialinksonline.com/imagestream/8792235x800x600.jpg",
+    "credit": "Manufacturer press photo via Yamaha Motor UK dealer network",
+    "alt": "Grey Yamaha MT-09 with blue wheels, three-quarter studio view"
+   },
+   "confidence": "high",
+   "notes": "Yamaha UK lists this as 2025 model year in Dec 2026. Displacement quoted as 890cc by Yamaha UK (889cc in some sources). Warranty conflict: older reviews quote 2 years; current Yamaha UK dealer listings state 3-year factory warranty.",
+   "intended_use": "Road naked / hyper naked",
+   "service_regime": "road",
+   "service_minor": "6,000 miles (10,000 km) or 12 months",
+   "service_major": null,
+   "valve_check": "40,000 km (reported; about 24,000 miles)",
+   "piston_top_end": null,
+   "first_service": "600 miles",
+   "service_basis": "published reviews and specification summaries"
+  },
+  {
+   "id": "honda-cb750-hornet",
+   "role": "rival",
+   "brand": "Honda",
+   "model": "CB750 Hornet",
+   "variant": "E-Clutch",
+   "model_year": 2027,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Honda UK lists CB750 Hornet E-Clutch 2027 at £7,549; UK dealers list it in stock, Dec 2026",
+   "price_gbp": 7549,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "755cc liquid-cooled parallel twin, 270-degree crank, Honda E-Clutch",
+   "cc": 755,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 90.5,
+   "power_rpm": 9500,
+   "power_basis": "67.5kW converted (x1.341)",
+   "torque_nm": 75,
+   "torque_rpm": 7250,
+   "torque_basis": "crank claimed",
+   "weight_kg": 196,
+   "weight_basis": "kerb",
+   "frame": "Steel diamond",
+   "front_suspension": "Showa 41mm SFF-BP USD fork, non-adjustable",
+   "rear_suspension": "Pro-Link monoshock, preload adjustable",
+   "front_travel_mm": 130,
+   "rear_travel_mm": 150,
+   "suspension_adjustability": "front none; rear preload only",
+   "brakes": "Twin 296mm front discs, radial 4-piston Nissin calipers; 240mm rear",
+   "wheels_tyres": "17in cast wheels, 120/70ZR17 and 160/60ZR17",
+   "seat_mm": 795,
+   "ground_clearance_mm": 140,
+   "wheelbase_mm": 1420,
+   "fuel_litres": 15.2,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Throttle by wire riding modes",
+    "Honda Selectable Torque Control",
+    "Wheelie control",
+    "Honda E-Clutch",
+    "5in TFT with RoadSync"
+   ],
+   "equipment": [
+    "LED lighting",
+    "USB-C socket",
+    "Self-cancelling indicators"
+   ],
+   "warranty": "2 years, unlimited mileage (UK)",
+   "importer": "Honda UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Middleweight naked with a 90.5bhp twin, E-Clutch as standard on the current UK model and a low 795mm seat; strong power for the £7,549 price.",
+   "pros": [
+    "90.5bhp and 75Nm for £7,549",
+    "E-Clutch standard, manual lever retained",
+    "795mm seat, 15.2L tank"
+   ],
+   "cons": [
+    "196kg kerb in E-Clutch form, heavier than earlier manual Hornet",
+    "Non-adjustable fork, preload-only shock",
+    "Plain steel frame and finish in places"
+   ],
+   "ownership": "Large Honda UK dealer network; 12,000km oil intervals; 2-year warranty with dealer-servicing extensions reported.",
+   "reviews": [],
+   "sources": [
+    {
+     "label": "Honda UK CB750 Hornet E-Clutch 2027 specification and price",
+     "url": "https://www.honda.co.uk/motorcycles/range/street/hornet/specifications-and-price.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Doble Motorcycles CB750 Hornet E-Clutch listing",
+     "url": "https://www.doble.co.uk/new-bikes/street/cb750-hornet-e-clutch",
+     "kind": "official-uk"
+    },
+    {
+     "label": "CB750 Hornet service intervals summary",
+     "url": "https://nakedrevs.com/articles/honda-cb750-hornet-service-intervals-costs/",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/honda-cb750-hornet.webp",
+    "source_page": "https://www.doble.co.uk/new-bikes/street/cb750-hornet-e-clutch",
+    "direct_url": "https://www.doble.co.uk/i/?item_id=8184&item_size=medium&item_type=vehicle",
+    "credit": "Manufacturer press photo via Doble Motorcycles (Honda UK dealer)",
+    "alt": "Blue and black Honda CB750 Hornet side profile on grey background"
+   },
+   "confidence": "high",
+   "notes": "Honda UK lists the current bike as 2027 model year E-Clutch at £7,549 in Dec 2026; the earlier manual version was £7,449 and 192kg. A2 35kW dealer ECU restriction available; licence recorded as A for full-power version. No trusted review link added rather than inventing one.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "12,000 km or 12 months (oil)",
+   "service_major": null,
+   "valve_check": "24,000 km",
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "published service schedule summary"
+  },
+  {
+   "id": "honda-cb650r",
+   "role": "rival",
+   "brand": "Honda",
+   "model": "CB650R",
+   "variant": "E-Clutch",
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Honda UK lists CB650R E-Clutch at £7,999; UK dealers list 2026 model, Dec 2026",
+   "price_gbp": 7999,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "649cc liquid-cooled DOHC inline four, Honda E-Clutch",
+   "cc": 649,
+   "cylinders": 4,
+   "gears": 6,
+   "power_bhp": 93.9,
+   "power_rpm": 12000,
+   "power_basis": "70kW converted (x1.341); 95PS",
+   "torque_nm": 63,
+   "torque_rpm": 9500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 205.8,
+   "weight_basis": "kerb",
+   "frame": "Steel diamond",
+   "front_suspension": "Showa 41mm SFF-BP USD fork, non-adjustable",
+   "rear_suspension": "Monoshock, 10-stage preload adjustment",
+   "front_travel_mm": null,
+   "rear_travel_mm": null,
+   "suspension_adjustability": "front none; rear preload only",
+   "brakes": "Twin 310mm front discs, 4-piston calipers; 240mm rear, 2-channel ABS",
+   "wheels_tyres": "17in cast wheels, 120/70ZR17 and 180/55ZR17",
+   "seat_mm": 810,
+   "ground_clearance_mm": 150,
+   "wheelbase_mm": 1450,
+   "fuel_litres": 15.4,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Honda Selectable Torque Control",
+    "Selectable riding modes",
+    "Honda E-Clutch",
+    "5in TFT with RoadSync"
+   ],
+   "equipment": [
+    "LED lighting",
+    "Self-cancelling indicators",
+    "Emergency stop signal"
+   ],
+   "warranty": "2 years, unlimited mileage (UK)",
+   "importer": "Honda UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "One of the few middleweight inline-four nakeds left, now with E-Clutch standard in the UK; smooth, revvy and heavier than twin-cylinder rivals.",
+   "pros": [
+    "Inline-four character and 12,000rpm power peak",
+    "E-Clutch standard, manual lever retained",
+    "Honda dealer network and residuals"
+   ],
+   "cons": [
+    "205.8kg kerb, heaviest here",
+    "63Nm, needs revs next to twin rivals",
+    "Non-adjustable fork"
+   ],
+   "ownership": "Large Honda UK dealer network; 8,000-mile services, 16,000-mile valve checks; 2-year warranty.",
+   "reviews": [
+    {
+     "source": "Auto Trader",
+     "title": "Honda CB650R (2019-) review",
+     "url": "https://www.autotrader.co.uk/bikes/content/honda-cb650r-review-naked-2019",
+     "summary": "Expert rating 4/5; Honda reliability, pleasing build quality and 8,000/16,000-mile service schedule.",
+     "type": "review"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Honda UK CB650R E-Clutch specification and price",
+     "url": "http://www.honda.co.uk/motorcycles/range/street/cb650r/specifications-and-price.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Doble Motorcycles 2026 CB650R E-Clutch listing",
+     "url": "https://www.doble.co.uk/new-bikes/street/cb650r-e-clutch",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Auto Trader CB650R review and service intervals",
+     "url": "https://www.autotrader.co.uk/bikes/content/honda-cb650r-review-naked-2019",
+     "kind": "news"
+    }
+   ],
+   "image": {
+    "file": "images/honda-cb650r.webp",
+    "source_page": "https://www.doble.co.uk/new-bikes/street/cb650r-e-clutch",
+    "direct_url": "https://autocdn.co.uk/cdn-cgi/imagedelivery/JC4X6oe6GKVO4ZI4xd1Czg/a5b0edfa-ad89-4317-1f75-31a5b9574000/raw",
+    "credit": "Manufacturer press photo via Doble Motorcycles (Honda UK dealer)",
+    "alt": "Blue Honda CB650R side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Honda UK specification does not publish suspension travel, so travel left null rather than inferred. A2 35kW dealer conversion reported; licence recorded as A for full-power version.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "8,000 miles (12,000 km) or 12 months",
+   "service_major": "16,000 miles (24,000 km) valve service",
+   "valve_check": "16,000 miles (24,000 km)",
+   "piston_top_end": null,
+   "first_service": "600 miles",
+   "service_basis": "published review/manual schedule summaries"
+  },
+  {
+   "id": "kawasaki-z650",
+   "role": "rival",
+   "brand": "Kawasaki",
+   "model": "Z650",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "2026 model listed by UK Kawasaki dealers, e.g. East London Kawasaki",
+   "price_gbp": 7099,
+   "price_basis": "+OTR",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "649cc liquid-cooled parallel twin",
+   "cc": 649,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 67.3,
+   "power_rpm": 8000,
+   "power_basis": "50.2kW (68PS) converted",
+   "torque_nm": 64,
+   "torque_rpm": 6700,
+   "torque_basis": "crank claimed",
+   "weight_kg": 188,
+   "weight_basis": "kerb",
+   "frame": "Trellis, high-tensile steel",
+   "front_suspension": "41mm telescopic fork",
+   "rear_suspension": "Horizontal back-link monoshock",
+   "front_travel_mm": 125,
+   "rear_travel_mm": 130,
+   "suspension_adjustability": "Front non-adjustable; rear preload only",
+   "brakes": "Twin 300mm semi-floating petal discs, dual-piston calipers; single 220mm rear disc",
+   "wheels_tyres": "17in cast wheels, Dunlop Sportmax Roadsport 2 (sizes not verified)",
+   "seat_mm": 790,
+   "ground_clearance_mm": 130,
+   "wheelbase_mm": 1410,
+   "fuel_litres": 15,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "KTRC traction control (2 modes + off)",
+    "TFT colour dash",
+    "Bluetooth / Rideology app"
+   ],
+   "equipment": [
+    "LED lighting"
+   ],
+   "warranty": "2 years unlimited mileage (standard; promotional extensions advertised)",
+   "importer": "Kawasaki Motors UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Kawasaki's long-running middleweight twin naked: modest 67bhp and basic non-adjustable forks, but low 790mm seat, light kerb weight and a big dealer network. The benchmark many Chinese 450-650cc nakeds are priced against.",
+   "pros": [
+    "188kg kerb, 790mm seat",
+    "Traction control and TFT as standard",
+    "Large dealer network and residuals"
+   ],
+   "cons": [
+    "Non-adjustable front forks",
+    "67bhp is modest for the class",
+    "Basic rear shock, preload only"
+   ],
+   "ownership": "Kawasaki UK dealer network; 35kW A2 restriction kit available.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "summary": "4/5 for the closely related Z650 S (same engine, different ergonomics): easy, friendly middleweight twin.",
+     "title": "Kawasaki Z650 S (2026) review",
+     "type": "review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/kawasaki/z650s/2026/"
+    }
+   ],
+   "sources": [
+    {
+     "kind": "official-uk",
+     "label": "East London Kawasaki 2026 Z650",
+     "url": "https://www.eastlondonkawasaki.co.uk/catalogue/kawasaki-road-motorcycles/category/supernaked/2026-z650/"
+    }
+   ],
+   "image": {
+    "alt": "White and black Kawasaki Z650 side profile on white background",
+    "credit": "Manufacturer press photo via East London Kawasaki",
+    "direct_url": "https://images.medialinksonline.com/8200683x600x440xFFFFFFxLx0.jpg",
+    "file": "images/kawasaki-z650.webp",
+    "source_page": "https://www.eastlondonkawasaki.co.uk/catalogue/kawasaki-road-motorcycles/category/supernaked/2026-z650/"
+   },
+   "confidence": "medium",
+   "notes": "Price includes VAT, delivery and prep; government charges additional. New-for-2026 Z650 S (£7,199) sits alongside; this is the base Z650. Power 67.3bhp from 50.2kW x1.341 (68PS x0.986 = 67.0). Tyre sizes and ABS fitment not verified from an opened source. Dealer pages advertised promotional Warranty Plus extensions to 4-6 years to 31/12/2026; standard 2 years recorded.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "Every 12,000 km / 7,500 miles or 12 months",
+   "service_major": null,
+   "valve_check": null,
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "Kawasaki 650 platform schedule (as Versys 650); Z650-specific valve interval not verified"
+  },
+  {
+   "id": "kawasaki-z900",
+   "role": "rival",
+   "brand": "Kawasaki",
+   "model": "Z900",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "2026 model listed by UK Kawasaki dealers, e.g. East London Kawasaki",
+   "price_gbp": 9199,
+   "price_basis": "+OTR",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "948cc liquid-cooled inline four",
+   "cc": 948,
+   "cylinders": 4,
+   "gears": 6,
+   "power_bhp": 122.0,
+   "power_rpm": 9500,
+   "power_basis": "91.0kW (124PS) converted",
+   "torque_nm": 97.4,
+   "torque_rpm": 7700,
+   "torque_basis": "crank claimed",
+   "weight_kg": 213,
+   "weight_basis": "kerb",
+   "frame": "Trellis, steel",
+   "front_suspension": "41mm inverted fork",
+   "rear_suspension": "Horizontal back-link monoshock",
+   "front_travel_mm": 120,
+   "rear_travel_mm": 140,
+   "suspension_adjustability": "Rebound and preload front and rear; no compression adjustment on base model",
+   "brakes": "Twin 300mm semi-floating discs, radial-mount opposed 4-piston calipers; single 250mm rear disc",
+   "wheels_tyres": "17in cast wheels, Dunlop Sportmax Q5A (sizes not verified)",
+   "seat_mm": 830,
+   "ground_clearance_mm": 145,
+   "wheelbase_mm": 1450,
+   "fuel_litres": 17,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "IMU cornering ABS and traction control",
+    "Power modes",
+    "Quick shifter up/down",
+    "Electronic cruise control",
+    "5in TFT, Rideology app"
+   ],
+   "equipment": [
+    "LED lighting"
+   ],
+   "warranty": "2 years unlimited mileage (standard; promotional extensions advertised)",
+   "importer": "Kawasaki Motors UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Sub-litre four-cylinder naked with 122bhp, IMU electronics, quickshifter and cruise control for under £9,200 plus OTR. Heavier than twin-cylinder rivals at 213kg kerb, but a lot of performance and equipment for the money.",
+   "pros": [
+    "122bhp inline four, 97.4Nm",
+    "IMU, quickshifter and cruise standard",
+    "17L tank"
+   ],
+   "cons": [
+    "213kg kerb is heavy for the class",
+    "No compression adjustment on base model",
+    "SE version (£11,349) gets the better brakes"
+   ],
+   "ownership": "Kawasaki UK dealer network.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "summary": "4/5: solid sub-litre naked, 122bhp, 213kg, IMU/quickshifter/cruise; MCN showed a £9,371 new price.",
+     "title": "Kawasaki Z900 (2025-on) review",
+     "type": "review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/kawasaki/z900/2025/"
+    }
+   ],
+   "sources": [
+    {
+     "kind": "official-uk",
+     "label": "East London Kawasaki 2026 Z900",
+     "url": "https://www.eastlondonkawasaki.co.uk/catalogue/kawasaki-road-motorcycles/category/supernaked/2026-z900/"
+    },
+    {
+     "kind": "official-uk",
+     "label": "Seastar Superbikes Z900 spec and service",
+     "url": "https://www.seastarsuperbikes.co.uk/kawasaki/models/sports/z900/"
+    }
+   ],
+   "image": {
+    "alt": "Green and black Kawasaki Z900 side profile on white background",
+    "credit": "Manufacturer press photo via East London Kawasaki",
+    "direct_url": "https://images.medialinksonline.com/8200717x600x440xFFFFFFxLx0.jpg",
+    "file": "images/kawasaki-z900.webp",
+    "source_page": "https://www.eastlondonkawasaki.co.uk/catalogue/kawasaki-road-motorcycles/category/supernaked/2026-z900/"
+   },
+   "confidence": "high",
+   "notes": "Price includes VAT, delivery and prep; government charges additional. Dealer 'save £500' offers seen; RRP recorded. MCN showed £9,371 new price, differing from £9,199 dealer RRP. Tyre sizes not verified from an opened source. Promotional Warranty Plus extensions to 4-6 years advertised to 31/12/2026; standard 2 years recorded.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "Every 12,000 km / 7,500 miles or 12 months",
+   "service_major": null,
+   "valve_check": "Every 42,000 km / 26,250 miles",
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "UK dealer specification (Seastar Superbikes)"
+  },
+  {
+   "id": "suzuki-gsx-8s",
+   "role": "rival",
+   "brand": "Suzuki",
+   "model": "GSX-8S",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Listed by UK Suzuki dealers, e.g. Hunts Motorcycles; 2026 examples on sale",
+   "price_gbp": 8299,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "776cc parallel twin, 270-degree crank, Cross Balancer",
+   "cc": 776,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 81.8,
+   "power_rpm": 8500,
+   "power_basis": "61kW (82.9PS) converted",
+   "torque_nm": 78,
+   "torque_rpm": 6800,
+   "torque_basis": "crank claimed",
+   "weight_kg": 202,
+   "weight_basis": "kerb",
+   "frame": "Steel tube",
+   "front_suspension": "KYB 41mm inverted fork",
+   "rear_suspension": "KYB link-type monoshock",
+   "front_travel_mm": 130,
+   "rear_travel_mm": 130,
+   "suspension_adjustability": "Front non-adjustable; rear preload only",
+   "brakes": "Twin 310mm floating discs, Nissin radial 4-piston calipers; single 240mm rear disc",
+   "wheels_tyres": "120/70ZR17, 180/55ZR17 Dunlop Roadsport 2",
+   "seat_mm": 810,
+   "ground_clearance_mm": 145,
+   "wheelbase_mm": 1465,
+   "fuel_litres": 14,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "SDMS ride modes (3)",
+    "Traction control (3 levels + off)",
+    "ABS (no IMU)",
+    "Low RPM Assist, Easy Start",
+    "5in TFT"
+   ],
+   "equipment": [
+    "Bi-directional quickshifter standard"
+   ],
+   "warranty": "Up to 10 years (Suzuki scheme from 2025, conditions apply; verify)",
+   "importer": "Suzuki GB",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Suzuki's 776cc twin naked: chunky midrange, standard quickshifter and balanced road manners, but 202kg kerb, the longest wheelbase in its class and non-adjustable forks. Frequently discounted well below RRP in the UK.",
+   "pros": [
+    "78Nm midrange, quickshifter standard",
+    "Balanced, confidence-inspiring road package",
+    "Long 12,000km service intervals (2025-on)"
+   ],
+   "cons": [
+    "202kg kerb, heaviest in class",
+    "Non-adjustable KYB forks",
+    "No IMU or cruise control"
+   ],
+   "ownership": "Suzuki GB dealer network; heavy discounting on stock common.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "summary": "4/5: chunky midrange and balanced package, quickshifter standard; heaviest and longest wheelbase in class, non-adjustable forks.",
+     "title": "Suzuki GSX-8S review",
+     "type": "review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/suzuki/gsx-8s/"
+    }
+   ],
+   "sources": [
+    {
+     "kind": "official-uk",
+     "label": "Hunts Motorcycles GSX-8S",
+     "url": "https://huntsmotorcycles.co.uk/suzuki/catalogue/suzuki-on-road-range/category/street/gsx-8s/"
+    }
+   ],
+   "image": {
+    "alt": "Blue and black Suzuki GSX-8S side profile on white background",
+    "credit": "Manufacturer press photo via Hunts Motorcycles",
+    "direct_url": "https://images.medialinksonline.com/imagestream/18567/9038685x800x600.jpg",
+    "file": "images/suzuki-gsx-8s.webp",
+    "source_page": "https://huntsmotorcycles.co.uk/suzuki/catalogue/suzuki-on-road-range/category/street/gsx-8s/"
+   },
+   "confidence": "medium",
+   "notes": "RRP £8,299 recorded; UK stock heavily discounted to £5,999-£6,999, and one Suzuki flyer showed £5,999 +OTR, apparently stock pricing. Price basis (OTR included or not) not confirmed. Some dealer spec tables wrongly show 11.0L fuel and 133kg kerb mass; 14L and 202kg used. Service schedule changed: earlier manuals 6,000km oil intervals, 2025-on 12,000km. Warranty scheme terms not verified.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "Every 12,000 km / 7,500 miles or 12 months (2025-on schedule)",
+   "service_major": null,
+   "valve_check": "Every 24,000 km / 15,000 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km / 600 miles",
+   "service_basis": "2025-on Suzuki schedule; earlier model years 6,000 km oil intervals"
+  },
+  {
+   "id": "ktm-390-duke",
+   "role": "rival",
+   "brand": "KTM",
+   "model": "390 Duke",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "2026 model listed by UK KTM dealers, e.g. KD Motorcycles",
+   "price_gbp": 5699,
+   "price_basis": "+OTR",
+   "price_checked": "2026-12-26",
+   "licence": "A2",
+   "engine": "398.7cc liquid-cooled single (LC4c)",
+   "cc": 399,
+   "cylinders": 1,
+   "gears": 6,
+   "power_bhp": 44.4,
+   "power_rpm": 8500,
+   "power_basis": "45PS (33kW) converted",
+   "torque_nm": 39,
+   "torque_rpm": 7000,
+   "torque_basis": "crank claimed",
+   "weight_kg": 165,
+   "weight_basis": "wet",
+   "frame": "Steel trellis, aluminium subframe",
+   "front_suspension": "WP APEX 43mm open-cartridge USD fork",
+   "rear_suspension": "WP APEX separate-piston monoshock",
+   "front_travel_mm": 150,
+   "rear_travel_mm": 150,
+   "suspension_adjustability": "Compression and rebound adjustable front (5-step); preload and rebound rear",
+   "brakes": "Single 320mm front disc, ByBre radial 4-piston caliper; single 240mm rear disc; cornering ABS with Supermoto mode",
+   "wheels_tyres": "110/70-17, 150/60-17 Michelin Power 6",
+   "seat_mm": 820,
+   "ground_clearance_mm": null,
+   "wheelbase_mm": 1357,
+   "fuel_litres": 15,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Ride modes Street/Rain/Track",
+    "Lean-sensitive traction control",
+    "Launch control",
+    "5in TFT, Bluetooth"
+   ],
+   "equipment": [
+    "Optional 800mm low seat"
+   ],
+   "warranty": "4 years (dealer-stated; some listings show 24 months, verify)",
+   "importer": "KTM UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "A2-licence single with proper adjustable WP suspension, cornering ABS and a 15L tank at 165kg fully fuelled. The premium end of the small naked class, and the bike Chinese 400-500cc rivals undercut on price.",
+   "pros": [
+    "Adjustable WP APEX suspension both ends",
+    "165kg wet, 15L tank",
+    "Cornering ABS and ride modes"
+   ],
+   "cons": [
+    "44.4bhp single, A2 ceiling",
+    "820mm seat is tall for the class",
+    "Quickshifter not standard in UK sources seen"
+   ],
+   "ownership": "KTM UK dealer network; dealer discounts to £5,399 +OTR common.",
+   "reviews": [
+    {
+     "source": "RevZilla Common Tread",
+     "summary": "Ride review of the current-generation 390 Duke: sharp chassis and electronics for the class.",
+     "title": "2024 KTM 390 Duke ride review",
+     "type": "review",
+     "url": "https://www.revzilla.com/common-tread/2024-ktm-390-duke-motorcycle-ride-review"
+    }
+   ],
+   "sources": [
+    {
+     "kind": "official-uk",
+     "label": "KD Motorcycles 2026 KTM 390 Duke",
+     "url": "https://kdmotorcycles.co.uk/model/2026-ktm-390-duke-2170"
+    }
+   ],
+   "image": {
+    "alt": "Blue and orange KTM 390 Duke side profile on white background",
+    "credit": "Manufacturer press photo via KD Motorcycles",
+    "direct_url": "https://bikes.motobank.co.uk/storage/ktm/390-duke-2170/i/photo-2170-24144.jpg",
+    "file": "images/ktm-390-duke.webp",
+    "source_page": "https://kdmotorcycles.co.uk/model/2026-ktm-390-duke-2170"
+   },
+   "confidence": "medium",
+   "notes": "RRP £5,699 recorded; discounts to £5,399 +£49 OTR common, some lower. Ground clearance not verified. Rear caliper piston count conflicts in sources. Tyre fitment Michelin Power 6 in most sources, Road 5 in some. Warranty 4 years dealer-stated, some listings 24 months.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "Every 10,000 km / 6,200 miles or 12 months",
+   "service_major": null,
+   "valve_check": "Every 20,000 km / 12,400 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km",
+   "service_basis": "KTM manual-derived schedules for 2024-on 398cc model"
+  },
+  {
+   "id": "ktm-990-duke",
+   "role": "rival",
+   "brand": "KTM",
+   "model": "990 Duke",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "2026 model listed by UK KTM dealers, e.g. KJM and John Deacon Racing",
+   "price_gbp": 10999,
+   "price_basis": "+OTR",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "947cc LC8c parallel twin",
+   "cc": 947,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 121.3,
+   "power_rpm": null,
+   "power_basis": "123PS converted",
+   "torque_nm": 103,
+   "torque_rpm": null,
+   "torque_basis": "crank claimed",
+   "weight_kg": 190,
+   "weight_basis": "wet",
+   "frame": "Chromium-molybdenum steel, engine as stressed member",
+   "front_suspension": "WP APEX 43mm open-cartridge USD fork, split-function",
+   "rear_suspension": "WP APEX monotube monoshock",
+   "front_travel_mm": 140,
+   "rear_travel_mm": 150,
+   "suspension_adjustability": "5-click compression/rebound front; rear 5-click (preload not verified)",
+   "brakes": "Twin 300mm floating discs, radial 4-piston calipers; single 240mm rear disc; cornering ABS with Supermoto mode",
+   "wheels_tyres": "120/70-17, 180/55-17 Bridgestone S22",
+   "seat_mm": 825,
+   "ground_clearance_mm": 195,
+   "wheelbase_mm": 1476,
+   "fuel_litres": 14.8,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "Ride modes Street/Sport/Rain",
+    "Cornering ABS and traction control",
+    "5in bonded-glass TFT, USB-C"
+   ],
+   "equipment": [
+    "Quickshifter+ in optional Tech Pack (verify standard fit)"
+   ],
+   "warranty": "4 years",
+   "importer": "KTM UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "KTM's 947cc twin naked: 121bhp, 103Nm and sharp WP-suspended chassis in a light package. Single-minded and exposed, with some electronics behind an optional Tech Pack, but a strong performance benchmark at £10,999 plus OTR.",
+   "pros": [
+    "121bhp and 103Nm from 947cc twin",
+    "Light for the class, sharp handling",
+    "15,000km service intervals"
+   ],
+   "cons": [
+    "Exposed, minimal wind protection",
+    "Quickshifter in optional Tech Pack",
+    "14.8L tank"
+   ],
+   "ownership": "KTM UK dealer network; launch price was £12,999, now £10,999 +OTR, some dealers lower.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "summary": "4/5: 121bhp, outstanding handling and engine; single-minded and exposed.",
+     "title": "KTM 990 Duke review",
+     "type": "review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/ktm/990-duke/"
+    }
+   ],
+   "sources": [
+    {
+     "kind": "official-uk",
+     "label": "KJM 2026 KTM 990 Duke",
+     "url": "https://kjm.net/model/2026-ktm-990-duke-2186"
+    }
+   ],
+   "image": {
+    "alt": "White and orange KTM 990 Duke side profile on white background",
+    "credit": "Manufacturer press photo via KJM",
+    "direct_url": "https://bikes.motobank.co.uk/storage/ktm/990-duke-2186/i/photo-2186-22962.jpg",
+    "file": "images/ktm-990-duke.webp",
+    "source_page": "https://kjm.net/model/2026-ktm-990-duke-2186"
+   },
+   "confidence": "medium",
+   "notes": "KTM quotes 179kg without fuel; 190kg fully fuelled recorded as wet weight (official fully-fuelled figure published for the 990 Duke R with same tank; standard model figure estimated). Power and torque rpm not verified. 990 Duke R (£12,499, 130PS) is a different variant and not mixed into this record.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "Every 15,000 km",
+   "service_major": "Every 30,000 km",
+   "valve_check": "Every 30,000 km",
+   "piston_top_end": null,
+   "first_service": "1,000 km",
+   "service_basis": "LC8c platform schedule"
+  },
+  {
+   "id": "aprilia-tuono-660",
+   "role": "rival",
+   "brand": "Aprilia",
+   "model": "Tuono 660",
+   "variant": "Factory",
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Aprilia UK model page and UK dealers list the Tuono 660 Factory, Shakedown Yellow",
+   "price_gbp": 11540,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "659cc parallel twin, 270-degree crank, 52mm throttle bodies",
+   "cc": 659,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 103.5,
+   "power_rpm": 10500,
+   "power_basis": "105PS converted",
+   "torque_nm": 68,
+   "torque_rpm": 8500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 181,
+   "weight_basis": "kerb",
+   "frame": "Twin-spar aluminium",
+   "front_suspension": "Ohlins NIX 30 43mm USD fork",
+   "rear_suspension": "Ohlins STX 46 monoshock",
+   "front_travel_mm": 110,
+   "rear_travel_mm": 130,
+   "suspension_adjustability": "Fully adjustable front and rear",
+   "brakes": "Twin 320mm floating discs, Brembo radial calipers; single 220mm rear disc; cornering ABS",
+   "wheels_tyres": "120/70-17, 180/55-17 (exact tyre fitment not verified)",
+   "seat_mm": 820,
+   "ground_clearance_mm": null,
+   "wheelbase_mm": 1370,
+   "fuel_litres": 15,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "a-PRC with 6-axis IMU",
+    "5 riding modes",
+    "Traction, wheelie and engine-brake control",
+    "Cruise control, launch control",
+    "5in TFT"
+   ],
+   "equipment": [
+    "Up/down quickshifter",
+    "Lithium battery"
+   ],
+   "warranty": "2 years",
+   "importer": "Piaggio / Aprilia UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Since 2025 the Factory is the only Tuono 660: 105PS, fully adjustable Ohlins suspension, Brembo brakes and full IMU electronics at 181kg kerb. Premium pricing at £11,540, though UK dealers discount stock hard.",
+   "pros": [
+    "Ohlins suspension and Brembo brakes",
+    "181kg kerb, 103.5bhp",
+    "Full a-PRC electronics, cruise and quickshifter"
+   ],
+   "cons": [
+    "£11,540 list price is premium for 659cc",
+    "110mm front travel, firm sports setup",
+    "Dealer spec data often outdated"
+   ],
+   "ownership": "Aprilia UK dealer network; stock discounted to £8,990 +£49 OTR at some dealers.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "summary": "4/5 for the earlier 100bhp Factory: brilliant fun, expensive. Current model is 105PS Euro 5+.",
+     "title": "Aprilia Tuono 660 Factory review",
+     "type": "review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/aprilia/tuono-660-factory/"
+    }
+   ],
+   "sources": [
+    {
+     "kind": "official-uk",
+     "label": "Aprilia UK Tuono 660",
+     "url": "https://www.aprilia.com/gb_EN/models/tuono-660/"
+    },
+    {
+     "kind": "official-uk",
+     "label": "Chorley Motorcycles 2026 Tuono 660 Factory",
+     "url": "https://chorleymotorcycles.co.uk/index.php/model/2026-aprilia-tuono-660-factory-2164"
+    }
+   ],
+   "image": {
+    "alt": "Black and yellow Aprilia Tuono 660 Factory side profile on white background",
+    "credit": "Manufacturer press photo via Chorley Motorcycles",
+    "direct_url": "https://bikes.motobank.co.uk/storage/aprilia/tuono-660-2164/i/photo-2164-22045.jpg",
+    "file": "images/aprilia-tuono-660.webp",
+    "source_page": "https://chorleymotorcycles.co.uk/index.php/model/2026-aprilia-tuono-660-factory-2164"
+   },
+   "confidence": "medium",
+   "notes": "Aprilia UK cash price £11,540 (offer to 31 Dec 2026); OTR basis unclear. UK dealer spec tables mix old 100hp/73.5kW/67Nm data with current 105PS model; 68Nm recorded, older Factory quoted 67Nm. Wheelbase 1,370mm recorded, some sources 1,382mm. Ground clearance not published in sources found.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "Every 10,000 km / 6,200 miles or annually",
+   "service_major": null,
+   "valve_check": "Every 20,000 km / 12,400 miles",
+   "piston_top_end": null,
+   "first_service": "1,000 km",
+   "service_basis": "Aprilia manual-derived schedule"
+  },
+  {
+   "id": "husqvarna-svartpilen-801",
+   "role": "rival",
+   "brand": "Husqvarna",
+   "model": "Svartpilen 801",
+   "variant": null,
+   "model_year": 2025,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "UK Husqvarna dealers list new stock, e.g. Judd Racing, at £6,999 +OTR",
+   "price_gbp": 10499,
+   "price_basis": "+OTR",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "799cc LC8c parallel twin, 285-degree crank",
+   "cc": 799,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 103.5,
+   "power_rpm": 9250,
+   "power_basis": "105PS (77kW) converted",
+   "torque_nm": 87,
+   "torque_rpm": 8000,
+   "torque_basis": "crank claimed",
+   "weight_kg": 191,
+   "weight_basis": "wet",
+   "frame": "Chromium-molybdenum steel trellis, engine as stressed member",
+   "front_suspension": "WP APEX 43mm USD fork",
+   "rear_suspension": "WP APEX monoshock",
+   "front_travel_mm": 140,
+   "rear_travel_mm": 150,
+   "suspension_adjustability": "Compression and rebound front; preload and rebound rear",
+   "brakes": "Twin 300mm floating discs, J.Juan radial 4-piston calipers; single 240mm rear disc; cornering ABS with Supermoto mode",
+   "wheels_tyres": "120/70-17, 180/55-17 Pirelli MT60 RS",
+   "seat_mm": 820,
+   "ground_clearance_mm": 174,
+   "wheelbase_mm": 1475,
+   "fuel_litres": 14,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "IMU, lean-sensitive traction control",
+    "Ride modes Street/Sport/Rain",
+    "Cornering ABS",
+    "5in TFT, Bluetooth"
+   ],
+   "equipment": [
+    "Two-way quickshifter"
+   ],
+   "warranty": "4 years manufacturer (dealer-stated, conditions apply)",
+   "importer": "Husqvarna UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "KTM 790 Duke mechanicals in Husqvarna flat-tracker styling: 105PS, adjustable WP suspension and IMU electronics. Launched at £10,499, UK stock is widely £6,999 plus OTR, which changes the value calculation completely.",
+   "pros": [
+    "103.5bhp, adjustable WP suspension",
+    "£6,999 +OTR stock pricing vs £10,499 launch",
+    "15,000km service intervals"
+   ],
+   "cons": [
+    "Stock-clearance pricing, model future unclear",
+    "14L tank",
+    "Scrambler tyres on a road naked"
+   ],
+   "ownership": "Husqvarna UK dealer network; premium warranty conditional on authorised servicing.",
+   "reviews": [
+    {
+     "source": "Bennetts BikeSocial",
+     "summary": "4/5 at £10,499 launch price: 103bhp, 191kg wet, strong road package.",
+     "title": "Husqvarna Svartpilen 801 (2024) review",
+     "type": "review",
+     "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/husqvarna/svartpilen-801-2024-review"
+    }
+   ],
+   "sources": [
+    {
+     "kind": "official-uk",
+     "label": "Judd Racing Svartpilen 801",
+     "url": "https://motorcycles.juddracing.com/bikes-in-stock/husqvarna/svartpilen-801/331794.htm"
+    },
+    {
+     "kind": "news",
+     "label": "MCN Svartpilen 801 review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/husqvarna/svartpilen-801/"
+    }
+   ],
+   "image": {
+    "alt": "Black Husqvarna Svartpilen 801 side profile on white background",
+    "credit": "Manufacturer press photo via Judd Racing",
+    "direct_url": "https://autocdn.co.uk/cdn-cgi/imagedelivery/JC4X6oe6GKVO4ZI4xd1Czg/e495043d-9633-48aa-9055-77865971c200/largenew",
+    "file": "images/husqvarna-svartpilen-801.webp",
+    "source_page": "https://motorcycles.juddracing.com/bikes-in-stock/husqvarna/svartpilen-801/331794.htm"
+   },
+   "confidence": "medium",
+   "notes": "Current UK stock price £6,999 +OTR recorded; launch RRP was £10,499. Stock is 2025 model year. Weight 181kg dry, 191kg wet recorded. Fuel 14L in most sources, 16L in some databases. Wheelbase 1,475mm from official brochure; 1,388mm in some databases appears erroneous. Ground clearance 174mm, one manual-derived source 149mm. Valve interval not verified for this model. Some dealer templates show 1-2 year warranty; 4 years from listing text recorded. Price shown is launch RRP £10,499 for consistency; UK stock was advertised at £6,999 +OTR in Dec 2026.",
+   "intended_use": "Road naked",
+   "service_regime": "road",
+   "service_minor": "Every 15,000 km",
+   "service_major": null,
+   "valve_check": null,
+   "piston_top_end": null,
+   "first_service": "1,000 km",
+   "service_basis": "Husqvarna published schedule"
+  },
+  {
+   "id": "yamaha-yzf-r7",
+   "role": "rival",
+   "brand": "Yamaha",
+   "model": "YZF-R7",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "sports",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "2026 R7 on sale in the UK from May 2026, listed by Yamaha dealers, e.g. Crescent Verwood",
+   "price_gbp": 9504,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "689cc CP2 parallel twin, 270-degree crank, ride-by-wire",
+   "cc": 689,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 72.4,
+   "power_rpm": 8750,
+   "power_basis": "54kW (73.4PS) converted",
+   "torque_nm": 68,
+   "torque_rpm": 6500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 189,
+   "weight_basis": "wet",
+   "frame": "Diamond steel",
+   "front_suspension": "KYB 41mm inverted fork",
+   "rear_suspension": "Link-type monoshock",
+   "front_travel_mm": 120,
+   "rear_travel_mm": 121,
+   "suspension_adjustability": "Front fully adjustable; rear adjustability not verified",
+   "brakes": "Dual 298mm front discs, Brembo master cylinder; single 245mm rear disc",
+   "wheels_tyres": "120/70ZR17, 180/55ZR17 Bridgestone Battlax Hypersport S23, SpinForged wheels",
+   "seat_mm": 830,
+   "ground_clearance_mm": 135,
+   "wheelbase_mm": 1395,
+   "fuel_litres": 14,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "6-axis IMU, lean-sensitive traction/slide/brake control",
+    "Yamaha Ride Control modes Sport/Street/Rain + 2 custom",
+    "Launch and lift control",
+    "5in TFT, MyRide connectivity"
+   ],
+   "equipment": [
+    "Third-generation quickshifter up/down"
+   ],
+   "warranty": null,
+   "importer": "Yamaha Motor UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Yamaha's CP2-engined sports bike, updated for 2026 with IMU electronics, ride-by-wire and a quickshifter. 72.4bhp is modest next to four-cylinder rivals, but the twin's torque and 189kg wet weight make it an accessible road sports bike.",
+   "pros": [
+    "68Nm CP2 twin, usable road performance",
+    "IMU electronics and quickshifter for 2026",
+    "189kg wet"
+   ],
+   "cons": [
+    "72.4bhp vs four-cylinder rivals",
+    "£9,504 on the road",
+    "14L tank"
+   ],
+   "ownership": "Yamaha UK dealer network. 70th Anniversary version £9,704 on the road.",
+   "reviews": [
+    {
+     "source": "Bennetts BikeSocial",
+     "summary": "4.5/5: £9,504 on the road, 72.4bhp, 189kg; electronics update keeps it the middleweight sports benchmark.",
+     "title": "Yamaha R7 (2026) review",
+     "type": "review",
+     "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/yamaha/r7-2026-review"
+    }
+   ],
+   "sources": [
+    {
+     "kind": "official-uk",
+     "label": "Crescent Verwood 2026 Yamaha R7",
+     "url": "https://yamaha-motor.uk.com/crescent-verwood/catalogue/motorcycles/category/supersports/2026-r7/"
+    },
+    {
+     "kind": "news",
+     "label": "Visordown 2026 Yamaha R7 review",
+     "url": "https://www.visordown.com/reviews/yamaha-r7-2026-review"
+    }
+   ],
+   "image": {
+    "alt": "Blue Yamaha YZF-R7 three-quarter front view on white background",
+    "credit": "Manufacturer press photo via Crescent Yamaha",
+    "direct_url": "https://images.medialinksonline.com/imagestream/8794159x800x600.jpg",
+    "file": "images/yamaha-yzf-r7.webp",
+    "source_page": "https://yamaha-motor.uk.com/crescent-verwood/catalogue/motorcycles/category/supersports/2026-r7/"
+   },
+   "confidence": "medium",
+   "notes": "Price £9,504 on the road including OTR charges and VAT. A2 version existence conflicts: Bennetts reports a 47hp A2 version, Visordown says the A2 option was removed for 2026. Rear shock adjustability and UK warranty not verified. Yamaha now badges the bike R7.",
+   "intended_use": "Road sports",
+   "service_regime": "road",
+   "service_minor": "Every 10,000 km / 6,000 miles or 12 months",
+   "service_major": null,
+   "valve_check": "Every 24,000 miles",
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "Yamaha CP2 platform schedule"
+  },
+  {
+   "id": "suzuki-gsx-8r",
+   "role": "rival",
+   "brand": "Suzuki",
+   "model": "GSX-8R",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "sports",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Suzuki UK lists GSX-8R at £8,999 OTR; UK dealers listing new bikes Dec 2026",
+   "price_gbp": 8999,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "776cc liquid-cooled DOHC parallel twin, 270-degree crank",
+   "cc": 776,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 81.8,
+   "power_rpm": 8500,
+   "power_basis": "61kW (82.9PS) converted",
+   "torque_nm": 78,
+   "torque_rpm": 6800,
+   "torque_basis": "crank claimed",
+   "weight_kg": 205,
+   "weight_basis": "kerb",
+   "frame": "Steel tube perimeter",
+   "front_suspension": "Showa 41mm SFF-BP inverted fork",
+   "rear_suspension": "Showa link monoshock",
+   "front_travel_mm": 130,
+   "rear_travel_mm": 130,
+   "suspension_adjustability": "rear preload only",
+   "brakes": "Twin 310mm front discs, Nissin radial four-piston calipers; 240mm rear",
+   "wheels_tyres": "120/70ZR17 front, 180/55ZR17 rear",
+   "seat_mm": 810,
+   "ground_clearance_mm": 145,
+   "wheelbase_mm": 1465,
+   "fuel_litres": 14,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS",
+    "traction control",
+    "3 riding modes",
+    "bi-directional quickshifter"
+   ],
+   "equipment": [
+    "5in colour TFT",
+    "LED lighting"
+   ],
+   "warranty": "2 years plus 1-year extension for UK registrations in 2026; service-activated cover to 10 years/70,000 miles thereafter (Suzuki UK terms)",
+   "importer": "Suzuki GB",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Faired version of the GSX-8S twin platform: strong midrange, relaxed sports ergonomics and Showa suspension, at the cost of 205kg and modest top-end for the class.",
+   "pros": [
+    "78Nm midrange torque",
+    "Comfortable sports riding position",
+    "Quickshifter and rider modes standard"
+   ],
+   "cons": [
+    "205kg kerb",
+    "14L tank",
+    "Fork non-adjustable"
+   ],
+   "ownership": "Suzuki GB dealer network; service-activated warranty depends on qualifying Suzuki servicing.",
+   "reviews": [
+    {
+     "source": "Bennetts BikeSocial",
+     "title": "Suzuki GSX-8R (2024) review",
+     "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/suzuki/gsx-8r-2024-review",
+     "summary": "Rated 5/5: strong low-to-mid torque, sharp steering and good comfort; quickshifter unrefined and top-end runs out of puff.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Suzuki UK GSX-8R specifications",
+     "url": "https://bikes.suzuki.co.uk/bikes/sport/gsx-8r/specs/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "York Suzuki Centre GSX-8R",
+     "url": "https://www.yorksuzuki.com/new-bikes/sport/gsx-8r",
+     "kind": "dealer-uk"
+    }
+   ],
+   "image": {
+    "file": "images/suzuki-gsx-8r.webp",
+    "source_page": "https://www.yorksuzuki.com/new-bikes/sport/gsx-8r",
+    "direct_url": "https://cdn.dealerwebs.co.uk/uploads/images/suzukl/2026/gsx-8r/angle.jpg",
+    "credit": "Manufacturer press photo via York Suzuki Centre (UK dealer)",
+    "alt": "Blue Suzuki GSX-8R side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Some dealer spec feeds list 202kg unladen; Suzuki UK kerb mass 205kg used. A2 restriction available via dealer but standard bike is category A.",
+   "intended_use": "Road sports",
+   "service_regime": "road",
+   "service_minor": "7,500 miles or 12 months",
+   "service_major": null,
+   "valve_check": null,
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "kawasaki-ninja-650",
+   "role": "rival",
+   "brand": "Kawasaki",
+   "model": "Ninja 650",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "sports",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "UK Kawasaki dealers list 2026 Ninja 650 from £7,499 Dec 2026",
+   "price_gbp": 7499,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A",
+   "engine": "649cc liquid-cooled DOHC parallel twin",
+   "cc": 649,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 67.3,
+   "power_rpm": 8000,
+   "power_basis": "50.2kW (68PS) converted",
+   "torque_nm": 64,
+   "torque_rpm": 6700,
+   "torque_basis": "crank claimed",
+   "weight_kg": 193,
+   "weight_basis": "kerb",
+   "frame": "Trellis, high-tensile steel",
+   "front_suspension": "41mm telescopic fork",
+   "rear_suspension": "Horizontal back-link monoshock",
+   "front_travel_mm": 125,
+   "rear_travel_mm": 130,
+   "suspension_adjustability": "rear preload only",
+   "brakes": "Twin semi-floating 300mm front discs, dual-piston calipers; 220mm rear",
+   "wheels_tyres": "120/70ZR17 front, 160/60ZR17 rear",
+   "seat_mm": 790,
+   "ground_clearance_mm": 130,
+   "wheelbase_mm": 1410,
+   "fuel_litres": 15,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS",
+    "KTRC traction control (2 modes plus off)"
+   ],
+   "equipment": [
+    "TFT dash with Bluetooth",
+    "LED lighting"
+   ],
+   "warranty": "6 years under Kawasaki UK scheme from Nov 2026 (standard 2 years unlimited mileage)",
+   "importer": "Kawasaki Motors UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Long-running faired middleweight twin with upright ergonomics and a friendly engine; chassis specification is basic next to newer rivals.",
+   "pros": [
+    "193kg kerb",
+    "Accessible 790mm seat",
+    "Traction control standard"
+   ],
+   "cons": [
+    "Basic non-adjustable fork",
+    "67bhp from 649cc",
+    "No quickshifter standard"
+   ],
+   "ownership": "Kawasaki UK dealer network; long valve-clearance interval helps running costs.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "Kawasaki Ninja 650 (2020-on) review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/kawasaki/ninja-650/2020/",
+     "summary": "Fun, engaging middleweight with plenty of low-down grunt; firm suspension and value questioned against newer rivals.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "2026 Ninja 650 UK dealer catalogue",
+     "url": "https://kawasaki.onyerbike.net/catalogue/kawasaki-road-motorcycles/category/supersport-and-sports/2026-ninja-650/",
+     "kind": "dealer-uk"
+    },
+    {
+     "label": "Ninja 650 service/warranty specification",
+     "url": "https://dev.seastarsuperbikes.co.uk/kawasaki/models/sports-tourer/ninja-650/",
+     "kind": "dealer-uk"
+    }
+   ],
+   "image": {
+    "file": "images/kawasaki-ninja-650.webp",
+    "source_page": "https://kawasaki.onyerbike.net/catalogue/kawasaki-road-motorcycles/category/supersport-and-sports/2026-ninja-650/",
+    "direct_url": "https://images.medialinksonline.com/imagestream/9211723x800x600.jpg",
+    "credit": "Manufacturer press photo via Aylesbury Kawasaki (UK dealer); promotional badges cropped out",
+    "alt": "Green Kawasaki Ninja 650 side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "2027 Ninja 650 also listed by UK dealers at £7,499 with 194kg, 785mm seat and Showa SFF-BP inverted fork; this record is the priced 2026 model. Wheelbase quoted 1,395mm in some older listings, 1,410mm in 2026 dealer catalogue.",
+   "intended_use": "Road sports",
+   "service_regime": "road",
+   "service_minor": "7,500 miles or 12 months",
+   "service_major": null,
+   "valve_check": "26,250 miles",
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "honda-cb500-hornet",
+   "role": "rival",
+   "brand": "Honda",
+   "model": "CB500 Hornet",
+   "variant": "E-Clutch",
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Honda UK lists CB500 Hornet E-Clutch at £6,399; dealers in stock Dec 2026",
+   "price_gbp": 6399,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A2",
+   "engine": "471cc liquid-cooled DOHC parallel twin",
+   "cc": 471,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 46.9,
+   "power_rpm": 8500,
+   "power_basis": "35kW converted",
+   "torque_nm": 43,
+   "torque_rpm": 6500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 191,
+   "weight_basis": "kerb",
+   "frame": "Steel diamond",
+   "front_suspension": "Showa 41mm SFF-BP USD fork",
+   "rear_suspension": "Pro-Link monoshock",
+   "front_travel_mm": null,
+   "rear_travel_mm": null,
+   "suspension_adjustability": "rear preload (5-stage)",
+   "brakes": "Twin 296mm front discs, Nissin radial four-piston calipers; 240mm rear",
+   "wheels_tyres": "120/70ZR17 front, 160/60ZR17 rear",
+   "seat_mm": 785,
+   "ground_clearance_mm": 145,
+   "wheelbase_mm": 1410,
+   "fuel_litres": 17.1,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS",
+    "Honda Selectable Torque Control",
+    "E-Clutch"
+   ],
+   "equipment": [
+    "5in TFT",
+    "Honda RoadSync connectivity",
+    "LED lighting"
+   ],
+   "warranty": "2 years unlimited mileage, extendable to 6 years with authorised Honda servicing",
+   "importer": "Honda UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "A2 naked using Honda long-running 471cc twin, now with E-Clutch; economical and well equipped but heavier than smaller-capacity rivals.",
+   "pros": [
+    "Full A2 35kW output",
+    "17.1L tank",
+    "E-Clutch and TFT standard"
+   ],
+   "cons": [
+    "191kg kerb",
+    "Modest motorway performance",
+    "Fork non-adjustable"
+   ],
+   "ownership": "Large Honda dealer network; 8,000-mile service intervals.",
+   "reviews": [
+    {
+     "source": "Bennetts BikeSocial",
+     "title": "Honda CB500 Hornet (2024) review",
+     "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/honda/cb500-hornet-2024-review",
+     "summary": "Rated 4/5 at launch: simple, efficient and effective twin with strong economy; not the most exciting engine.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Honda UK CB500 Hornet specifications and price",
+     "url": "https://www.honda.co.uk/motorcycles/range/street/cb500-hornet/specifications-and-price.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "GT Motorcycles CB500 Hornet",
+     "url": "https://gtmotorcycles.com/prod/honda-cb500-hornet/",
+     "kind": "dealer-uk"
+    }
+   ],
+   "image": {
+    "file": "images/honda-cb500-hornet.webp",
+    "source_page": "https://gtmotorcycles.com/prod/honda-cb500-hornet/",
+    "direct_url": "https://gtmotorcycles.com/wp-content/uploads/2026/07/featured-final-6796-1024x768.webp",
+    "credit": "Manufacturer press photo via GT Motorcycles (UK Honda dealer)",
+    "alt": "Red Honda CB500 Hornet side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Manual-clutch version reported £100 less and about 3kg lighter; E-Clutch version recorded as listed by Honda UK. Suspension travel not published on Honda UK page.",
+   "intended_use": "Road naked, A2",
+   "service_regime": "road",
+   "service_minor": "8,000 miles or 12 months",
+   "service_major": null,
+   "valve_check": "16,000 miles",
+   "piston_top_end": null,
+   "first_service": "600 miles",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "honda-cbr500r",
+   "role": "rival",
+   "brand": "Honda",
+   "model": "CBR500R",
+   "variant": "E-Clutch",
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "sports",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Honda UK lists 2026 CBR500R E-Clutch at £6,899; dealers listing Dec 2026",
+   "price_gbp": 6899,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A2",
+   "engine": "471cc liquid-cooled DOHC parallel twin",
+   "cc": 471,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 46.9,
+   "power_rpm": 8500,
+   "power_basis": "35kW converted",
+   "torque_nm": 43,
+   "torque_rpm": 6500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 194,
+   "weight_basis": "kerb",
+   "frame": "Steel diamond",
+   "front_suspension": "Showa 41mm SFF-BP USD fork",
+   "rear_suspension": "Pro-Link monoshock",
+   "front_travel_mm": null,
+   "rear_travel_mm": null,
+   "suspension_adjustability": "rear preload (5-stage)",
+   "brakes": "Twin 296mm front discs, Nissin radial four-piston calipers; 240mm rear",
+   "wheels_tyres": "120/70ZR17 front, 160/60ZR17 rear",
+   "seat_mm": 785,
+   "ground_clearance_mm": 130,
+   "wheelbase_mm": 1410,
+   "fuel_litres": 17.1,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS",
+    "Honda Selectable Torque Control",
+    "E-Clutch"
+   ],
+   "equipment": [
+    "5in TFT",
+    "Honda RoadSync connectivity",
+    "LED lighting"
+   ],
+   "warranty": "2 years unlimited mileage, extendable to 6 years with authorised Honda servicing",
+   "importer": "Honda UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Faired A2 sports version of Honda 471cc platform with Fireblade styling and E-Clutch; practical and economical rather than a supersport.",
+   "pros": [
+    "Full A2 35kW output",
+    "17.1L tank",
+    "Twin radial front brakes"
+   ],
+   "cons": [
+    "194kg kerb with E-Clutch",
+    "Engine character modest",
+    "Fork non-adjustable"
+   ],
+   "ownership": "Large Honda dealer network; 8,000-mile service intervals.",
+   "reviews": [
+    {
+     "source": "Carole Nash",
+     "title": "Reviewed: Honda CBR500R",
+     "url": "https://www.carolenash.com/news/isle-of-man-tt-news/detail/reviewed-honda-cbr500r",
+     "summary": "2026 E-Clutch model praised for quality and premium feel for an A2 bike; service intervals 8,000 miles/12 months.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Honda UK CBR500R specifications",
+     "url": "https://www.honda.co.uk/motorcycles/range/super-sport/cbr500r/specifications.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Doble Motorcycles CBR500R E-Clutch",
+     "url": "https://www.doble.co.uk/new-bikes/supersports/cbr500r-e-clutch",
+     "kind": "dealer-uk"
+    }
+   ],
+   "image": {
+    "file": "images/honda-cbr500r.webp",
+    "source_page": "https://www.doble.co.uk/new-bikes/supersports/cbr500r-e-clutch",
+    "direct_url": "https://autocdn.co.uk/cdn-cgi/imagedelivery/JC4X6oe6GKVO4ZI4xd1Czg/d9fb3c8b-c387-4414-4f33-ca30d1cdea00/raw",
+    "credit": "Manufacturer press photo via Doble Motorcycles (UK Honda dealer)",
+    "alt": "Red, white and blue Honda CBR500R side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Non-E-Clutch version reported £6,799 and 191kg; E-Clutch version recorded. Separate CBR500R FOUR model also announced for UK at £6,999 and is not this record. Suspension travel not published on Honda UK page.",
+   "intended_use": "Road sports, A2",
+   "service_regime": "road",
+   "service_minor": "8,000 miles or 12 months",
+   "service_major": null,
+   "valve_check": "16,000 miles",
+   "piston_top_end": null,
+   "first_service": "600 miles",
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "yamaha-mt-03",
+   "role": "rival",
+   "brand": "Yamaha",
+   "model": "MT-03",
+   "variant": null,
+   "model_year": 2025,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Yamaha UK dealer catalogue lists 2025 MT-03 at £6,302 on the road Dec 2026; 2027 MT-03 also listed with price TBC",
+   "price_gbp": 6302,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A2",
+   "engine": "321cc liquid-cooled DOHC parallel twin",
+   "cc": 321,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 41.4,
+   "power_rpm": 10750,
+   "power_basis": "30.9kW (42PS) converted",
+   "torque_nm": 29.6,
+   "torque_rpm": 9000,
+   "torque_basis": "crank claimed",
+   "weight_kg": 168,
+   "weight_basis": "claimed-unspecified",
+   "frame": "Diamond tubular steel",
+   "front_suspension": "37mm inverted fork",
+   "rear_suspension": "Monoshock, preload adjustable",
+   "front_travel_mm": 130,
+   "rear_travel_mm": 125,
+   "suspension_adjustability": "rear preload only",
+   "brakes": "Single 298mm front disc, two-piston caliper; 220mm rear",
+   "wheels_tyres": "110/70-17 front, 140/70-17 rear",
+   "seat_mm": 780,
+   "ground_clearance_mm": 160,
+   "wheelbase_mm": 1380,
+   "fuel_litres": 14,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS"
+   ],
+   "equipment": [
+    "LCD dash with smartphone connectivity",
+    "LED lighting"
+   ],
+   "warranty": null,
+   "importer": "Yamaha Motor UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Small-capacity A2 naked with a revvy 321cc twin and low seat; light and agile but gives away power and torque to 450-500cc rivals.",
+   "pros": [
+    "168kg claimed weight",
+    "780mm seat",
+    "Agile handling"
+   ],
+   "cons": [
+    "41.4bhp, below A2 limit",
+    "Single front disc",
+    "Price close to larger A2 twins"
+   ],
+   "ownership": "Yamaha UK dealer network. UK service interval and warranty term not confirmed from UK sources checked, so left unpublished rather than inferred.",
+   "reviews": [
+    {
+     "source": "Bennetts BikeSocial",
+     "title": "Yamaha MT-03 (2020) review",
+     "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/yamaha/yamaha-mt03-2020-review",
+     "summary": "Manageable, vice-free engine with sharp handling and excellent agility; brakes and original tyres criticised.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Yamaha UK dealer catalogue 2025 MT-03",
+     "url": "https://yamaha-motor.uk.com/dual-yws-dealer/catalogue/motorcycles/category/hyper-naked/2025-mt-03/",
+     "kind": "dealer-uk"
+    }
+   ],
+   "image": {
+    "file": "images/yamaha-mt-03.webp",
+    "source_page": "https://yamaha-motor.uk.com/dual-yws-dealer/catalogue/motorcycles/category/hyper-naked/2025-mt-03/",
+    "direct_url": "https://images.medialinksonline.com/imagestream/8792232x800x600.jpg",
+    "credit": "Manufacturer press photo via Yamaha UK dealer catalogue",
+    "alt": "Grey Yamaha MT-03 with blue wheels, side profile on white background"
+   },
+   "confidence": "medium",
+   "notes": "Still sold new in UK as 2025 model at £6,302 OTR; 2027 model listed by UK dealers with price TBC, so priced 2025 bike recorded. Weight basis not stated in Yamaha UK dealer feed. Service intervals/warranty not published in UK sources checked.",
+   "intended_use": "Road naked, A2",
+   "service_regime": "road",
+   "service_minor": null,
+   "service_major": null,
+   "valve_check": null,
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "kawasaki-z500",
+   "role": "rival",
+   "brand": "Kawasaki",
+   "model": "Z500",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "naked",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "UK Kawasaki dealers list 2026 Z500 from £5,799 Dec 2026",
+   "price_gbp": 5799,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A2",
+   "engine": "451cc liquid-cooled DOHC parallel twin",
+   "cc": 451,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 44.8,
+   "power_rpm": 9000,
+   "power_basis": "33.4kW (45.4PS) converted",
+   "torque_nm": 42.6,
+   "torque_rpm": 6000,
+   "torque_basis": "crank claimed",
+   "weight_kg": 172,
+   "weight_basis": "kerb",
+   "frame": "Trellis, high-tensile steel",
+   "front_suspension": "41mm telescopic fork",
+   "rear_suspension": "Bottom-Link Uni-Trak gas shock",
+   "front_travel_mm": 120,
+   "rear_travel_mm": 130,
+   "suspension_adjustability": "rear preload only",
+   "brakes": "Single semi-floating 310mm front disc, dual-piston caliper; 220mm rear",
+   "wheels_tyres": "110/70-17 front, 150/60-17 rear",
+   "seat_mm": 785,
+   "ground_clearance_mm": 145,
+   "wheelbase_mm": 1375,
+   "fuel_litres": 14,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS"
+   ],
+   "equipment": [
+    "LCD dash with smartphone connectivity",
+    "LED lighting",
+    "assist and slipper clutch"
+   ],
+   "warranty": "6 years under Kawasaki UK scheme from Nov 2026 (standard 2 years unlimited mileage)",
+   "importer": "Kawasaki Motors UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "A2 naked with a torquey 451cc twin and low price; suspension and single front brake are basic.",
+   "pros": [
+    "42.6Nm torque",
+    "785mm seat",
+    "Keen UK price"
+   ],
+   "cons": [
+    "Soft, basic suspension",
+    "Single front disc",
+    "Cramped for taller riders"
+   ],
+   "ownership": "Kawasaki UK dealer network; 7,500-mile service intervals.",
+   "reviews": [
+    {
+     "source": "Bennetts BikeSocial",
+     "title": "Kawasaki Z500 (2024) review",
+     "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/kawasaki/z500-2024-review",
+     "summary": "Rated 3.5/5: attractive price, strong engine and build quality; soft suspension and braking performance criticised.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "2026 Z500 UK dealer catalogue",
+     "url": "https://corbykawasaki.co.uk/catalogue/kawasaki-road-motorcycles/category/supernaked/2026-z500/",
+     "kind": "dealer-uk"
+    },
+    {
+     "label": "Z500 service/warranty specification",
+     "url": "https://www.seastarsuperbikes.co.uk/kawasaki/models/super-naked/z500-2024/",
+     "kind": "dealer-uk"
+    }
+   ],
+   "image": {
+    "file": "images/kawasaki-z500.webp",
+    "source_page": "https://corbykawasaki.co.uk/catalogue/kawasaki-road-motorcycles/category/supernaked/2026-z500/",
+    "direct_url": "https://images.medialinksonline.com/imagestream/9212023x800x600.jpg",
+    "credit": "Manufacturer press photo via Corby Kawasaki (UK dealer); promotional badges cropped out",
+    "alt": "Green and black Kawasaki Z500 side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Weight conflict: 2026 Kawasaki UK dealer catalogue lists 172kg curb mass, used here; some reviews/dealer pages quote 167-168kg. Fork diameter quoted 37mm in one dealer feed, 41mm in Kawasaki specification summaries.",
+   "intended_use": "Road naked, A2",
+   "service_regime": "road",
+   "service_minor": "7,500 miles or 12 months",
+   "service_major": null,
+   "valve_check": "15,000 miles",
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "aprilia-rs-457",
+   "role": "rival",
+   "brand": "Aprilia",
+   "model": "RS 457",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "sports",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Aprilia UK lists RS 457 at £6,720 RRP; UK dealers in stock Dec 2026",
+   "price_gbp": 6720,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A2",
+   "engine": "457cc liquid-cooled DOHC parallel twin, 270-degree crank",
+   "cc": 457,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 46.9,
+   "power_rpm": 9400,
+   "power_basis": "35kW (47.6PS) converted",
+   "torque_nm": 43.5,
+   "torque_rpm": 6700,
+   "torque_basis": "crank claimed",
+   "weight_kg": 175,
+   "weight_basis": "wet",
+   "frame": "Dual-beam aluminium, engine as stressed member",
+   "front_suspension": "41mm upside-down fork",
+   "rear_suspension": "Monoshock",
+   "front_travel_mm": 120,
+   "rear_travel_mm": 130,
+   "suspension_adjustability": "preload front and rear",
+   "brakes": "Single 320mm floating front disc, ByBre radial four-piston caliper; 220mm rear",
+   "wheels_tyres": "110/70-17 front, 150/60-17 rear",
+   "seat_mm": 800,
+   "ground_clearance_mm": null,
+   "wheelbase_mm": 1350,
+   "fuel_litres": 13,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS with 2 maps",
+    "traction control",
+    "3 riding modes",
+    "ride-by-wire"
+   ],
+   "equipment": [
+    "5in TFT",
+    "LED lighting",
+    "braided brake hoses"
+   ],
+   "warranty": "2 years",
+   "importer": "Piaggio Group UK (Aprilia UK)",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "A2 sports bike built to the class power and power-to-weight limits, with aluminium frame and full electronics; pricier than Japanese A2 rivals.",
+   "pros": [
+    "175kg wet at full A2 power",
+    "Aluminium frame",
+    "Riding modes and traction control"
+   ],
+   "cons": [
+    "13L tank",
+    "Quickshifter optional",
+    "Service interval not published by Aprilia UK"
+   ],
+   "ownership": "Aprilia UK dealer network is smaller than Japanese brands; confirm service costs locally as interval not published in UK sources checked.",
+   "reviews": [
+    {
+     "source": "Bennetts BikeSocial",
+     "title": "Aprilia RS457 (2024) review",
+     "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/aprilia/2024-aprilia-rs457",
+     "summary": "Rated 5/5: maximises A2 power and power-to-weight limits with a proper sports chassis.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Aprilia UK RS 457",
+     "url": "https://www.aprilia.com/gb_EN/models/rs-457/rs-457-457-parallel-twin-4-stroke-2026/",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Aprilia RS 457 technical specification",
+     "url": "https://wlassets.aprilia.com/wlassets/aprilia/gb/tech_spec/2024/RS-457-Tech-Sheet-%281%29/original/RS%2B457%2BTech%2BSheet%2B%281%29.pdf?1712325101435=",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Appleyard Motorcycles RS 457",
+     "url": "https://www.appleyardmotorcycles.co.uk/model/2026-aprilia-rs-457-2162",
+     "kind": "dealer-uk"
+    }
+   ],
+   "image": {
+    "file": "images/aprilia-rs-457.webp",
+    "source_page": "https://www.appleyardmotorcycles.co.uk/model/2026-aprilia-rs-457-2162",
+    "direct_url": "https://bikes.motobank.co.uk/storage/aprilia/rs-457-2162/i/photo-2162-22242.jpg",
+    "credit": "Manufacturer press photo via Appleyard Motorcycles (UK Aprilia dealer)",
+    "alt": "Blue, red and black Aprilia RS 457 side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Dry weight quoted 159kg; 175kg wet (90% fuel, EU basis) used for comparability. GP Replica version £6,970 not recorded. Ground clearance and UK service interval not published in sources checked.",
+   "intended_use": "Road sports, A2",
+   "service_regime": "road",
+   "service_minor": null,
+   "service_major": null,
+   "valve_check": null,
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "triumph-scrambler-400-x",
+   "role": "rival",
+   "brand": "Triumph",
+   "model": "Scrambler 400 X",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "retro",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Triumph UK lists Scrambler 400 X from £5,895; dealers listing Dec 2026",
+   "price_gbp": 5895,
+   "price_basis": "rrp-unspecified",
+   "price_checked": "2026-12-26",
+   "licence": "A2",
+   "engine": "398cc liquid-cooled DOHC single",
+   "cc": 398,
+   "cylinders": 1,
+   "gears": 6,
+   "power_bhp": 39.4,
+   "power_rpm": 8000,
+   "power_basis": "40PS (29.4kW) converted",
+   "torque_nm": 37.5,
+   "torque_rpm": 6500,
+   "torque_basis": "crank claimed",
+   "weight_kg": 179,
+   "weight_basis": "wet",
+   "frame": "Hybrid spine/perimeter tubular steel",
+   "front_suspension": "43mm upside-down Big Piston fork",
+   "rear_suspension": "Gas monoshock with external reservoir",
+   "front_travel_mm": 150,
+   "rear_travel_mm": 150,
+   "suspension_adjustability": "rear preload only",
+   "brakes": "Single 320mm front disc, radial four-piston caliper; 230mm rear",
+   "wheels_tyres": "100/90-19 front, 140/80-17 rear",
+   "seat_mm": 835,
+   "ground_clearance_mm": 195,
+   "wheelbase_mm": 1418,
+   "fuel_litres": 13,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS",
+    "switchable traction control"
+   ],
+   "equipment": [
+    "Analogue speedometer with LCD",
+    "LED lighting",
+    "hand guards"
+   ],
+   "warranty": "2 years unlimited mileage",
+   "importer": "Triumph Motorcycles UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Retro scrambler single with 150mm travel and a 19in front wheel; quality feel and long service intervals, but seat is tall for the class.",
+   "pros": [
+    "10,000-mile service intervals",
+    "150mm suspension travel",
+    "179kg wet"
+   ],
+   "cons": [
+    "835mm seat height",
+    "39.4bhp, below A2 limit",
+    "13L tank"
+   ],
+   "ownership": "Triumph UK dealer network; 10,000-mile/12-month service intervals.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "Triumph Scrambler 400 X review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/triumph/scrambler-400-x/",
+     "summary": "Substance and style in the sub-400cc A2 class, with 10,000-mile service intervals.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Triumph UK Scrambler 400 X",
+     "url": "https://www.triumphmotorcycles.co.uk/motorcycles/classic/scrambler/scrambler-400-x",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Triumph Scrambler 400 X specification",
+     "url": "https://www.triumphmotorcycles.com/motorcycles/classic/scrambler-400-x/specification",
+     "kind": "official"
+    }
+   ],
+   "image": {
+    "file": "images/triumph-scrambler-400-x.webp",
+    "source_page": "https://www.triumphmotorcycles.co.uk/motorcycles/classic/scrambler/scrambler-400-x",
+    "direct_url": "https://media.triumphmotorcycles.co.uk/image/upload/t_triumph_portrait/c_limit,w_3840/f_auto/q_auto:eco/v1/OE_TH1_Scrambler%20400X_MY24_1825_JP_l6ol1x.jpg?_a=BAVMn6ID0",
+    "credit": "Manufacturer press photo via Triumph Motorcycles UK; cropped to landscape",
+    "alt": "Rider on a Triumph Scrambler 400 X on a road at sunset"
+   },
+   "confidence": "high",
+   "notes": "Price from £5,895 in Phantom Black; some colours £5,995. Scrambler 400 XC variant (£6,595, 186kg) not recorded.",
+   "intended_use": "Road retro/scrambler, A2",
+   "service_regime": "road",
+   "service_minor": "10,000 miles (16,000km) or 12 months",
+   "service_major": null,
+   "valve_check": null,
+   "piston_top_end": null,
+   "first_service": null,
+   "service_basis": "road-use schedule"
+  },
+  {
+   "id": "honda-cl500",
+   "role": "rival",
+   "brand": "Honda",
+   "model": "CL500",
+   "variant": null,
+   "model_year": 2026,
+   "origin": "Established rival",
+   "powertrain": "ice",
+   "category": "retro",
+   "uk_status": "on-sale",
+   "uk_status_evidence": "Honda UK lists CL500 at £5,699; dealers listing new bikes Dec 2026",
+   "price_gbp": 5699,
+   "price_basis": "on-road",
+   "price_checked": "2026-12-26",
+   "licence": "A2",
+   "engine": "471cc liquid-cooled DOHC parallel twin",
+   "cc": 471,
+   "cylinders": 2,
+   "gears": 6,
+   "power_bhp": 45.6,
+   "power_rpm": 8500,
+   "power_basis": "34kW converted",
+   "torque_nm": 43.3,
+   "torque_rpm": 6000,
+   "torque_basis": "crank claimed",
+   "weight_kg": 191,
+   "weight_basis": "kerb",
+   "frame": "Steel diamond",
+   "front_suspension": "41mm telescopic fork",
+   "rear_suspension": "Twin shocks",
+   "front_travel_mm": 150,
+   "rear_travel_mm": null,
+   "suspension_adjustability": "rear preload (5-step)",
+   "brakes": "Single 310mm floating front disc, two-piston caliper; 240mm rear",
+   "wheels_tyres": "110/80R19 front, 150/70R17 rear",
+   "seat_mm": 790,
+   "ground_clearance_mm": 155,
+   "wheelbase_mm": 1484,
+   "fuel_litres": 12,
+   "battery_kwh": null,
+   "range_text": null,
+   "charging_text": null,
+   "electronics": [
+    "ABS",
+    "Honda Selectable Torque Control",
+    "Emergency Stop Signal"
+   ],
+   "equipment": [
+    "LCD meter",
+    "LED lighting"
+   ],
+   "warranty": "2 years unlimited mileage, extendable to 6 years with authorised Honda servicing",
+   "importer": "Honda UK",
+   "rival_id": null,
+   "rival_rationale": null,
+   "analysis": "Street-scrambler version of Honda 471cc twin with 19in front wheel and high exhaust; easy-going road bike rather than an off-roader.",
+   "pros": [
+    "43.3Nm torque",
+    "790mm seat",
+    "Honda dealer network"
+   ],
+   "cons": [
+    "191kg kerb",
+    "12L tank",
+    "Single front disc"
+   ],
+   "ownership": "Large Honda dealer network; 8,000-mile service intervals for the 471cc family.",
+   "reviews": [
+    {
+     "source": "MCN",
+     "title": "Honda CL500 review",
+     "url": "https://www.motorcyclenews.com/bike-reviews/honda/cl500/",
+     "summary": "No-nonsense A2 scrambler with a user-friendly, frugal 471cc engine.",
+     "type": "first-ride"
+    }
+   ],
+   "sources": [
+    {
+     "label": "Honda UK CL500 specifications and price",
+     "url": "https://www.honda.co.uk/motorcycles/range/street/cl500/specifications-and-price.html",
+     "kind": "official-uk"
+    },
+    {
+     "label": "Lloyd Honda CL500",
+     "url": "https://www.lloydmotorgroup.com/NewBikes/Honda-Motorcycles/CL-500/CL500/163",
+     "kind": "dealer-uk"
+    }
+   ],
+   "image": {
+    "file": "images/honda-cl500.webp",
+    "source_page": "https://www.lloydmotorgroup.com/NewBikes/Honda-Motorcycles/CL-500/CL500/163",
+    "direct_url": "https://www.lloydmotorgroup.com/ImageLibrary/images/Honda%20Bikes/New%20Bikes/CL%20500/Honda-CL500-model-cards.png?mode=pad&upscale=true&width=1600&height=900",
+    "credit": "Manufacturer press photo via Lloyd Honda Bikes (UK dealer); transparency flattened on white",
+    "alt": "Blue Honda CL500 side profile on white background"
+   },
+   "confidence": "high",
+   "notes": "Honda UK quotes 34kW for CL500 (45.6bhp), below the 35kW of CB500 Hornet/CBR500R; some dealer copy incorrectly says 35kW. Rear suspension travel not published on Honda UK page. Finance examples reference 25YM at same £5,699 price.",
+   "intended_use": "Road retro/scrambler, A2",
+   "service_regime": "road",
+   "service_minor": "8,000 miles or 12 months",
+   "service_major": null,
+   "valve_check": "16,000 miles",
+   "piston_top_end": null,
+   "first_service": "600 miles",
+   "service_basis": "road-use schedule"
   }
  ]
 }

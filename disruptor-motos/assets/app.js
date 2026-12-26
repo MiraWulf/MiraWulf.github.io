@@ -24,7 +24,7 @@ const imgSrc=b=>b.image&&b.image.file?b.image.file:null;
 
 async function init(){
   try{
-    const r=await fetch("data/bikes.json?v=20261222a"); if(!r.ok)throw new Error(r.status);
+    const r=await fetch("data/bikes.json?v=20261226a"); if(!r.ok)throw new Error(r.status);
     const data=await r.json(); BIKES=data.bikes||data; byId=new Map(BIKES.map(b=>[b.id,b]));
     $("#dataStamp").textContent=`Data checked ${data.checked||"2026-12-19"}. ${BIKES.filter(b=>b.role==="disruptor").length} disruptors and ${BIKES.filter(b=>b.role==="rival").length} established rivals.`;
   }catch(e){ $("#grid").innerHTML=`<p class="empty">Catalogue data could not be loaded (${esc(e.message)}). Serve this folder over HTTP rather than opening the file directly.</p>`; return; }
@@ -118,10 +118,9 @@ function render(list){
   $$("[data-compare]").forEach(el=>el.addEventListener("click",()=>toggleCompare(el.dataset.compare)));
 }
 function bars(b,sc=scale,showPtw=false){
-  const row=(label,val,max,unit,cls)=>val==null?"":`<div class="bar-row"><span>${label}</span>
-    <div class="bar-track" role="img" aria-label="${label} ${fmt(val,val%1?1:0)} ${unit}, scaled against ${fmt(max)} ${unit}"><div class="bar-fill ${cls}" style="width:${Math.max(2,Math.min(100,val/max*100))}%"></div></div>
-    <span class="bar-val">${fmt(val,val%1?1:0)} ${unit}</span></div>`;
-  return `<div class="bars">${row("Power",b.power_bhp,sc.power,"bhp","power")}${row("Weight",b.weight_kg,sc.weight,"kg","weight")}${b.price_gbp==null?"":`<div class="bar-row"><span>Price</span><div class="bar-track" role="img" aria-label="Price £${fmt(b.price_gbp)}, scaled against £${fmt(sc.price)}"><div class="bar-fill price" style="width:${Math.max(2,Math.min(100,b.price_gbp/sc.price*100))}%"></div></div><span class="bar-val">£${fmt(b.price_gbp)}</span></div>`}${showPtw?row("Bhp/t",ptw(b),sc.ptw,"","ptw"):""}</div>`;
+  const row=(label,val,max,unit,cls,display)=>val==null?"":`<div class="bar-row"><span>${label}</span>
+    <div class="bar-track" role="img" aria-label="${label} ${display||fmt(val,val%1?1:0)+" "+unit}, scaled against ${fmt(max)} ${unit}"><div class="bar-fill ${cls}" style="width:${Math.max(2,Math.min(100,val/max*100))}%"></div><span class="bar-val">${display||fmt(val,val%1?1:0)+" "+unit}</span></div></div>`;
+  return `<div class="bars">${row("Power",b.power_bhp,sc.power,"bhp","power")}${row("Weight",b.weight_kg,sc.weight,"kg","weight")}${b.price_gbp==null?"":row("Price",b.price_gbp,sc.price,"£","price","£"+fmt(b.price_gbp))}${showPtw?row("Bhp/t",ptw(b),sc.ptw,"","ptw"):""}</div>`;
 }
 function card(b){
   const rival=byId.get(b.rival_id),src=imgSrc(b);
@@ -131,11 +130,6 @@ function card(b){
     <div class="card-body">
       <h3><small>${esc(b.brand)} · ${esc(STATUS[b.uk_status]||"")}</small>${esc(b.model)}${b.variant?" "+esc(b.variant):""}</h3>
       <div class="price">${money(b.price_gbp)} <small>${esc(priceBasis(b))}</small></div>
-      <div class="specrow">
-        <div><b>${fmt(b.power_bhp,b.power_bhp%1?1:0)}</b><span>bhp</span></div>
-        <div><b>${fmt(b.torque_nm,b.torque_nm%1?1:0)}</b><span>Nm${b.torque_basis&&/rear/.test(b.torque_basis)?" rear":""}</span></div>
-        <div><b>${fmt(b.weight_kg)}</b><span>kg ${esc(WEIGHT_SHORT[b.weight_basis]||b.weight_basis||"")}</span></div>
-      </div>
       ${bars(b)}
       ${b.analysis?`<p class="card-desc">${esc(b.analysis)}</p>`:""}
       <div class="card-actions">
@@ -240,8 +234,6 @@ function openCompare(){
 }
 function renderHero(){
   const dis=BIKES.filter(b=>b.role==="disruptor");
-  const stats=[[dis.length,"disruptors"],[BIKES.filter(b=>b.role==="rival").length,"established rivals"]];
-  $("#heroStats").innerHTML=stats.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
   const hero=dis.find(b=>/zxmoto/i.test(b.brand)&&imgSrc(b))||dis.find(b=>imgSrc(b));
   if(hero)$("#heroFig").innerHTML=`<img src="${esc(imgSrc(hero))}" alt="${esc(hero.image.alt||name(hero))}">
     <figcaption>${esc(name(hero))}<small>${money(hero.price_gbp)} · ${fmt(hero.power_bhp)} bhp · ${fmt(hero.weight_kg)} kg — photo: ${esc(hero.image.credit||"manufacturer press photo")}</small></figcaption>`;
