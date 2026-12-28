@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystery of Arbour Castle — MiraWulf</title>
+<meta name="description" content="A dark choose-your-own-adventure. You wake chained in a modern castle dungeon with no memory. Twelve endings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--panel:#0d1524;--panel2:#101b2e;--line:#22334f;--text:#eef3fb;--muted:#a7b6cc;--dim:#7286a3;--amber:#f0a832;--amber2:#ffc95e;--red:#e06e5e;--green:#5ee06e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 560px at 85% -10%,#16283f 0,transparent 60%),radial-gradient(800px 480px at -10% 25%,#101d31 0,transparent 55%),var(--bg);color:var(--text);font-family:Outfit,system-ui,sans-serif;line-height:1.55;min-height:100svh}
+a{color:var(--amber2)}button{font:inherit;cursor:pointer}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);background:rgba(7,11,20,.88);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.brand{display:inline-flex;gap:10px;align-items:center;color:var(--text);text-decoration:none;font-weight:600;font-size:1.15rem}
+.brand .wolf{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:linear-gradient(150deg,#1b2c47,#0a111f);display:grid;place-items:center;color:var(--amber2);font-size:19px}
+.endings-count{color:var(--dim);font-size:.9rem;font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,5vw,48px) 18px 70px}
+.eyebrow{text-transform:uppercase;letter-spacing:.2em;color:var(--amber);font-weight:700;font-size:.78rem;margin:0}
+h1{font-size:clamp(2.4rem,9vw,4.2rem);line-height:1.02;margin:.15em 0 .1em;font-weight:600;letter-spacing:-.015em}
+h1 span{color:var(--amber)}
+.lede{color:var(--muted);max-width:36em}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:.88rem;color:var(--muted)}
+.chip b{color:var(--text);font-family:"IBM Plex Mono",monospace}
+.chip.item{border-color:rgba(240,168,50,.55);color:var(--amber2)}
+.scene{background:linear-gradient(170deg,rgba(16,27,46,.96),rgba(13,21,36,.96));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.scene h2{margin:0 0 14px;font-size:1.5rem;color:var(--amber2);font-weight:600}
+.scene p{font-family:Newsreader,Georgia,serif;font-size:1.22rem;line-height:1.65;margin:0 0 1em;color:#e6edf7}
+.scene p.thought{font-style:italic;color:var(--muted)}
+.scene p.tape{font-family:"IBM Plex Mono",monospace;font-size:1rem;color:var(--amber2);border-left:3px solid var(--amber);padding-left:14px}
+.choices{display:grid;gap:10px;margin-top:22px}
+.choice{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:14px 16px;font-weight:600;min-height:52px}
+.choice:hover,.choice:focus-visible{border-color:var(--amber);outline:none}
+.choice small{display:block;color:var(--dim);font-weight:500;margin-top:2px}
+.choice.locked{opacity:.55;cursor:not-allowed}
+.fade{animation:fade .45s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.primary{background:linear-gradient(160deg,var(--amber2),var(--amber));color:#23160a;border-color:transparent}
+.ending-badge{display:inline-block;border:1px solid var(--amber);color:var(--amber2);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.gallery div{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel);color:var(--dim);font-size:.92rem}
+.gallery div.found{color:var(--text);border-color:rgba(240,168,50,.6)}
+.gallery b{display:block;color:var(--amber2);font-family:"IBM Plex Mono",monospace}
+footer{color:var(--dim);text-align:center;padding:0 18px 40px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../"><span class="wolf" aria-hidden="true">🐺</span>MiraWulf</a>
+  <span class="endings-count" id="endingsCount"></span>
+</header>
+<main class="wrap">
+  <p class="eyebrow">A choose-your-own-adventure</p>
+  <h1>Mystery of<br><span>Arbour Castle</span></h1>
+  <p class="lede">You wake chained in a castle dungeon with no memory of who you are. The castle is modern, abandoned, and — judging by the camera in the corner — not entirely empty. Twelve endings. Some of them are even escapes.</p>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <article class="scene" id="scene" aria-live="polite"></article>
+  <div class="controls">
+    <button class="btn" id="restart" type="button">Restart story</button>
+    <button class="btn" id="galleryBtn" type="button">Endings gallery</button>
+  </div>
+  <section id="gallery" hidden></section>
+</main>
+<footer>Progress and discovered endings are saved in your browser. No choices are timed. Some are merely unwise.</footer>
+<script>
+"use strict";
+const ITEMS={nail:"Bent nail",photo:"Torn photograph",matchbook:"Matchbook",spoon:"Steel spoon",keycard:"Keycard",torch:"Torch",tape:"Tape recorder",brasskey:"Brass key",salt:"Bag of salt",notebook:"Case notebook",evidence:"Evidence drive",ironkey:"Iron gate key"};
+const ENDINGS={
+ dawn:"The Dawn Road",tape:"The Tape Survives",caretaker:"The New Caretaker",hollow:"The Hollow Wears You",
+ subject:"Subject Nine",moat:"The Moat",fire:"What the Fire Kept",bargain:"Silas's Bargain",
+ broadcast:"Live from Arbour",ada:"Ada, Found",emptychair:"The Empty Chair",office:"The Office, Again"};
+const SCENES={
+start:{title:"Cell 9",text:[
+"You wake on a concrete floor with your wrists chained to a radiator pipe and a taste in your mouth like a battery. The cell is old stone and new wiring: a camera blinks red in the corner, a strip light hums, and somewhere above you a building is settling into its bones.",
+"You don't know your name. That's the first problem. The second is that someone has taken your shoes, your phone and — judging by the neat row of empty pockets turned inside out — anything that might have helped with the first problem.",
+"On the floor, just out of reach, a small tape recorder is playing. A voice you almost recognise is saying your name. You can't quite catch it. The tape clicks, rewinds itself, and starts again."],
+choices:[
+ {t:"Examine the chains",to:"chains"},
+ {t:"Search your pockets and the straw",to:"straw"},
+ {t:"Shout for whoever is watching the camera",to:"shout"},
+ {t:"Stay still and listen",to:"listen"}]},
+
+chains:{title:"The chains",text:[
+"Padlock, not handcuffs. Old, heavy, and — this is the interesting part — the shackle is scratched bright around the keyhole, as if someone has been at it before you. Repeatedly. Over a long time.",
+"Either the previous tenant had the same idea, or the lock is weaker than it looks. Or both. Both would be nice."],
+choices:[
+ {t:"Try to slip one hand free",to:"slip"},
+ {t:"Search the straw for something thin",to:"straw"},
+ {t:"Call out to the camera",to:"shout"},{t:"Give up. Let them adjust whatever they like",to:"end_subject"}]},
+
+straw:{title:"Straw and pockets",text:[
+"The straw is mostly straw, which feels like a missed opportunity on the castle's part, until your fingers close on a bent nail and a matchbook from a hotel you don't remember staying in. In your back pocket, folded small: a torn photograph. A young woman laughing outside a railway station. The other half of the photo — the half with you in it, presumably — is gone.",
+"On the back, in handwriting that might be yours: <i>ADA. FIND HER FIRST. ASK QUESTIONS LATER.</i>"],
+choices:[
+ {t:"Take the nail, matchbook and photograph",to:"armed",give:["nail","matchbook","photo"],clue:"Ada — find her first"},
+ {t:"Leave them. This feels planted",to:"planted"}]},
+
+planted:{title:"Planted",text:[
+"Planted or not, the photograph is the only sentence anyone has left you, and it is written like an instruction to a man who expected to forget. You take the nail anyway. Paranoia is a luxury; a bent nail is a tool."],
+choices:[{t:"Work on the padlock",to:"pick",give:["nail"]},{t:"Call out to the camera",to:"shout",give:["nail"]}]},
+
+armed:{title:"Tools of the trade",text:[
+"Ada. The name does nothing, which is somehow worse than if it hurt. You file it away the way you suspect you file everything: carefully, and with the strong sense that someone will test you on it later."],
+choices:[
+ {t:"Work on the padlock with the nail",to:"pick"},
+ {t:"Try to slip one hand free first",to:"slip"},
+ {t:"Call out to the camera",to:"shout"}]},
+
+listen:{title:"Listening",text:[
+"You count drips. You count the camera's blink. Under both, very faint, a woman is humming somewhere through the wall — a tune with no words, stopping and starting like she's listening back.",
+"Then, closer: keys. A trolley. The particular squeak of a wheel that has been meaning to get fixed for years."],
+choices:[
+ {t:"Call through the wall to the humming woman",to:"neighbour"},
+ {t:"Wait for the trolley",to:"trolley"},
+ {t:"Search the straw while you still can",to:"straw"}]},
+
+neighbour:{title:"Through the wall",text:[
+"\"You're awake, then,\" the wall says. A woman's voice, young, amused in the way people get when amusement is the only available furniture. \"I'm Wren. You're the new one. They always chain the new ones. It's not personal. It's sort of the opposite of personal.\"",
+"\"Who are they?\" you ask. \"And who am I?\"",
+"\"Two questions,\" Wren says. \"That's greedy. The man with the trolley will be here in a minute. He leaves the spoon. Take the spoon.\""],
+choices:[
+ {t:"\"Why the spoon?\"",to:"spoonwhy",set:["metWren"]},
+ {t:"\"Do you know my name?\"",to:"wrenname",set:["metWren"]},
+ {t:"Wait for the trolley",to:"trolley",set:["metWren"]}]},
+
+spoonwhy:{title:"Why the spoon",text:[
+"\"Because the soup is terrible and the spoon is steel,\" Wren says. \"Everything here has two uses. That's the whole design. Even you.\" She says it lightly, which makes it worse."],
+choices:[{t:"Wait for the trolley",to:"trolley"}]},
+
+wrenname:{title:"Your name",text:[
+"A pause long enough to be an answer. \"Names are currency here,\" Wren says at last. \"Spend yours carefully. Mine's Wren because I chose it. Chosen names don't count. Remember that, when they ask.\""],
+choices:[{t:"Wait for the trolley",to:"trolley",clue:"Chosen names don't count"}]},
+
+trolley:{title:"The trolley",text:[
+"The hatch at the bottom of the door clangs open. A tray slides in: grey soup, bread with ambitions, and a steel spoon. No face, no voice. Just a hand with a wedding ring and a burn scar, withdrawing quickly, like feeding something at a zoo.",
+"The hatch clangs shut. The spoon, you notice, is heavier than it needs to be."],
+choices:[
+ {t:"Take the spoon and work on the lock",to:"pickspoon",give:["spoon"]},
+ {t:"Eat. You need the strength",to:"eat",give:["spoon"]},
+ {t:"Shout after the hand",to:"shout",give:["spoon"]}]},
+
+eat:{title:"Soup",text:[
+"It tastes of tin and thyme and institutional despair, but your hands stop shaking, which counts as a review. Halfway through, a memory surfaces without context: a motorway service station, rain, a woman across a table saying <i>you're the only one who believed me</i>. Then it's gone, and the soup is just soup."],
+choices:[{t:"Work on the padlock",to:"pickspoon",nerve:1,clue:"A woman: 'You're the only one who believed me'"}]},
+
+pick:{title:"The padlock",text:[
+"The nail goes in. The lock, insulted, takes its time. You think about whoever scratched this shackle bright before you, and whether they got out, and whether getting out is the same as leaving.",
+"Something inside the padlock gives with a sound like a knuckle cracking."],
+choices:[{t:"Open it",to:"free"}]},
+
+pickspoon:{title:"The padlock",text:[
+"The spoon handle is exactly the wrong shape, which in lock-picking terms is apparently close enough. Two minutes of swearing under your breath and the padlock opens like it was only ever a suggestion."],
+choices:[{t:"Stand up, slowly",to:"free"}]},
+
+slip:{title:"The hard way",text:[
+"You fold your thumb the way thumbs are not meant to fold and pull. Skin loses. The chain wins, then — abruptly, obscenely — your hand is through, bleeding and free, and the other follows because by then you're committed and furious.",
+"It hurts enough to be clarifying. Whoever you are, you're stubborn. That's data."],
+choices:[{t:"Stand up, bleeding and pleased with yourself",to:"free",health:-1,set:["injured"]}]},
+
+shout:{title:"The intercom",text:[
+"\"Hello?\" you call. \"I'd like to speak to whoever's in charge of the medieval portion of this evening.\"",
+"The camera blinks. Then a speaker crackles in the corner, and a man's voice arrives, warm as a hotel concierge: \"There he is. Sorry about the chains. Health and safety. I'm Silas. We're going to get you out of there — I just need you calm, and I need you to trust me.\"",
+"He says <i>trust me</i> the way other people say <i>mind the step</i>."],
+choices:[
+ {t:"\"Who am I, Silas?\"",to:"silaswho",set:["metSilas"]},
+ {t:"\"Then open the door.\"",to:"silasdoor",set:["metSilas"]},
+ {t:"Say nothing. Let him fill the silence",to:"silassilence",set:["metSilas"]}]},
+
+silaswho:{title:"Who am I",text:[
+"\"A guest,\" Silas says smoothly. \"A valued one. You came to Arbour Castle for help, and help is what you're getting. The memory thing is temporary. Mostly. The important thing is you don't go wandering — the east wing is structurally unsound, and the staff get nervous.\"",
+"Every sentence is reasonable. The sum of them is not."],
+choices:[
+ {t:"\"What kind of help involves chains?\"",to:"silashelp"},
+ {t:"Pretend to believe him",to:"silaspretend"}]},
+
+silasdoor:{title:"Open the door",text:[
+"\"In good time,\" Silas says. \"There's a process. There's always a process; it's what separates us from the animals. Rest. Eat. Someone will come.\"",
+"The speaker clicks off. Someone, you reflect, is doing a lot of work in that sentence."],
+choices:[
+ {t:"Search the straw",to:"straw"},
+ {t:"Wait, and watch the hatch",to:"trolley"},
+ {t:"Work on the chains",to:"chains"}]},
+
+silassilence:{title:"Silence",text:[
+"You say nothing for a full minute. Silas lasts eleven seconds. \"You're a listener,\" he says, with what sounds like genuine respect. \"Most people beg, or threaten. The last man sang. We had to move him.\" A pause. \"Don't go to the east wing. That's my one piece of free advice.\"",
+"Interesting. A man who warns you off a place has just told you where the interesting thing is. Or wants you to think so."],
+choices:[
+ {t:"Search the straw",to:"straw",clue:"Silas: don't go to the east wing"},
+ {t:"Wait for the trolley",to:"trolley",clue:"Silas: don't go to the east wing"}]},
+
+silashelp:{title:"Help",text:[
+"\"The kind you asked for,\" Silas says, and for the first time he sounds almost sincere, which is the most frightening thing yet. \"You signed forms. Everyone signs forms.\" The speaker clicks off before you can ask to see them."],
+choices:[{t:"Search the straw",to:"straw"},{t:"Wait for the trolley",to:"trolley"}]},
+
+silaspretend:{title:"Pretending",text:[
+"\"Okay,\" you say. \"I trust you.\" You can hear him smile. \"Good man. Rest now.\"",
+"The camera's red light stays on a moment longer than before, like it's deciding something."],
+choices:[{t:"Search the straw, quietly",to:"straw",set:["silasTrusts"]},{t:"Wait for the trolley",to:"trolley",set:["silasTrusts"]}]},
+
+free:{title:"Free",text:[
+"You stand. The cell door is steel, modern, and locked from the outside, but the hinges are on your side — a design flaw, or a test. The tape recorder on the floor has stopped rewinding. Now it's just playing, very quietly, a recording of this room: drips, chains, your own breathing from an hour ago.",
+"You pick it up. On the back, a label in your handwriting: <i>IF FOUND, KEEP RECORDING.</i>"],
+choices:[
+ {t:"Take the recorder and attack the hinges",to:"hinges",give:["tape"]},
+ {t:"Knock on the wall for Wren",to:"wrenfree",give:["tape"]},
+ {t:"Bang on the door and demand Silas",to:"bangdoor",give:["tape"]}]},
+
+hinges:{title:"Hinges",text:[
+"Four screws, one bent nail, and a vocabulary your mother would not approve of. The door comes off its hinges and leans, sighing, against the wall. Beyond it: a corridor of cells, strip lights, and a smell of bleach over old stone."],
+choices:[{t:"Step into the corridor",to:"corridor"}]},
+
+wrenfree:{title:"Wren, again",text:[
+"\"Out already?\" Wren says through the wall. \"Fast. The last one took a week. He sang.\" A pause. \"My door's the third one. The gaoler keeps a keycard in his room at the end. Or —\" you can hear her shrug \"— you could just leave me. People do. It's sort of the theme here.\""],
+choices:[
+ {t:"\"I'm getting you out.\"",to:"corridor",set:["promisedWren"]},
+ {t:"Say nothing, and go",to:"corridor"}]},
+
+bangdoor:{title:"Banging",text:[
+"You bang until your palm stings. The speaker crackles. \"That,\" Silas says mildly, \"is exactly the kind of thing that delays the process.\"",
+"But under his voice you hear something else: a door, somewhere, being unlocked in a hurry. Boots. Coming this way."],
+choices:[
+ {t:"Hide behind the door",to:"ambush"},
+ {t:"Stand in the middle of the cell and wait",to:"orderly"}]},
+
+ambush:{title:"Behind the door",text:[
+"The door opens. A man in a grey uniform steps in with a tray and a taser, in that order of confidence. You swing the tape recorder. It connects. He sits down very suddenly, like a man remembering an appointment with the floor.",
+"On his belt: a keycard. In his pocket: a phone with no signal and a lock screen photo of two kids and a dog. You take the keycard and leave the phone. Some lines hold."],
+choices:[{t:"Into the corridor",to:"corridor",give:["keycard"],set:["hurtOrderly"]}]},
+
+orderly:{title:"The orderly",text:[
+"The door opens on a man in a grey uniform holding a taser and an expression of profound professional disappointment. \"You're supposed to be chained,\" he says.",
+"\"And you're supposed to knock,\" you say, and the taser makes its opinion known. The world goes white, then black, then — eventually — grey soup coloured.",
+"You wake chained again. But the nail is still in your shoe, where you put it. Some part of you plans ahead. Good to know."],
+choices:[{t:"Start again, wiser",to:"chains",health:-1,give:["nail"]}]},
+
+corridor:{title:"The cell block",text:[
+"Twelve cells. Most doors stand open on empty rooms: a mattress, a bucket, a name scratched into the paint at sitting height. The names are all different. The handwriting, you notice with a slow chill, is all the same.",
+"At the end of the corridor: a gaoler's room with a kettle and a wall of monitors, and a stairwell going up toward daylight that isn't daylight, just better lighting."],
+choices:[
+ {t:"Read the names scratched in the cells",to:"names"},
+ {t:"Search the gaoler's room",to:"gaoler"},
+ {t:"Go to the third door — Wren's cell",to:"wrencell"},
+ {t:"Take the stairs up",to:"stairs"}]},
+
+names:{title:"Names",text:[
+"MARGARET. TOMAS. E. VANE. JUNE. ADA. The same hand, the same careful capitals, cell after cell, like a register kept by someone who didn't trust paper. Or memory.",
+"E. VANE. Your hand stops on that one before your mind catches up. The body remembers what the mind has mislaid. It's a start. It's also, somehow, an accusation."],
+choices:[
+ {t:"Search the gaoler's room",to:"gaoler",clue:"E. VANE, scratched in a cell"},
+ {t:"Go to Wren's cell",to:"wrencell",clue:"E. VANE, scratched in a cell"}]},
+
+gaoler:{title:"The gaoler's room",text:[
+"A kettle, a camp bed, a wall of monitors showing empty cells and one occupied corridor — yours. A logbook lies open. The last entry, in the same careful capitals: <i>SUBJECT 9 AWAKE. MEMORY INTACT: NO. SILAS INFORMED.</i>",
+"Subject 9. You count the cells again in your head. Twelve doors. Nine subjects. The arithmetic has a smell to it.",
+"In the drawer: a keycard, a torch, and a packet of biscuits you take on principle."],
+choices:[
+ {t:"Take the keycard and torch",to:"corridor2",give:["keycard","torch"],clue:"You are Subject 9"},
+ {t:"Read more of the logbook",to:"logbook"}]},
+
+logbook:{title:"The logbook",text:[
+"Months of entries. Admissions, sessions, 'outcomes'. The word <i>outcome</i> does a lot of quiet work. One line is underlined twice: <i>DO NOT LET SUBJECT 9 REACH THE ARCHIVE. HE ASKS THE WRONG QUESTIONS.</i>",
+"You feel a small, unprofessional glow of pride. Whoever you are, you're a nuisance. That may be the most useful thing you know about yourself."],
+choices:[{t:"Take the keycard and torch, and go",to:"corridor2",give:["keycard","torch"],clue:"The archive holds answers"}]},
+
+wrencell:{title:"The third door",text:[
+"Wren's cell has a steel door with a hatch and no handle on your side either. Through the hatch: a young woman with cropped hair and the calm of a lighthouse keeper, sitting cross-legged on her mattress like the cell is a bedsit she's chosen.",
+"\"You came,\" she says. \"Most don't. The door needs the gaoler's keycard, or a riddle answered. I don't make the rules. Actually —\" a flicker of something \"— maybe I do.\""],
+choices:[
+ {t:"\"Tell me the riddle.\"",to:"riddle"},
+ {t:"Use the keycard",to:"wrenout",needItem:"keycard"},
+ {t:"\"I'll find the keycard first.\"",to:"corridor"}]},
+
+riddle:{title:"Wren's riddle",text:[
+"\"Fine,\" Wren says. \"Answer right, and I'll tell you how this place works. Answer wrong, and I'll tell you anyway, but I'll be disappointed, and you'll feel it.\"",
+"\"<i>I am taken from you while you sleep, I am spent by strangers in your name, the more of me they hold, the less of you remains. What am I?</i>\""],
+choices:[
+ {t:"\"My memory.\"",to:"riddleRight"},
+ {t:"\"My name.\"",to:"riddleName"},
+ {t:"\"My money.\"",to:"riddleWrong"},
+ {t:"\"My time.\"",to:"riddleWrong"}]},
+
+riddleRight:{title:"Correct",text:[
+"\"Memory,\" Wren agrees. \"Though name was close. Here, they're nearly the same currency.\" She leans closer to the hatch. \"Listen. The Arbour Trust runs 'retreats' for people who want to forget things. Grief. Guilt. Whatever. And something in this castle — the Hollow, the staff call it — eats what's surrendered. Only it doesn't stop at what you offer. It never stops.\"",
+"\"And me?\" you ask. \"You,\" she says, \"came here asking questions. That's the one appetite they can't feed.\""],
+choices:[{t:"\"How do I open your door?\"",to:"wrenhow",clue:"The Hollow eats surrendered memories",nerve:1}]},
+
+riddleName:{title:"Close",text:[
+"\"Name,\" Wren says slowly. \"Hmm. Here, that's nearly the same answer. Names are how the Hollow holds you. It's why I chose mine.\" She studies you through the hatch. \"You think like someone who's done this before. Have you?\"",
+"\"I don't remember,\" you say. \"Yes,\" she says. \"That's rather the point of the place.\""],
+choices:[{t:"\"How do I open your door?\"",to:"wrenhow",clue:"Names are how the Hollow holds you"}]},
+
+riddleWrong:{title:"Wrong",text:[
+"\"No,\" Wren says, with the gentle finality of a teacher who has seen this exact wrong answer before. \"But you'll learn. Everyone here learns what was taken from them. That's the curriculum.\"",
+"She tells you anyway, because — she says — disappointment is not a teaching method. The Arbour Trust sells forgetting. Something in the castle collects."],
+choices:[{t:"\"How do I open your door?\"",to:"wrenhow",clue:"The Arbour Trust sells forgetting",nerve:-1}]},
+
+wrenhow:{title:"The door",text:[
+"\"Keycard from the gaoler's room,\" Wren says. \"Or the service hatch behind the kitchen, if you're feeling athletic. Or—\" she nods upward \"—you go up, you find the archive, you learn who you are, and you come back for me with a plan. That's my favourite. Nobody's tried it yet.\""],
+choices:[
+ {t:"Get the keycard from the gaoler's room",to:"gaoler"},
+ {t:"Go up and find the archive first",to:"stairs",set:["wrenWaits"]},
+ {t:"Use the keycard you already have",to:"wrenout",needItem:"keycard"}]},
+
+wrenout:{title:"Wren, out",text:[
+"The keycard beeps. The door sighs. Wren steps out, stretches like a cat, and looks at you with an expression you can't read. \"Ellis,\" she says, testing it. Then, quickly: \"Sorry. You look like an Ellis.\"",
+"\"Do I?\" \"Everyone looks like someone,\" she says, and walks past you toward the stairs, barefoot and entirely unafraid."],
+choices:[{t:"Follow her up",to:"stairs",set:["wrenFree"],clue:"She called you Ellis"}]},
+
+corridor2:{title:"The cell block",text:[
+"Keycard in pocket, torch in hand. The monitors show your corridor from an angle that makes you look like a suspect in your own escape. Wren's door is the third one. The stairs go up."],
+choices:[
+ {t:"Free Wren",to:"wrencell"},
+ {t:"Take the stairs up",to:"stairs"}]},
+
+stairs:{title:"Up",text:[
+"The stairs climb past a fire door with a keycard reader, past a landing where someone has left a mop in a bucket of black water, and up into the castle proper: wood panelling, portraits with their faces turned to the wall, and the smell of polish over damp.",
+"Whatever Arbour Castle was, it has been carefully maintained as a place where nothing is supposed to happen. Which is, in your experience — experience you can't remember having — exactly where things happen."],
+choices:[{t:"Into the great hall",to:"hall"}]},
+hall:{title:"The great hall",text:[
+"A long table set for twelve, none of whom are coming. A fireplace big enough to park in. Doors: kitchen, chapel, a library that the logbook called the archive, and a dormitory corridor. At the far end, a staircase rises to a tower door with a brass lock, and a service lift descends to somewhere Silas would prefer you not to think about.",
+"On the table, a place card at the head seat. It reads, in careful capitals: <i>SUBJECT 9</i>."],
+choices:[
+ {t:"The archive",to:"archive"},
+ {t:"The kitchen",to:"kitchen"},
+ {t:"The chapel",to:"chapel"},
+ {t:"The dormitory corridor",to:"dorm"},
+ {t:"The east wing — the place Silas warned you off",to:"eastwing"},
+ {t:"The tower door",to:"towerdoor"}]},
+
+archive:{title:"The archive",text:[
+"Not a library. A records room dressed as one: shelves of box files, each labelled with a name and a date, and a desk with a computer that wants a password and a drawer that doesn't.",
+"In the drawer: a case notebook, water-damaged, in your handwriting. <i>ELLIS VANE — INVESTIGATIONS.</i> Underlined. Then: <i>Client: June Mercer. Daughter Ada, 19, missing since the Arbour 'retreat'. Police: no. Trust: lawyered. Going in as a guest. If I don't come out, the tape is the evidence.</i>",
+"Ellis Vane. Private detective. The name fits like a coat you left somewhere. Ada Mercer. Nineteen. The photograph in your pocket suddenly weighs more."],
+choices:[
+ {t:"Take the notebook and search for Ada's file",to:"adafile",give:["notebook"],clue:"You are Ellis Vane, private detective",set:["identity"]},
+ {t:"Search for your own file first",to:"ownfile",give:["notebook"],clue:"You are Ellis Vane, private detective",set:["identity"]}]},
+
+adafile:{title:"Ada's file",text:[
+"ADA MERCER. Admitted voluntarily, the file says, for 'grief processing'. Her brother died in a car she was driving; the Trust promised her the memory could be 'set down'. Session notes, then a gap, then a single line: <i>SUBJECT 8 — INTEGRATED. NOW ANSWERS TO WREN.</i>",
+"You sit down on the archive floor. Wren. The humming through the wall. The chosen name that doesn't count. Ada chose a name to hide inside, and it worked so well she may have forgotten there's a door.",
+"Find her first, your own handwriting said. Ask questions later."],
+choices:[
+ {t:"Take the evidence drive from the desk",to:"hall2",give:["evidence"],clue:"Wren is Ada Mercer",set:["adaTruth"]},
+ {t:"Go and find Wren now",to:"findwren",clue:"Wren is Ada Mercer",set:["adaTruth"]}]},
+
+ownfile:{title:"Your file",text:[
+"ELLIS VANE. Not a subject — a problem. <i>Entered as guest under false pretences. Asked about Subject 8. Asked about the Hollow by name. Memory 'adjusted' pending review.</i> Someone has added, in pencil: <i>He knew. How did he know?</i>",
+"You don't remember knowing. But some earlier version of you walked into this castle with a tape recorder and a plan, and the least you can do is finish his shift."],
+choices:[
+ {t:"Search for Ada's file",to:"adafile"},
+ {t:"Take the evidence drive and go",to:"hall2",give:["evidence"]}]},
+
+findwren:{title:"Finding Wren",text:[
+"She is where you left her, or where she chose to be, which in this castle may be the same thing. You show her the photograph: a young woman laughing outside a station.",
+"Wren looks at it for a long time. \"She looks happy,\" she says at last, like it's a rumour about a stranger. \"Ada,\" you say. \"Your mother sent me. June. She never stopped.\" Something in her face moves, the way ice moves in spring — slowly, and then all at once."],
+choices:[
+ {t:"\"Come with me. We're leaving.\"",to:"hall2",set:["adaAwake","wrenFree"],nerve:1},
+ {t:"Give her time. Explore the castle first",to:"hall2",set:["adaAwake"]}]},
+
+kitchen:{title:"The kitchen",text:[
+"Industrial steel, a walk-in freezer humming to itself, and a rota on the wall with names crossed out in red until only one remains: <i>SILAS — ALL SHIFTS</i>. On the counter, a bag of cooking salt, a knife block with one knife missing, and a dumbwaiter that goes up to the tower and down to somewhere unlabelled.",
+"A note on the fridge, in careful capitals: <i>DO NOT FEED THE HOLLOW AFTER MIDNIGHT. IT ASKS NICELY. THAT IS THE TRICK.</i>"],
+choices:[
+ {t:"Take the salt. Old rules are old for a reason",to:"hall2",give:["salt"]},
+ {t:"Ride the dumbwaiter up to the tower",to:"dumbwaiter"},
+ {t:"Open the freezer",to:"freezer"},
+ {t:"Back to the hall",to:"hall"}]},
+
+freezer:{title:"The freezer",text:[
+"Inside: labelled trays, each with a name and a date, none of them food. You close it again with the particular care of a man deciding which memories he can afford. Some doors are just doors. This one is a filing system.",
+"Your breath fogs. In the fog, briefly, a shape that might be a face. You leave. Quickly, and with dignity, in that order of priority."],
+choices:[{t:"Back to the hall",to:"hall2",nerve:-1,clue:"The freezer is a filing system"}]},
+
+dumbwaiter:{title:"The dumbwaiter",text:[
+"It is exactly big enough for a man who has recently been chained to a radiator and is motivated. The rope complains. The shaft smells of dust and old dinners. Halfway up, the dumbwaiter stops, and in the dark beside your ear, something whispers your name in your mother's voice.",
+"You do not answer. Chosen names don't count, Wren said. You hold on to that, and to the rope, and eventually the tower hatch opens above you."],
+choices:[{t:"Climb out into the tower",to:"tower",nerve:-1}]},
+
+chapel:{title:"The chapel",text:[
+"No pews. A circle of chairs, a lectern, and a broadcast desk that would not look out of place in a radio station: microphones, a mixing board, and a transmitter with a range, the manual says, of thirty miles. The Arbour Trust, it seems, does not merely collect memories. It shares the service.",
+"On the lectern, a hymn board. The numbers read 9, 8, 12. Underneath, someone has chalked: <i>IT LISTENS ON THE OLD FREQUENCY.</i>"],
+choices:[
+ {t:"Examine the transmitter",to:"transmitter"},
+ {t:"Search the lectern",to:"lectern"},
+ {t:"Back to the hall",to:"hall"}]},
+
+transmitter:{title:"The transmitter",text:[
+"It works. Of course it works; everything here works except the people. One broadcast — names, files, the tape — and Arbour Castle becomes a story other people have to answer for. It would also tell Silas exactly where you are, and whatever listens on the old frequency would hear you too."],
+choices:[
+ {t:"Not yet. Back to the hall",to:"hall2",set:["sawTransmitter"]},
+ {t:"Broadcast now, whatever it costs",to:"broadcastchoice"}]},
+
+lectern:{title:"The lectern",text:[
+"Inside: a brass key, a list of 'donors' with dates going back forty years, and a photograph of the castle staff in 1986. The man at the centre, smiling, is Silas. He has not aged a day. He has not aged an hour.",
+"You put the photograph down carefully, the way you'd put down something that might be listening."],
+choices:[{t:"Take the brass key",to:"hall2",give:["brasskey"],clue:"Silas has not aged since 1986"}]},
+
+dorm:{title:"The dormitory",text:[
+"Six small rooms, each made up like a hotel that expects its guests to stay forever: folded towels, a glass of water, a card on the pillow reading <i>SET IT DOWN</i>. One room is different. The bed is unmade, the wall is covered in drawings of birds, and a hairbrush on the dresser still holds long dark hair.",
+"Ada's room. Or Wren's. The drawings are all wrens, hundreds of them, each one slightly more like a letter of the alphabet."],
+choices:[
+ {t:"Search the room",to:"dormsearch"},
+ {t:"Back to the hall",to:"hall"}]},
+
+dormsearch:{title:"Ada's room",text:[
+"Under the mattress: a train ticket stub, a phone charger, and a page torn from a notebook. <i>Day 12. I remember the crash less. Day 20. I remember my name less. If anyone finds this: I was Ada Mercer and I was here and I did not agree to disappear.</i>",
+"You fold it into your pocket next to the photograph. Evidence is just memory that can be handed to someone else. That's the whole job, really. It always was."],
+choices:[{t:"Back to the hall",to:"hall2",clue:"Ada did not agree to disappear",nerve:1}]},
+
+eastwing:{title:"The east wing",text:[
+"Silas warned you off the east wing, so naturally it is the first place that feels honest: peeling paint, a collapsed ceiling, rain coming through in a thin, patient line. A service lift stands open. Inside it, a chair facing the wall, and on the chair, a man's suit, folded, with a name tag: <i>S. CROWE — FACILITATOR</i>.",
+"\"I did warn you,\" Silas says behind you. He is standing in the rain coming through the ceiling, and the rain is not touching him. \"But then, warning you was the point. You always were going to come. It's your best quality. It's why we kept you.\""],
+choices:[
+ {t:"\"Kept me for what?\"",to:"silaskept"},
+ {t:"Run",to:"runlift"},
+ {t:"\"You're not staff. What are you?\"",to:"silaswhat"}]},
+
+silaskept:{title:"Kept",text:[
+"\"The Hollow eats what people surrender,\" Silas says. \"Grief, guilt, whole years. But it has a taste, Ellis. It likes a memory with a spine in it. A detective who won't stop asking — you're not a subject. You're a vintage.\"",
+"He steps aside from the lift, courteous as a doorman. \"Down is where it lives. Up is the tower, the gate, the road. I won't stop you. Stopping you was never the arrangement.\""],
+choices:[
+ {t:"Take the lift down",to:"below"},
+ {t:"Back away to the hall",to:"hall2",clue:"The Hollow wants your memory"}]},
+
+silaswhat:{title:"What Silas is",text:[
+"\"Facilitator,\" he says, and smiles with somebody else's teeth. \"I facilitate. I have facilitated here since the castle was a sanatorium, and before that a workhouse, and before that — well. Buildings change. Appetites don't.\"",
+"The rain still isn't touching him. You decide to find that interesting later, from a distance."],
+choices:[
+ {t:"Take the lift down",to:"below"},
+ {t:"Back away to the hall",to:"hall2",clue:"Silas has facilitated for a very long time",nerve:-1}]},
+
+runlift:{title:"Running",text:[
+"You run. The corridor is longer than it was. The portraits have turned back around and are watching with the mild interest of people at a bus stop. You reach the hall with your heart slamming and the strong suspicion that the castle let you go the way a cat lets a mouse go: as a scheduling decision."],
+choices:[{t:"Catch your breath in the hall",to:"hall2",nerve:-1}]},
+
+hall2:{title:"The great hall",text:[
+"The place card still reads SUBJECT 9. The table is still set for twelve. But the castle feels different now — less like a building, more like a held breath. Somewhere below, something is aware of you the way the sea is aware of a swimmer.",
+"You have questions. You have some answers. What you need is a way out, and a decision about what — and who — you take with you."],
+choices:[
+ {t:"The archive",to:"archive",notFlag:"identity"},
+ {t:"The kitchen",to:"kitchen"},
+ {t:"The chapel",to:"chapel"},
+ {t:"The dormitory",to:"dorm"},
+ {t:"The tower door (brass key)",to:"tower",needItem:"brasskey",locked:"Needs the brass key"},
+ {t:"The east wing lift, down",to:"below"},
+ {t:"The courtyard and the gate",to:"courtyard"}]},
+
+towerdoor:{title:"The tower door",text:[
+"A brass lock, old and serious. Whatever is in the tower, the castle keeps it the way it keeps everything: politely, and with paperwork."],
+choices:[
+ {t:"Unlock it with the brass key",to:"tower",needItem:"brasskey",locked:"Needs the brass key"},
+ {t:"Back to the hall",to:"hall"}]},
+tower:{title:"The tower",text:[
+"The tower room is round, warm, and full of birdsong that stops when you enter. A bed, a desk, a window with bars that are decorative in the way a locked door is decorative. On the desk, a ledger of names in careful capitals, and beside it an empty chair facing the window.",
+"This is the Caretaker's room. Whoever sits in that chair keeps the castle's accounts: names in, memories out, the Hollow fed and quiet. The last entry in the ledger is a name you know. The next line is blank, and the pen is warm."],
+choices:[
+ {t:"Read the ledger",to:"ledger"},
+ {t:"Look out of the window — plan the way down",to:"window"},
+ {t:"Sit in the chair",to:"chair"}]},
+
+ledger:{title:"The ledger",text:[
+"Forty years of names. Donors, subjects, facilitators. Against some, a tick. Against others, a small, careful drawing of a wren. The final page has two lines prepared: <i>ADA MERCER — RELEASED</i> and <i>ELLIS VANE — RETAINED</i>. Or the other way around. The handwriting hasn't decided. Or it is waiting for you to.",
+"An exchange, then. The castle always balances its books. One name out, one name in. Unless someone burns the ledger."],
+choices:[
+ {t:"Burn the ledger with the matchbook",to:"burnledger",needItem:"matchbook",locked:"Needs the matchbook"},
+ {t:"Take the ledger as evidence",to:"hall2",give:["evidence"],clue:"One name out, one name in"},
+ {t:"Back to the hall",to:"hall2"}]},
+
+window:{title:"The window",text:[
+"Below: the courtyard, the gate, the moat black as a held note, and beyond it a road and the first grey suggestion of dawn. A drainpipe runs down the tower wall, old iron, brackets rusted to lace. It would hold a man. Probably. 'Probably' has carried a lot of weight tonight.",
+"In the courtyard, a car with its keys in it. Of course. The castle provides. The castle always provides; that's how it gets you."],
+choices:[
+ {t:"Climb down the drainpipe",to:"pipe"},
+ {t:"Go back inside and use the gate like a person",to:"courtyard"}]},
+
+pipe:{title:"The drainpipe",text:[
+"Halfway down, a bracket gives with a sound like a sigh, and for one long second you are a man falling past a castle window at dawn, which is at least a memorable way to be remembered. Your hand finds the next bracket. Your shoulder files a formal complaint.",
+"You land in the courtyard, alive, in a heap, with the car ten metres away and the gate beyond it."],
+choices:[{t:"Get up. Get to the car",to:"courtyard",health:-1}]},
+
+chair:{title:"The chair",text:[
+"You sit. The birdsong resumes, softer. The ledger opens itself to the blank line, and the pen is in your hand, and you understand — with the clarity of a man reading his own case notes — that the Caretaker is not a prisoner. The Caretaker is the one who stays so that others can leave. Ada's name could be written out. Yours written in. The castle would be quiet. The Hollow would be fed, a little, on you, for years.",
+"It is, you realise, the first offer tonight that hasn't been a lie."],
+choices:[
+ {t:"Write Ada out. Write yourself in",to:"end_caretaker"},
+ {t:"Stand up. Not like this",to:"tower2",nerve:1}]},
+
+tower2:{title:"The tower",text:[
+"The chair stays empty. The birdsong stops again, disappointed. Somewhere below, the castle adjusts its accounts and finds them wanting."],
+choices:[
+ {t:"Read the ledger",to:"ledger"},
+ {t:"Climb down from the window",to:"window"},
+ {t:"Back to the hall",to:"hall2"}]},
+
+burnledger:{title:"Burning the ledger",text:[
+"The matchbook is from a hotel you don't remember, but the matches work. The ledger takes the flame the way dry grass takes a rumour. Names curl and blacken — donors, subjects, facilitators, forty years of careful capitals — and somewhere below, something that has been fed on schedule for decades discovers hunger.",
+"The castle does not like this. The lights go out. All of them. In the dark, a woman is laughing, and it might be Ada, and it might not."],
+choices:[{t:"Run, in the dark, toward the courtyard",to:"fireescape",set:["burnedLedger"]}]},
+
+fireescape:{title:"Fire and dark",text:[
+"Smoke, alarms, sprinklers that rain rust. You navigate by memory you shouldn't have: kitchen, hall, courtyard door. Behind you, the archive is burning too — evidence, files, the whole filing system of forgetting — and you cannot decide if that's a tragedy or the point.",
+"At the courtyard door, a figure stands in the smoke, unhurried. Silas. \"That,\" he says, \"was not in the brochure.\""],
+choices:[
+ {t:"Push past him to the gate",to:"gate"},{t:"Go back into the fire for the evidence",to:"end_fire"},
+ {t:"\"Help me get Ada out and I'll owe you.\"",to:"silasdebt"}]},
+
+below:{title:"Below",text:[
+"The lift descends past the cell block, past the foundations, past the point where architecture gives up and geology takes over. The doors open on a round chamber of wet stone. In the centre, a chair. Around it, a circle of salt that someone has scuffed, deliberately, in one place.",
+"The Hollow is not a creature. That would be easier. It is a pressure, a listening, a shape your mind keeps trying to finish and failing. It knows your name. It has been practising it.",
+"On the chair: a tape recorder, playing. Your voice. Saying things you haven't said yet."],
+choices:[
+ {t:"Complete the salt circle",to:"saltcircle",needItem:"salt",locked:"Needs the bag of salt"},
+ {t:"Listen to the tape",to:"belowtape"},
+ {t:"Speak to it. Ask what it wants",to:"hollowtalk"},
+ {t:"Get back in the lift",to:"hall2"}]},
+
+saltcircle:{title:"Salt",text:[
+"You pour the salt in a line, completing the circle, and the pressure in the room changes the way a held note changes when the singer breathes. The Hollow recoils — not far, not for long, but enough. Old rules. Old for a reason.",
+"In the quiet, you hear, very clearly, a young woman humming through stone. Ada. Somewhere above. Still here. Still herself enough to hum."],
+choices:[
+ {t:"Take the lift up and find her",to:"hall2",set:["hollowBound"],nerve:1},
+ {t:"Stay. Finish this properly",to:"hollowtalk",set:["hollowBound"]}]},
+
+belowtape:{title:"Your voice, ahead of you",text:[
+"\"—if you're hearing this, you went downstairs, which means you're still me, which is good news and bad news—\" The tape hisses. \"—it doesn't eat memories, Ellis. It eats the <i>telling</i> of them. Stop telling it who you are. That's the whole—\"",
+"The tape stops. The pressure in the room leans closer, interested, like a listener at a keyhole."],
+choices:[
+ {t:"Stop telling it. Leave in silence",to:"hall2",clue:"It eats the telling of memories",nerve:1},
+ {t:"Speak to it anyway",to:"hollowtalk"}]},
+
+hollowtalk:{title:"The Hollow",text:[
+"\"What do you want?\" you ask, and the answer arrives not as words but as a memory that isn't yours: a warm kitchen, a brother laughing, headlights, a bend in the road. Ada's memory. The one she came here to set down. It has been keeping it. It keeps everything. That's the horror of it — nothing is destroyed here. It is all kept, and worn, and used.",
+"It offers, without language: <i>give me the detective, and the girl walks out whole.</i>"],
+choices:[
+ {t:"Accept the exchange",to:"end_emptychair"},{t:"Let it wear you out of here, and Ada goes free",to:"end_hollow"},
+ {t:"Refuse, and run for the lift",to:"belowrun"},
+ {t:"Offer it a chosen name instead — 'Wren'",to:"offerwren",needFlag:"adaTruth",locked:"You need to know who Wren is"}]},
+
+offerwren:{title:"A chosen name",text:[
+"\"Take 'Wren',\" you say. \"She chose it. It's hers to give, and I'm giving it back. Ada Mercer walks out. The name stays. That's the currency, isn't it? Names.\"",
+"The pressure shifts. Somewhere above, a young woman stops humming, and then — in a voice that is entirely her own — says her own name, like testing a key in a lock. The chamber exhales. The lift doors open by themselves, which you choose to find encouraging."],
+choices:[{t:"Go up. Find Ada. Leave",to:"end_ada",set:["adaFreed"]}]},
+
+belowrun:{title:"Running, below",text:[
+"You run for the lift with the pressure at your back like a wave deciding. The doors close on a shape that is almost you, wearing your face a half-second too late. It mouths your name through the gap. Ellis. Ellis. Ellis. Like it's practising. Like it expects to need it."],
+choices:[{t:"Up. Courtyard. Gate. Now",to:"courtyard",nerve:-1,set:["hollowKnows"]}]},
+
+courtyard:{title:"The courtyard",text:[
+"Dawn is coming up grey over the moat. A car sits with its keys in the ignition and a full tank, which is either mercy or bait. The gate stands open. Beyond it, a road, a village, a world that has never heard of Arbour Castle and would like to keep it that way.",
+"Behind you, the castle. In it: a girl who chose a name to hide in, a facilitator who doesn't age, and forty years of other people's surrendered lives in filing cabinets."],
+choices:[
+ {t:"Drive. Just drive",to:"drive"},
+ {t:"Go back for Ada",to:"backforada",needFlag:"adaTruth",locked:"You don't yet know who to go back for"},
+ {t:"Go back and broadcast the truth from the chapel",to:"broadcastchoice",needFlag:"sawTransmitter",locked:"You haven't found the transmitter"},
+ {t:"Walk out through the gate on foot",to:"gate"},{t:"Sleep in the car. Just for an hour",to:"end_office"}]},
+
+backforada:{title:"Back for Ada",text:[
+"You go back in. Detectives in films do this with a gun and a one-liner. You do it with a torch, a tape recorder, and a photograph of a laughing girl outside a station.",
+"She is in the great hall, standing at the long table, looking at the place card that reads SUBJECT 9. \"I remember the station,\" she says. \"I remember Mum. I remember—\" she stops, and breathes, and finishes it herself \"—the crash. I remember the crash, and I'm still here.\" She takes your hand like a person checking a rope. \"Okay. Let's go.\""],
+choices:[{t:"Out. Both of you",to:"end_ada",set:["adaFreed"]}]},
+
+drive:{title:"Driving",text:[
+"The car starts first time. The gate passes. The moat passes. Arbour Castle shrinks in the mirror the way bad dreams do when you describe them at breakfast — smaller, and somehow more specific.",
+"You have a tape recorder, some answers, and a name. What you don't have is Ada, or proof, or any certainty that the man driving is entirely the man who went in. The road unspools. You drive toward the nearest town with a police station and a phone box, in that order."],
+choices:[
+ {t:"Keep driving",to:"end_dawn",needItem:"evidence"},
+ {t:"Keep driving",to:"end_tape",notItem:"evidence"}]},
+
+gate:{title:"The gate",text:[
+"The gate is open. The moat bridge is wet stone and old iron. Halfway across, the water below moves against the current, and a voice from the castle — Silas, conversational, carrying impossibly well — says: \"Ellis. You forgot something.\"",
+"You have not forgotten something. That is rather the problem. You remember everything now, including the weight of the water, and how the bridge rail is lower than it should be, and how tired you are."],
+choices:[
+ {t:"Keep walking. Don't look down",to:"end_dawn"},
+ {t:"Look down",to:"moatlook"},
+ {t:"Turn back and face Silas",to:"silasfinal"}]},
+
+moatlook:{title:"The moat",text:[
+"The water is black and patient and full of reflections that don't match the sky. One of them is you, chained to a radiator, looking up. It mouths something. It might be a warning. It might be an invitation. The rail is very low, and your balance, after the night you've had, is a rumour."],
+choices:[
+ {t:"Step back. Walk on",to:"end_dawn",nerve:-1},
+ {t:"Lean closer to hear it",to:"end_moat"}]},
+
+silasfinal:{title:"Silas, at the gate",text:[
+"He stands in the gateway with his hands in his pockets, a man seeing off a guest. \"You could stay,\" he says. \"Not as a subject. As staff. Facilitate. The pay is poor and the hours are geological, but you'd never forget anything again. We'd see to that.\"",
+"\"And Ada?\" \"Ada,\" he says, \"is a separate account.\" He smiles. \"Everything here is a separate account. That's how the books balance.\""],
+choices:[
+ {t:"\"No. And I'm coming back with the police.\"",to:"end_dawn",nerve:1},
+ {t:"\"What would I have to do?\"",to:"end_bargain"},
+ {t:"Walk past him without a word",to:"end_tape"}]},
+
+silasdebt:{title:"A debt",text:[
+"\"Owe me,\" Silas repeats, tasting it. \"Careful, Ellis. Debts are just memories with paperwork.\" But he steps aside, and as you pass, he says — quietly, almost kindly — \"She's in the hall. She remembers the station. Go on, then. Be the story she tells.\""],
+choices:[{t:"Find Ada in the hall",to:"backforada",set:["adaTruth"]}]},
+
+broadcastchoice:{title:"The broadcast",text:[
+"The chapel transmitter hums. Microphone live. Thirty miles of range and an old frequency that something else listens on. You have the tape, the names, the files in your head. You could tell it all, now, to anyone awake in the dark — truckers, insomniacs, the police, and the Hollow.",
+"Silas's voice, from the doorway, mild as milk: \"Ellis. Think about how this sounds.\""],
+choices:[
+ {t:"Broadcast everything",to:"end_broadcast"},
+ {t:"Record it instead, and run",to:"courtyard",give:["evidence"]}]},
+
+end_dawn:{title:"Ending",ending:"dawn",text:[
+"You reach the village as the bakery opens. The police officer who takes your statement is young, sceptical, and — by the end — very quiet. The evidence drive helps. The tape helps more. Arbour Castle, when they go, is empty: no staff, no subjects, a long table set for twelve and a ledger with one name written out in fresh ink.",
+"Yours. Underneath, in the same careful capitals: <i>RELEASED</i>.",
+"You go back to work. You keep the photograph of Ada on your desk, and you do not stop asking questions. It is, you have decided, the whole job."]},
+
+end_tape:{title:"Ending",ending:"tape",text:[
+"You make it to the road. You make it to a phone box. And somewhere between the castle and the dialling tone, the night comes apart in your hands — names, faces, the reason your wrists are bruised. Gone, like a tide going out.",
+"But the tape recorder is still running in your pocket. It has everything. Your voice, telling it in order, asking the wrong questions in the right places. You sit on the kerb and listen to yourself explain who you are.",
+"\"—if you're hearing this,\" you say, from last night, \"you're still me. Start with the tape. Find Ada first.\" You stand up. You start with the tape."]},
+
+end_caretaker:{title:"Ending",ending:"caretaker",text:[
+"You write it in careful capitals. ADA MERCER — RELEASED. ELLIS VANE — RETAINED. The pen is warm. The birdsong settles. Somewhere below, a door opens, and a young woman walks out into the dawn remembering everything, including the crash, including how to live with it.",
+"You keep the accounts now. Names in, memories out, the Hollow fed and quiet. On quiet nights you hum, through the walls, to whoever is chained in Cell 9. You tell them about the spoon. Everything here has two uses. Even you."]},
+
+end_hollow:{title:"Ending",ending:"hollow",text:[
+"It happens at the gate, or in the car, or in the mirror of a motorway service station — afterwards, the details refuse to line up. You remember deciding. You remember the pressure, and the offer, and thinking that a detective's memory was a fair price for a girl's whole life.",
+"The man who walks into June Mercer's kitchen a week later has your face, your coat, and your case notes. He tells her Ada is safe. He is polite. He is helpful. He does not blink quite often enough.",
+"Somewhere in the walls of Arbour Castle, a voice that is yours is still asking questions. Nobody answers. That's the arrangement."]},
+
+end_subject:{title:"Ending",ending:"subject",text:[
+"You wake on a concrete floor with your wrists chained to a radiator pipe and a taste in your mouth like a battery. A camera blinks red in the corner. On the floor, just out of reach, a tape recorder is playing a voice you almost recognise.",
+"Subject 9. Memory intact: no. The logbook will say so, in careful capitals. But the nail is still in your shoe, where some part of you put it. Some part of you plans ahead.",
+"Good to know."]},
+
+end_moat:{title:"Ending",ending:"moat",text:[
+"The reflection reaches up. Or you reach down. Afterwards, the distinction seems academic. The water is cold in a way that ends arguments, and the last thing you think — clearly, professionally — is that you should have written more of it down.",
+"The castle keeps its accounts. In the ledger, a name is entered in careful capitals, and beside it, a small drawing of a wren."]},
+
+end_fire:{title:"Ending",ending:"fire",text:[
+"The archive burns for two days. The local paper calls it an electrical fault at a disused retreat centre. Nobody mentions the filing cabinets, or the names, or the man found walking the road at dawn with burns on his hands and a tape recorder he would not let go of.",
+"You never prove any of it. But the Trust never reopens, the castle stands empty, and on certain nights the village hears birdsong from the tower, out of season, in the dark. You take that as a receipt."]},
+
+end_bargain:{title:"Ending",ending:"bargain",text:[
+"You stay. Not chained — employed. Facilitating. You learn the rota, the logbook, the careful capitals. You learn which memories the Hollow prefers and how to price a grief. Silas trains you the way a man trains his replacement, which, you realise too late, is exactly what he is doing.",
+"Years later — or is it decades; the hours are geological — a new subject wakes in Cell 9 and shouts for whoever is watching the camera. You press the intercom. \"There he is,\" you say, warm as a hotel concierge. \"Sorry about the chains. Health and safety.\""]},
+
+end_broadcast:{title:"Ending",ending:"broadcast",text:[
+"You tell it all. Names, dates, the Trust, the Hollow, Ada Mercer, Subject 9. Your voice goes out over thirty miles of dark and into kitchens, cabs, police stations — and, on the old frequency, into something that has never been named on air before.",
+"It does not like being named. The chapel lights die. The castle exhales. By dawn there are news vans at the gate and a girl walking out of the smoke of a story too big to file away.",
+"You are arrested, briefly, and released, permanently. The tape is evidence. The broadcast is history. Ada goes home."]},
+
+end_ada:{title:"Ending",ending:"ada",text:[
+"You walk out together as the dawn comes up grey over the moat: a detective with bruised wrists and a girl who remembers the crash, the station, her mother's voice, and her own name. Ada Mercer. She says it twice more on the bridge, like a key turning.",
+"June Mercer opens her door before you knock. Some part of her knew. Mothers, you reflect, keep their own accounts, and theirs balance differently.",
+"Later, there will be police, and questions, and a castle standing empty with its table set for twelve. Later. First, tea. Ada laughs in her mother's kitchen, and it sounds exactly like the photograph."]},
+
+end_emptychair:{title:"Ending",ending:"emptychair",text:[
+"\"Take the detective,\" you say. \"Let the girl walk out whole.\" The pressure considers you the way the sea considers a swimmer. Then, gently, it begins to set you down — memory by memory, question by question — like a man being shelved.",
+"Ada walks out at dawn remembering everything. In the tower, an empty chair faces the window. In the walls, a voice asks questions nobody answers. The books balance. The castle is quiet. The Hollow is fed.",
+"It was, you think, as the last of you is filed away, a fair exchange. Detectives are supposed to find people. You found her."]},
+
+end_office:{title:"Ending",ending:"office",text:[
+"You wake at your desk with your coat on and a case file open in front of you. Rain on the window. A tape recorder beside the phone, rewound. The file says: <i>Client: June Mercer. Daughter Ada, 19, missing.</i> Your handwriting. Today's date.",
+"Or is it? The calendar on the wall is a year old. Your wrists are bruised in a pattern you almost recognise. The phone rings. A woman's voice: \"Mr Vane? You came recommended. It's my daughter. She's missing.\"",
+"You look at the tape recorder. You press record. \"Tell me everything,\" you say. \"Start with the castle.\""]}
+};
+const $=s=>document.querySelector(s);
+let state;
+function fresh(){return{scene:"start",health:3,nerve:3,items:[],flags:[],clues:[]};}
+function load(){try{const s=JSON.parse(localStorage.getItem("arbour-save"));if(s&&SCENES[s.scene])return s;}catch(e){}return fresh();}
+function save(){try{localStorage.setItem("arbour-save",JSON.stringify(state));}catch(e){}}
+function endingsFound(){try{return JSON.parse(localStorage.getItem("arbour-endings"))||[];}catch(e){return[];}}
+function recordEnding(id){const f=endingsFound();if(!f.includes(id)){f.push(id);try{localStorage.setItem("arbour-endings",JSON.stringify(f));}catch(e){}}}
+const hasItem=i=>state.items.includes(i),hasFlag=f=>state.flags.includes(f);
+function available(c){
+ if(c.needItem&&!hasItem(c.needItem))return false;
+ if(c.notItem&&hasItem(c.notItem))return false;
+ if(c.needFlag&&!hasFlag(c.needFlag))return false;
+ if(c.notFlag&&hasFlag(c.notFlag))return false;
+ return true;
+}
+function render(){
+ const sc=SCENES[state.scene];save();
+ $("#endingsCount").textContent=`Endings found ${endingsFound().length} / 12`;
+ const chips=[`<span class="chip">Health <b>${"●".repeat(Math.max(0,state.health))}${"○".repeat(Math.max(0,3-state.health))}</b></span>`,
+  `<span class="chip">Nerve <b>${"●".repeat(Math.max(0,state.nerve))}${"○".repeat(Math.max(0,3-state.nerve))}</b></span>`,
+  `<span class="chip">Clues <b>${state.clues.length}</b></span>`]
+  .concat(state.items.map(i=>`<span class="chip item">${ITEMS[i]||i}</span>`));
+ $("#stats").innerHTML=chips.join("");
+ let html=`<div class="fade">`;
+ if(sc.ending){recordEnding(sc.ending);$("#endingsCount").textContent=`Endings found ${endingsFound().length} / 12`;
+  html+=`<span class="ending-badge">Ending — ${ENDINGS[sc.ending]}</span>`;}
+ html+=`<h2>${sc.title}</h2>`+sc.text.map(p=>{
+   const cls=p.startsWith("<i>")?"thought":(p.includes("tape")&&p.startsWith("\"—")?"tape":"");
+   return `<p class="${cls}">${p}</p>`;}).join("");
+ const choices=(sc.choices||[]).filter(c=>available(c)||c.locked);
+ if(sc.ending){
+   html+=`<div class="choices"><button class="choice" data-restart="1">Play again — find another ending<small>${endingsFound().length} of 12 endings found</small></button></div>`;
+ }else{
+   html+=`<div class="choices">`+choices.map((c,i)=>{
+     const ok=available(c);
+     return `<button class="choice${ok?"":" locked"}" data-choice="${i}" ${ok?"":"disabled"}>${c.t}${ok?"":`<small>🔒 ${c.locked||"Not yet"}</small>`}</button>`;}).join("")+`</div>`;
+ }
+ html+=`</div>`;
+ $("#scene").innerHTML=html;
+ document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{
+   const c=choices[+b.dataset.choice];apply(c);}));
+ const r=document.querySelector("[data-restart]");
+ if(r)r.addEventListener("click",restart);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function apply(c){
+ (c.give||[]).forEach(i=>{if(!hasItem(i))state.items.push(i);});
+ (c.take||[]).forEach(i=>{state.items=state.items.filter(x=>x!==i);});
+ (c.set||[]).forEach(f=>{if(!hasFlag(f))state.flags.push(f);});
+ if(c.clue&&!state.clues.includes(c.clue))state.clues.push(c.clue);
+ state.health=Math.min(3,state.health+(c.health||0));
+ state.nerve=Math.max(0,Math.min(3,state.nerve+(c.nerve||0)));
+ state.scene=(state.health<=0)?"end_subject":c.to;
+ render();
+}
+function restart(){state=fresh();save();render();}
+$("#restart").addEventListener("click",restart);
+$("#galleryBtn").addEventListener("click",()=>{
+ const g=$("#gallery"),found=endingsFound();
+ g.hidden=!g.hidden;
+ g.innerHTML=`<h2>Endings gallery</h2><p class="lede">${found.length} of 12 found. The rest are out there, in the castle, waiting.</p><div class="gallery">`+
+  Object.entries(ENDINGS).map(([id,name],i)=>`<div class="${found.includes(id)?"found":""}"><b>${String(i+1).padStart(2,"0")}</b>${found.includes(id)?name:"— undiscovered —"}</div>`).join("")+`</div>`;
+});
+state=load();render();
+
+</script>
+</body>
+</html>
